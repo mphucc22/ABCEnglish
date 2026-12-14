@@ -2,8 +2,7 @@
  * site.config.js – THÔNG TIN WEBSITE TUYỂN SINH (sửa tệp này, không cần sửa mã khác)
  *
  * Nguyên tắc: chỉ điền thông tin THẬT. Mục nào để trống thì trang chủ tự ẩn mục đó
- * (không hiện chỗ trống, không hiện số liệu demo). Khi đăng nhập nội bộ và xem trang chủ,
- * các mục còn thiếu hiện khung nét đứt "Cần bổ sung" để bạn biết còn thiếu gì.
+ * (không hiện chỗ trống, không hiện số liệu demo).
  *
  * Ảnh: chép ảnh vào thư mục  public/images/  rồi ghi đường dẫn dạng 'images/ten-anh.jpg'.
  * Nên dùng ảnh ngang 1600x1000 (lớp học) hoặc vuông 600x600 (giáo viên, học viên), dưới 300 KB.
@@ -33,7 +32,7 @@ export const SITE = {
    * type 'google-sheets': dán URL Web App của Google Apps Script (mã mẫu trong WEBSITE.md) → mỗi khách là 1 dòng
    *                       trong Google Sheets, có thể tự gửi email báo cho trung tâm.
    * type 'json':          gửi JSON tới dịch vụ form (Formspree, Getform...) hoặc backend riêng.
-   * Để trống: form chỉ lưu vào phần mềm nội bộ trên máy đang mở (dùng khi chạy tại trung tâm). */
+   * Để trống: website hướng khách liên hệ với trung tâm. */
   lead: { type: 'google-sheets', endpoint: '' },
 
   /* ---- Ảnh thật ---- */

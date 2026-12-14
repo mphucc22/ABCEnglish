@@ -5,22 +5,24 @@ import { confetti } from './fx.jsx';
 import { Icon } from './icons.jsx';
 
 const V = {
-  pri: 'bg-blue-500 text-white hover:bg-blue-600 shadow-sm shadow-blue-500/25 hover:shadow-md hover:shadow-blue-500/35',
-  navy: 'bg-slate-900 text-white hover:bg-slate-800 shadow-sm shadow-slate-900/20',
-  ghost: 'bg-white border border-slate-200 text-slate-900 hover:border-slate-300 hover:bg-slate-100',
-  ok: 'bg-teal-500 text-white hover:bg-teal-600 shadow-sm shadow-teal-500/25',
-  bad: 'bg-red-600 text-white hover:bg-red-700 shadow-sm shadow-red-600/20',
-  warn: 'bg-amber-400 text-slate-900 hover:bg-amber-500 shadow-sm shadow-amber-400/30',
-  line: 'bg-transparent border border-white/60 text-white hover:bg-white/15',
+  pri: 'bg-[#3458c4] border border-[#2b4cb0] text-white hover:bg-[#2a49aa]',
+  navy: 'fintora-btn',
+  ghost: 'bg-white border border-[#d6e1f4] text-[#132347] hover:border-[#9ebbf5] hover:bg-[#f0f5ff]',
+  ok: 'bg-[#238380] border border-[#1d6e6b] text-white hover:bg-[#1c6b68]',
+  bad: 'bg-rose-600 border border-rose-700 text-white hover:bg-rose-700',
+  warn: 'bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100',
+  line: 'bg-white border border-[#c6d8f8] text-[#132347] hover:border-[#9bb9f5] hover:bg-[#f4f8ff]',
 };
-const btnCls = (v, sm, extra) => cx(['pri', 'navy', 'ok', 'warn', 'bad', undefined].includes(v) && 'btn-shine', 'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full font-extrabold whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none', sm ? 'px-3 py-1.5 text-xs' : 'px-4 py-2.5 text-sm', V[v || 'pri'], extra);
+const btnCls = (v, sm, extra) => cx('inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50', sm ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm', V[v || 'pri'], extra);
 export const Btn = ({ v, sm, className, type = 'button', ...p }) => <button type={type} {...p} className={btnCls(v, sm, className)} />;
 export const LinkBtn = ({ v, sm, className, ...p }) => <a {...p} className={btnCls(v, sm, className)} />;
 
 const BC = {
   'Mở đăng ký': 'blue', 'Đã hủy': 'red', 'Đang học': 'green', 'Chờ đóng phí': 'amber', 'Đã xác nhận': 'green', 'Bảo lưu': 'purple', 'Hoàn thành': 'teal',
-  'Chờ xác nhận': 'amber', 'Chờ duyệt': 'amber', 'Đã duyệt': 'green', 'Từ chối': 'red', 'Hoạt động': 'green', 'Ngừng': 'red', 'Đang dạy': 'green', 'Nghỉ': 'red', 'Đang bảo lưu': 'purple',
-  'Đã học lại': 'teal', 'Hết hạn': 'red', 'Mới': 'amber', 'Đã liên hệ': 'blue', 'Đã ghi danh': 'green', 'Có mặt': 'green', 'Vắng': 'red', 'Học bù': 'purple', 'Đã học': 'green', 'Đủ điều kiện mở': 'green', 'Hôm nay': 'blue',
+  'Chờ xác nhận': 'amber', 'Chờ duyệt': 'amber', 'Đã duyệt': 'green', 'Từ chối': 'red', 'Hoạt động': 'green', 'Ngừng': 'red', 'Đang dạy': 'green', 'Đang làm': 'green', 'Nghỉ': 'red', 'Đang bảo lưu': 'purple',
+  'Đã học lại': 'teal', 'Hết hạn': 'red', 'Mới': 'amber', 'Đã liên hệ': 'blue', 'Đã tạo hồ sơ': 'teal', 'Đã ghi danh': 'green',
+  'Đã hẹn': 'blue', 'Không đến': 'red', 'Hồ sơ liên cơ sở': 'purple',
+  'Có mặt': 'green', 'Đi muộn': 'amber', 'Nghỉ có phép': 'blue', 'Vắng': 'red', 'Học bù': 'purple', 'Đã học': 'green', 'Đủ điều kiện mở': 'green', 'Hôm nay': 'blue',
 };
 const BCL = {
   gray: 'bg-slate-100 text-slate-700 border border-slate-200/80',
@@ -33,43 +35,43 @@ const BCL = {
 };
 const PENDING = ['Chờ duyệt', 'Mới', 'Chờ đóng phí', 'Chờ xác nhận'];
 export const Badge = ({ t, c }) => (
-  <span className={cx('inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-extrabold whitespace-nowrap', BCL[c || BC[t] || 'gray'])}>
-    {PENDING.includes(t) && <i className="size-1.5 animate-pulse rounded-full bg-current" />}
+  <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap', BCL[c || BC[t] || 'gray'])}>
+    {PENDING.includes(t) && <i className="size-1.5 rounded-full bg-current" />}
     {t}
   </span>
 );
 
-export const Card = ({ className, ...p }) => <div {...p} className={cx('rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5', className)} />;
+export const Card = ({ className, ...p }) => <div {...p} className={cx('rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft', className)} />;
 export const Note = ({ children }) => (
-  <div className="mb-4 animate-fade-up rounded-2xl border border-amber-300/50 bg-amber-300/15 p-4 text-[13.5px] text-slate-800 flex items-start gap-2.5">
-    <Icon name="lightbulb" className="text-amber-500 mt-0.5 text-base flex-shrink-0" />
+  <div className="mb-4 rounded-xl border border-[#d5e3fc] bg-[#f0f5ff] p-4 text-[13.5px] text-[#364769] flex items-start gap-2.5">
+    <Icon name="lightbulb" className="text-[#3e63c9] mt-0.5 text-base flex-shrink-0" />
     <div className="flex-1 leading-relaxed">{children}</div>
   </div>
 );
 export const Empty = ({ children }) => <div className="p-8 text-center text-slate-400 font-medium">{children}</div>;
-export const H3 = ({ children }) => <h3 className="font-display mb-3 text-xl font-extrabold text-slate-900 flex items-center gap-2">{children}</h3>;
+export const H3 = ({ children }) => <h3 className="font-display mb-3 text-lg font-bold text-[#132347] flex items-center gap-2">{children}</h3>;
 export const Bar = ({ v, max, c }) => (
-  <div className="h-2.5 min-w-[90px] overflow-hidden rounded-full bg-slate-100 p-0.5 border border-slate-200/60 shadow-inner">
-    <i className={cx('block h-full animate-grow rounded-full shadow-2xs', c || 'bg-blue-500')} style={{ width: `${Math.min(100, max ? (v / max) * 100 : 0)}%` }} />
+  <div className="h-2 min-w-[90px] overflow-hidden rounded-full bg-[#edf3ff] border border-[#dce7fb]">
+    <i className={cx('block h-full rounded-full', c || 'bg-[#3e63c9]')} style={{ width: `${Math.min(100, max ? (v / max) * 100 : 0)}%` }} />
   </div>
 );
 export const Meter = ({ v, min }) => <Bar v={v} max={min} c={v >= min ? 'bg-teal-500' : 'bg-amber-400'} />;
 
 export function Table({ head, rows, right = [] }) {
   return (
-    <div className="table-card mb-5 overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-soft">
+    <div className="table-card mb-5 overflow-hidden rounded-2xl border border-[#e2eaf6] bg-white shadow-soft">
       <div className="overflow-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-100 border-b border-slate-200/70">
+            <tr className="bg-[#f5f8ff] border-b border-[#e4ecf8]">
               {head.map((h, i) => (
-                <th key={i} className={cx('px-4 py-3.5 text-xs font-bold tracking-wider whitespace-nowrap text-slate-500 uppercase', right.includes(i) ? 'text-right' : 'text-left')}>
+                <th key={i} className={cx('px-4 py-3 text-xs font-bold tracking-wider whitespace-nowrap text-[#6b7c9c] uppercase', right.includes(i) ? 'text-right' : 'text-left')}>
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 [&_td]:px-4 [&_td]:py-3 [&_td]:align-middle [&_td:first-child]:whitespace-nowrap [&_tr:hover]:bg-slate-50 [&_tr]:transition-colors">
+          <tbody className="divide-y divide-[#edf2fa] [&_td]:px-4 [&_td]:py-3 [&_td]:align-middle [&_td:first-child]:whitespace-nowrap [&_tr:hover]:bg-[#f6f9ff]">
             {rows.length ? rows : <tr><td colSpan={head.length}><Empty>Chưa có dữ liệu.</Empty></td></tr>}
           </tbody>
         </table>
@@ -78,7 +80,7 @@ export function Table({ head, rows, right = [] }) {
   );
 }
 
-export const INP = 'w-full rounded-2xl border border-transparent bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-900 transition duration-150 placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100 focus:outline-none';
+export const INP = 'w-full rounded-lg border border-[#d4dff2] bg-white px-3.5 py-2.5 text-sm font-medium text-[#132347] placeholder:text-[#98a6c0] focus:border-[#3458c4] focus:ring-3 focus:ring-[#dce8ff] focus:outline-none';
 export const Fld = ({ label, children }) => <label className="mb-3 flex flex-col gap-1.5 text-[13.5px] font-semibold text-slate-600"><span>{label}</span>{children}</label>;
 export const In = ({ className, ...p }) => <input {...p} className={cx(INP, className)} />;
 export const Area = ({ className, ...p }) => <textarea rows={3} {...p} className={cx(INP, className)} />;
@@ -94,8 +96,8 @@ export const Filter = ({ className, ...p }) => <Sel {...p} className={cx('!w-aut
 export function Confirm({ title, message, ok = 'Xác nhận', danger, onConfirm }) {
   const { closeModal } = useStore();
   return (
-    <div className="fixed inset-0 z-50 grid animate-fade-in place-items-center bg-slate-950/40 backdrop-blur-xs p-4" onMouseDown={(e) => e.target === e.currentTarget && closeModal()}>
-      <div role="alertdialog" className="w-full max-w-md animate-pop rounded-[2rem] bg-white p-7 shadow-2xl border border-slate-100">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-[#132347]/35 p-4" onMouseDown={(e) => e.target === e.currentTarget && closeModal()}>
+      <div role="alertdialog" className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-[#e2eaf6]">
         <div className={cx('mb-3.5 grid size-12 place-items-center rounded-2xl text-xl shadow-inner', danger ? 'bg-rose-50 text-rose-600 border border-rose-100' : 'bg-blue-50 text-blue-600 border border-blue-100')}>
           {danger ? <Icon name="triangle-exclamation" /> : <Icon name="circle-question" />}
         </div>
@@ -113,7 +115,7 @@ export function Confirm({ title, message, ok = 'Xác nhận', danger, onConfirm 
 export const useAsk = () => { const { openModal } = useStore(); return (o) => openModal(<Confirm {...o} />); };
 
 /* Hộp thoại có biểu mẫu */
-export function Form({ title, children, onSubmit, ok = 'Lưu', lg, confirm, celebrate, onDone }) {
+export function Form({ title, children, onSubmit, ok = 'Lưu', lg, confirm, celebrate, onDone, commitOpts }) {
   const { closeModal, commit, toast } = useStore();
   const [err, setErr] = useState(''), [asking, setAsking] = useState(false);
   const submit = (e) => {
@@ -121,11 +123,13 @@ export function Form({ title, children, onSubmit, ok = 'Lưu', lg, confirm, cele
     if (confirm && !asking) { setErr(''); setAsking(true); return; }
     try {
       const msg = onSubmit(new FormData(e.target));
-      closeModal();
-      if (commit(msg || title)) {
+      if (commit(msg || title, commitOpts)) {
+        closeModal();
         toast(msg || 'Đã lưu', 'ok');
         if (celebrate) confetti();
         if (onDone) onDone();
+      } else {
+        setAsking(false);
       }
     } catch (x) {
       setErr(x.message);
@@ -133,25 +137,25 @@ export function Form({ title, children, onSubmit, ok = 'Lưu', lg, confirm, cele
     }
   };
   return (
-    <div className="fixed inset-0 z-50 grid animate-fade-in place-items-center bg-slate-950/40 backdrop-blur-xs p-4" onMouseDown={(e) => e.target === e.currentTarget && closeModal()}>
-      <div className={cx('flex max-h-[92vh] w-full animate-pop flex-col rounded-[2rem] bg-white shadow-2xl border border-slate-100 overflow-hidden', lg ? 'max-w-4xl' : 'max-w-xl')}>
-        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4.5">
-          <h3 className="text-xl font-extrabold text-slate-900">{title}</h3>
-          <button type="button" aria-label="Đóng" onClick={closeModal} className="grid size-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-200/60 hover:text-slate-700 transition cursor-pointer text-xl">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-[#132347]/35 p-4" onMouseDown={(e) => e.target === e.currentTarget && closeModal()}>
+      <div className={cx('flex max-h-[92vh] w-full flex-col rounded-2xl bg-white shadow-xl border border-[#e2eaf6] overflow-hidden', lg ? 'max-w-4xl' : 'max-w-xl')}>
+        <div className="flex items-center justify-between border-b border-[#e8eef9] bg-[#f6f9ff] px-6 py-4">
+          <h3 className="text-lg font-bold text-[#132347]">{title}</h3>
+          <button type="button" aria-label="Đóng" onClick={closeModal} className="grid size-8 place-items-center rounded-lg text-slate-400 hover:bg-[#e8f0ff] hover:text-[#132347] cursor-pointer text-xl">
             ×
           </button>
         </div>
         <form onSubmit={submit} className="flex min-h-0 flex-col">
           <div className="overflow-auto px-6 py-5">{children}</div>
-          {err && <div className="px-6 pb-3 font-semibold whitespace-pre-wrap text-rose-600 text-sm bg-rose-50/50 py-2 mx-6 mb-3 rounded-xl border border-rose-100 flex items-center gap-2"><Icon name="triangle-exclamation" />{err}</div>}
+          {err && <div className="px-6 pb-3 font-semibold whitespace-pre-wrap text-rose-600 text-sm bg-rose-50/70 py-2 mx-6 mb-3 rounded-xl border border-rose-200 flex items-center gap-2"><Icon name="triangle-exclamation" />{err}</div>}
           {asking ? (
-            <div className="flex animate-fade-in flex-wrap items-center justify-end gap-2.5 border-t border-amber-200 bg-amber-50 px-6 py-4">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-amber-200 bg-amber-50 px-6 py-4">
               <span className="mr-auto font-semibold text-amber-900 text-sm flex items-center gap-1.5"><Icon name="triangle-exclamation" className="text-amber-600" />{confirm}</span>
               <Btn v="ghost" onClick={() => setAsking(false)}>Quay lại</Btn>
               <Btn type="submit" autoFocus>Xác nhận</Btn>
             </div>
           ) : (
-            <div className="flex justify-end gap-2.5 border-t border-slate-100 bg-slate-50/40 px-6 py-4">
+            <div className="flex justify-end gap-2.5 border-t border-[#e8eef9] bg-[#f8faff] px-6 py-4">
               <Btn v="ghost" onClick={closeModal}>{onSubmit ? 'Hủy' : 'Đóng'}</Btn>
               {onSubmit && <Btn type="submit">{ok}</Btn>}
             </div>

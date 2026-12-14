@@ -4,7 +4,7 @@ import {
   EnvelopeOpen, FileCsv, FileXls, FileText, Globe, GraduationCap, HourglassMedium, Info, Key, Lightbulb, ListChecks, Lock, MapPin,
   Megaphone, PencilSimpleLine, PenNib, Path, Plus, Printer, PuzzlePiece, Question, ShieldCheck, SignOut, SlidersHorizontal, Sparkle,
   Star, Student, Target, Trash, UploadSimple, User, Users, UsersThree, Warning, WarningCircle, X, List,
-  Phone, Clock, Envelope, FacebookLogo, YoutubeLogo, TiktokLogo, Quotes, Images, Trophy, Exam, MapTrifold, ChatCircleDots, SealCheck, Certificate, NavigationArrow, Eye,
+  Phone, Clock, Envelope, FacebookLogo, YoutubeLogo, TiktokLogo, Quotes, Images, Trophy, Exam, MapTrifold, ChatCircleDots, SealCheck, Certificate, NavigationArrow, Eye, EyeSlash,
 } from '@phosphor-icons/react';
 
 /* Bộ biểu tượng mềm, bo tròn (Phosphor – kiểu duotone hai tông) thay cho bộ đặc, góc cạnh.
@@ -22,7 +22,7 @@ const MAP = {
   sliders: SlidersHorizontal, star: Star, 'trash-can': Trash, 'triangle-exclamation': Warning, upload: UploadSimple, user: User,
   'user-graduate': Student, users: Users, 'users-gear': UsersThree, 'wand-magic-sparkles': Sparkle, xmark: X, bars: List, bookmarks: Bookmarks,
   phone: Phone, clock: Clock, envelope: Envelope, facebook: FacebookLogo, youtube: YoutubeLogo, tiktok: TiktokLogo, quote: Quotes, images: Images,
-  trophy: Trophy, exam: Exam, map: MapTrifold, chat: ChatCircleDots, 'seal-check': SealCheck, certificate: Certificate, directions: NavigationArrow, eye: Eye,
+  trophy: Trophy, exam: Exam, map: MapTrifold, chat: ChatCircleDots, 'seal-check': SealCheck, certificate: Certificate, directions: NavigationArrow, eye: Eye, 'eye-slash': EyeSlash,
 };
 
 export function Icon({ name, className = '', weight = 'duotone', size = '1.2em', ...p }) {

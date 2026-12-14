@@ -59,7 +59,14 @@ export const folder = {
   async write(json, now = Date.now()) {
     const h = await folder.handle(); if (!h) throw new Error('Chưa chọn thư mục sao lưu.');
     if ((await h.queryPermission({ mode: 'readwrite' })) !== 'granted') throw new Error('Cần cho phép ghi vào thư mục sao lưu.');
-    const name = `abc-backup-${dayOf(now)}.json`, f = await h.getFileHandle(name, { create: true }), w = await f.createWritable();
+    const name = `abc-backup-${dayOf(now)}.json`, f = await h.getFileHandle(name, { create: true });
+    const previous = await f.getFile();
+    const existingRev = previous.size ? summarize(await previous.text()).rev : undefined;
+    const revision = summarize(json).rev;
+    if (Number.isSafeInteger(existingRev) && Number.isSafeInteger(revision) && existingRev > revision) {
+      return { file: name, retainedNewer: true };
+    }
+    const w = await f.createWritable();
     try { await w.write(json); await w.close(); } catch (e) { try { await w.abort(); } catch { /* bỏ qua */ } throw e; }
     const cut = dayOf(now - FOLDER_KEEP_DAYS * 864e5); let removed = 0;
     try { for await (const [n, ent] of h.entries()) { const m = FILE_RE.exec(n); if (m && ent.kind === 'file' && m[1] < cut) { await h.removeEntry(n); removed++; } } } catch { /* dọn tệp cũ lỗi không quan trọng */ }
@@ -75,20 +82,38 @@ export const folder = {
 
 /* ---------- Điều phối: gọi sau mỗi lần lưu dữ liệu thành công ---------- */
 const meta = { snapAt: 0, folderAt: 0, busy: false, lastError: '' };
+let queue = Promise.resolve();
 export const status = () => ({ ...meta });
 /* json: chuỗi dữ liệu hiện tại. force=true bỏ qua giới hạn thời gian ("Sao lưu ngay"). onChange(info) để cập nhật giao diện. */
-export async function auto(json, { force = false, now = Date.now(), onChange } = {}) {
-  if (meta.busy && !force) return;
+export function auto(json, { force = false, now = Date.now(), onChange } = {}) {
+  const task = () => writeBackup(json, force, now, onChange);
+  const queued = queue.then(async () => {
+    try {
+      const locks = globalThis.navigator?.locks;
+      return locks ? await locks.request('abc-center-backup', task) : await task();
+    } catch (e) {
+      meta.lastError = 'Không thể sao lưu: ' + (e.message || e);
+      return { snapshot: false, folder: null, error: meta.lastError };
+    }
+  });
+  queue = queued;
+  return queued;
+}
+
+async function writeBackup(json, force, now, onChange) {
   meta.busy = true; const res = { snapshot: false, folder: null, error: '' };
   try {
     if (force || now - meta.snapAt >= SNAP_EVERY_MS) {
       if (!meta.snapAt) { const l = await snapshots.list().catch(() => []); if (l[0]) meta.snapAt = l[0].at; }
-      if (force || now - meta.snapAt >= SNAP_EVERY_MS) { await snapshots.add(json, force ? 'Thủ công' : 'Tự động', now); meta.snapAt = now; res.snapshot = true; }
+      if (force || now - meta.snapAt >= SNAP_EVERY_MS) { await snapshots.add(json, force ? 'Thủ công' : 'Tự động', now); meta.snapAt = Math.max(meta.snapAt, now); res.snapshot = true; }
     }
   } catch (e) { res.error = 'Bản chụp trong trình duyệt: ' + (e.message || e); }
   try {
     const st = await folder.state();
-    if (st.state === 'granted' && (force || now - meta.folderAt >= FOLDER_EVERY_MS)) { res.folder = await folder.write(json, now); meta.folderAt = now; }
+    if (st.state === 'granted' && (force || now - meta.folderAt >= FOLDER_EVERY_MS)) {
+      res.folder = await folder.write(json, now);
+      if (!res.folder.retainedNewer) meta.folderAt = Math.max(meta.folderAt, now);
+    }
     else if (st.state === 'prompt' || st.state === 'denied') res.error = res.error || 'Thư mục sao lưu cần được cho phép lại.';
   } catch (e) { res.error = res.error || 'Thư mục sao lưu: ' + (e.message || e); }
   meta.lastError = res.error; meta.busy = false;

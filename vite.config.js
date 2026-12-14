@@ -11,6 +11,10 @@ function seo(mode) {
   return {
     name: 'abc-seo',
     transformIndexHtml(html) {
+      if (mode !== 'web') {
+        return html.replace(/<title>.*?<\/title>/, `<title>${esc(SITE.name)} – Quản lý đào tạo</title>`)
+          .replace(/<meta name="description"[^>]*>/, '<meta name="robots" content="noindex">');
+      }
       const title = `${SITE.fullName} – Tiếng Anh thiếu nhi, giao tiếp, IELTS tại ${SITE.city}`;
       const url = SITE.url ? SITE.url.replace(/\/$/, '') + '/' : '';
       const img = SITE.heroImage ? (url ? url + SITE.heroImage : SITE.heroImage) : '';
@@ -24,7 +28,6 @@ function seo(mode) {
         `<meta property="og:description" content="${esc(SITE.description)}">`,
         url && `<meta property="og:url" content="${esc(url)}">`, url && `<link rel="canonical" href="${esc(url)}">`,
         img && `<meta property="og:image" content="${esc(img)}">`,
-        mode !== 'web' && `<meta name="robots" content="noindex">`, // phần mềm nội bộ không cần lên Google
       ].filter(Boolean).join('\n');
       return html.replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`).replace(/<meta name="description"[^>]*>/, meta).replace('<div id="root"></div>', `<div id="root"></div>\n${noscript}`);
     },
@@ -46,7 +49,19 @@ export default defineConfig(({ mode }) => ({
   base: './',
   define: { 'import.meta.env.VITE_PUBLIC_ONLY': JSON.stringify(mode === 'web' ? '1' : '') },
   // Bản website không chép site-data.json vào bản nội bộ và ngược lại: dùng chung thư mục public/
-  build: { outDir: mode === 'web' ? 'dist-web' : 'dist' },
+  build: {
+    outDir: mode === 'web' ? 'dist-web' : 'dist',
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-react', test: /node_modules[\\/]react(-dom)?[\\/]/ },
+            { name: 'vendor-icons', test: /node_modules[\\/]@phosphor-icons[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   server: { port: mode === 'web' ? 5180 : 5173, strictPort: true, open: true },
   preview: { port: mode === 'web' ? 5180 : 5173, strictPort: true, open: true },
 }));

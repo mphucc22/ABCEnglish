@@ -17,7 +17,7 @@ export function publicData(db) {
     teachers: teachers.map(({ id, name, specialty, photo, degree, ielts, bio }) => ({ id, name, specialty: specialty || '', photo: photo || '', degree: degree || '', ielts: ielts || '', bio: bio || '' })),
     classes: db.classes.filter((c) => c.status === 'Mở đăng ký').map((c) => ({
       id: c.id, code: c.code, courseId: c.courseId, branchId: c.branchId, startDate: c.startDate || '',
-      schedule: R.scheduleText(c), seats: Math.max(0, CFG.maxStudents - live(c.id)),
+      schedule: R.scheduleText(c), seats: Math.max(0, R.classMax(c) - live(c.id)),
     })),
     stats: {
       branches: db.branches.length,

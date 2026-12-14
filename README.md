@@ -14,15 +14,19 @@ Cài **Node.js bản LTS** (https://nodejs.org) một lần, rồi nhấp đúp 
 npm install
 npm run build && npm run preview   # chạy bản đóng gói, ổn định cho dùng hằng ngày
 npm run dev                        # chế độ phát triển (khi cần sửa mã)
-npm test                           # 83 ca kiểm thử luật nghiệp vụ (không cần trình duyệt)
+npm test                           # kiểm thử luật nghiệp vụ (không cần trình duyệt)
 npm run build:web                  # WEBSITE TUYỂN SINH công khai (thư mục dist-web) – xem WEBSITE.md
 ```
 
-> **Website tuyển sinh:** trang chủ của phần mềm này dành cho máy nội bộ. Để đưa lên mạng cho khách xem, dùng bản `build:web` và làm theo **[WEBSITE.md](WEBSITE.md)** (điền hotline/Zalo/ảnh/cảm nhận trong `src/site.config.js`, cho form gửi về Google Sheets).
+Phần mềm nội bộ mở thẳng màn hình đăng nhập. Nếu phiên đăng nhập còn hiệu lực, địa chỉ gốc mở trang Tổng quan.
+
+> **Website tuyển sinh:** dùng bản `build:web` riêng cho khách xem. Xem **[WEBSITE.md](WEBSITE.md)** để cấu hình thông tin liên hệ và nơi nhận form tư vấn.
 Sau khi sửa mã, xóa thư mục `dist` (hoặc chạy lại `npm run build`) để bản đóng gói nhận thay đổi.
 
 ## Tài khoản demo (mật khẩu 123456)
 quanly (Quản lý đào tạo) · ghidanh (Ghi danh) · ketoan (Kế toán) · gv1, gv2 (Giáo viên). Có thể tạo thêm tài khoản **Chủ trung tâm (chỉ xem)** ở mục Nhân viên.
+
+Để giao mỗi cơ sở cho một quản lý, vào **Nhân viên → Quản lý theo cơ sở → Tạo quản lý** bằng tài khoản toàn hệ thống. Tài khoản mới được gắn với cơ sở đã chọn và sử dụng lớp, lịch, học viên, tư vấn, thu chi, báo cáo của cơ sở đó. Tài khoản toàn hệ thống quản lý nhân viên, danh mục, sao lưu và các việc liên cơ sở. Các tài khoản dùng chung dữ liệu khi mở ứng dụng trong cùng trình duyệt và địa chỉ.
 
 Lần mở đầu tiên hệ thống tự tạo dữ liệu demo. Dùng mục **Nhân viên** (tài khoản quản lý) để thêm/sửa tài khoản thật, rồi "Khôi phục dữ liệu demo" khi muốn làm sạch.
 
@@ -30,7 +34,7 @@ Lần mở đầu tiên hệ thống tự tạo dữ liệu demo. Dùng mục **
 - **Mọi tài khoản:** tự **Đổi mật khẩu** (thanh bên). Nhập sai mật khẩu 5 lần thì **tạm khóa đăng nhập 5 phút** (có đếm ngược; tải lại trang không xóa được).
 - **Tổng quan – "Việc cần làm hôm nay"** (theo vai trò): buổi chưa điểm danh, ca chờ xác nhận chấm công, yêu cầu chờ duyệt, lớp sắp khai giảng thiếu sĩ số / đủ sĩ số để mở, giữ chỗ và phiếu bảo lưu sắp hết hạn, khách tư vấn chưa gọi lại, đợt đóng tiền quá hạn, học viên còn nợ, học viên vắng liên tiếp từ 3 buổi. Mỗi mục có nút "Xử lý ngay".
 - **Giáo viên:** **Lịch dạy của tôi** (tuần / danh sách / **Thống kê ca dạy**); điểm danh + nhập điểm BTVN (0–10); trang **Bảng điểm** có bảng điểm BTVN, điểm danh và tab **Nhận xét & phiếu kết quả** (viết nhận xét từng học viên, in phiếu kết quả A4 cho 1 học viên hoặc cả lớp).
-- **Quản lý – Chấm công giáo viên:** mỗi buổi đã điểm danh là một ca chờ duyệt; quản lý xác nhận hoặc từ chối (kèm lý do). Chỉ ca đã xác nhận mới được công nhận. (Không tính lương.)
+- **Chấm công và thù lao:** quản lý đặt lịch rảnh, đơn giá theo ca hoặc giờ cho giáo viên và trợ giảng trong **Danh mục**. Ghi nhận trợ giảng có mặt trước khi duyệt ca. **Thu chi → Bảng thù lao** tổng hợp các ca đã duyệt. Kế toán ghi khoản chi khi thực trả.
 - **Quản lý – Giấy chứng nhận:** in cho học viên **Hoàn thành** của lớp đã kết thúc, chuyên cần ≥ 80% (`CFG.certMinAttendance`).
 - **Quản lý – Giảm học phí / học bổng:** theo % hoặc số tiền, bắt buộc ghi lý do, lưu giá niêm yết. Chuyển lớp giữ nguyên tỷ lệ giảm.
 - **Kế toán / Quản lý – Chia đợt đóng học phí:** lập kế hoạch tối đa 12 đợt (tổng phải đúng bằng học phí); đợt quá hạn / sắp đến hạn vào "Việc cần làm". **In biên lai** A5 có số tiền bằng chữ.
@@ -40,10 +44,11 @@ Lần mở đầu tiên hệ thống tự tạo dữ liệu demo. Dùng mục **
 - **Quản lý – Sao lưu tự động:** chọn một thư mục trên máy (Chrome/Edge), mỗi ngày tự ghi `abc-backup-năm-tháng-ngày.json` (giữ 30 ngày); đồng thời giữ 10 bản chụp gần nhất trong trình duyệt và **khôi phục** được bằng một lần bấm (luôn giữ bản "trước khi khôi phục" để quay lại).
 
 - **Kế toán / Quản lý – Thu chi & lãi lỗ:** ghi khoản chi theo hạng mục và chi nhánh (lương, mặt bằng, marketing…), xem lãi/lỗ theo tháng: tiền thu học phí − hoàn tiền − chi phí. Xuất Excel. Hủy khoản chi phải ghi lý do.
-- **Nhắc phụ huynh (Ghi danh, Kế toán, Quản lý):** soạn sẵn tin nhắc học phí đến hạn/còn nợ, vắng liên tiếp, sắp khai giảng. Bấm Zalo (sao chép tin + mở chat) hoặc SMS, đánh dấu "đã nhắc" để không nhắc trùng. Hồ sơ học viên có thêm tên và điện thoại phụ huynh.
-- **Giáo viên / Quản lý – Điểm thi đầu vào và cuối kỳ** (Bảng điểm → tab Điểm thi): tính mức tiến bộ từng học viên và trung bình lớp, xuất Excel.
+- **Điểm danh và nhắc liên hệ:** ghi nhận có mặt, đi muộn, nghỉ có phép và vắng. Nghỉ có phép cần lý do và được xếp học bù theo quy định. Ứng dụng soạn tin nhắn cho nhân viên. Sau khi gửi qua Zalo hoặc SMS, nhân viên bấm **Đánh dấu đã gửi**.
+- **Bảng điểm:** nhập điểm tổng và điểm nghe, nói, đọc, viết đầu vào và cuối kỳ. Xem tiến bộ, xuất Excel và in phiếu kết quả. Chọn thang điểm trong **Danh mục → Khóa học**.
 - **Chủ trung tâm (chỉ xem):** xem tổng quan, lớp, học viên, học phí, thu chi, báo cáo, tư vấn, nhật ký; mọi thao tác ghi đều bị chặn.
-- **Tư vấn:** cột Nhu cầu (học thử / kiểm tra trình độ / tư vấn), Nguồn; bấm số để gọi hoặc mở Zalo; **nhập khách từ Google Sheets/Excel** (bỏ qua khách đã có).
+- **Tư vấn → ghi danh:** thêm hoặc nhập khách từ Excel/CSV, giao người phụ trách, ghi liên hệ và đặt lịch tư vấn, học thử, kiểm tra. Trong hồ sơ tư vấn, nhập kết quả kiểm tra rồi tạo hoặc liên kết hồ sơ học viên và xếp lớp. Ghi danh được xác nhận theo mức học phí quy định.
+- **Đăng ký tiếp và báo cáo:** trong hồ sơ học viên, chọn **Đăng ký tiếp** ở khóa đã hoàn thành. Mục **Báo cáo** có tỷ lệ ghi danh theo nguồn và tỷ lệ tái đăng ký.
 
 ## Dữ liệu nằm ở đâu và cách không mất dữ liệu
 Dữ liệu gắn với **trình duyệt + địa chỉ** `http://localhost:5173`. Vì vậy:
@@ -69,4 +74,4 @@ Dữ liệu gắn với **trình duyệt + địa chỉ** `http://localhost:5173
 Sĩ số 10–20; đóng ≥ 50% học phí mới xác nhận chỗ; bảo lưu khi đã học ≤ 50% số buổi, hạn 3 tháng; chuyển lớp chỉ giữa các khóa cùng cấp độ (lệch phí: đắt hơn đóng thêm, rẻ hơn cộng số dư); tiền giữ lại khi rời lớp giữa chừng = đã đóng − giá trị buổi đã học; giữ chỗ 7 ngày; sửa điểm danh cũ >7 ngày chỉ quản lý; học bù tối đa 2 buổi/đăng ký ở lớp khác cùng khóa; chỉ Quản lý đào tạo được duyệt.
 
 ## Giao diện
-Giao diện theo mẫu Figma "English Learning Center Website": nền kem, chữ Manrope đậm, xanh navy `#102A43`, san hô `#FF654F`, vàng nghệ `#F7B731`, xanh ngọc `#4FB3A8`, nút bo tròn dạng viên thuốc, thẻ bo góc lớn. Bảng màu và phông nằm trong `src/index.css` (khối `@theme`; các thang màu blue/indigo/slate của Tailwind được gán lại sang bảng màu này nên đổi một chỗ là cả ứng dụng đổi theo). Phông Manrope và bộ biểu tượng Phosphor (kiểu duotone bo tròn, trong `src/icons.jsx`) được đóng gói sẵn trong ứng dụng (không cần internet). Đổi slogan ở `SLOGAN` trong `src/pages/public.jsx`.
+Giao diện theo mẫu Figma "English Learning Center Website": nền kem, chữ Manrope đậm, xanh navy `#102A43`, san hô `#FF654F`, vàng nghệ `#F7B731`, xanh ngọc `#4FB3A8`, nút bo tròn dạng viên thuốc, thẻ bo góc lớn. Bảng màu và phông nằm trong `src/index.css` (khối `@theme`; các thang màu blue/indigo/slate của Tailwind được gán lại sang bảng màu này nên đổi một chỗ là cả ứng dụng đổi theo). Phông Manrope và bộ biểu tượng Phosphor (kiểu duotone bo tròn, trong `src/icons.jsx`) được đóng gói sẵn trong ứng dụng (không cần internet).

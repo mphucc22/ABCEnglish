@@ -72,7 +72,12 @@ const Seed = {
       R.confirmed(db, c1.id).forEach((e, i) => db.attendance.push({ id: U.id('at'), sessionId: s.id, enrollmentId: e.id, studentId: e.studentId, status: (i + k) % 6 === 0 ? 'Vắng' : 'Có mặt' }));
     });
 
-    const back = (c) => db.enrollments.filter((e) => e.classId === c.id).forEach((e) => { e.createdAt = U.addDays(R.by(db, 'classes', c.id).startDate, -7); }); // ghi danh trước ngày khai giảng
+    const back = (c) => db.enrollments.filter((e) => e.classId === c.id).forEach((e) => {
+      e.createdAt = U.addDays(c.startDate, -7);
+      if (e.confirmedAt) e.confirmedAt = e.createdAt;
+      delete e.confirmedTime;
+      delete e.joinedAfterHeld;
+    }); // dữ liệu mẫu đã xác nhận trước các buổi học trong quá khứ
     back(c1);
 
     // 2) A2 – Hà Đông: chưa đủ sĩ số tối thiểu (để minh họa luật mở lớp)

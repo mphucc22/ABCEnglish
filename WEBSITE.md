@@ -8,10 +8,10 @@ Dự án có **hai bản** dùng chung mã nguồn:
 | Ai dùng | Nhân viên, tại máy trung tâm (`localhost:5173`) | Khách trên mạng |
 | Có đăng nhập, quản lý | Có | **Không** (chỉ có trang chủ) |
 | Dữ liệu khóa học, lớp | Lấy trực tiếp từ phần mềm | Từ tệp `public/site-data.json` bạn xuất ra |
-| Form tư vấn | Lưu vào mục **Tư vấn** | Gửi tới **Google Sheets** (hoặc dịch vụ form) |
+| Form tư vấn | Nhập khách vào mục **Tư vấn** từ tệp Excel hoặc CSV | Gửi tới **Google Sheets** (hoặc dịch vụ form) |
 | Lên Google | Không (`noindex`) | Có (thẻ SEO, `robots.txt`, `sitemap.xml`) |
 
-**Không đưa thư mục `dist` (phần mềm nội bộ) lên mạng.** Nếu đưa lên, mỗi khách sẽ có một kho dữ liệu demo riêng trong trình duyệt của họ, và thông tin họ điền không đến được trung tâm.
+Phần mềm nội bộ mở thẳng màn hình đăng nhập. Khi đưa website tuyển sinh lên mạng, dùng thư mục `dist-web`.
 
 ## Bước 1. Điền thông tin thật vào `src/site.config.js`
 - `hotline`, `zalo`, `email`, `facebook`, `hours`, `url`.
@@ -19,7 +19,7 @@ Dự án có **hai bản** dùng chung mã nguồn:
 - `testimonials` (cảm nhận), `results` (kết quả thi), `outcomeGuarantee` (cam kết đầu ra). Chỉ ghi thông tin có thật và đã được học viên/phụ huynh đồng ý.
 - `extraStats`: con số thật trung tâm tự nhập (vd "10+ năm kinh nghiệm"). Con số tự tính chỉ hiện khi đạt ngưỡng `statsMin`, nên trang không còn hiện "0 lượt hoàn thành".
 
-Mục nào còn trống thì khách không thấy mục đó. Khi bạn đăng nhập phần mềm rồi mở trang chủ, các mục còn thiếu hiện khung nét đứt **"Cần bổ sung"**.
+Website ẩn các mục chưa có nội dung. Xem trước bằng `npm run preview:web` sau khi đóng gói.
 
 Ảnh, bằng cấp và điểm IELTS của giáo viên nhập trong phần mềm: **Danh mục → Giáo viên → Sửa**.
 
