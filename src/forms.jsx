@@ -5,7 +5,7 @@ import { by, vnd, dmy, enLabel } from './lib/util.js';
 import * as Backup from './lib/backup.js';
 import { useEffect, useState } from 'react';
 
-const Hint = ({ children }) => <p className="mt-1 text-slate-500">{children}</p>;
+const Hint = ({ children }) => <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5c6f91]">{children}</p>;
 const seats = (db, c) => R.classMax(c) - R.live(db, c.id).length;
 
 export function NewClassForm() {
@@ -156,7 +156,7 @@ export function PayForm({ eid }) {
     <Form title={`Thu học phí – ${st.name}`} ok="Ghi nhận thu" celebrate confirm="Bạn có chắc chắn muốn ghi nhận khoản thu này?" onSubmit={(fd) => { const p = R.addPayment(db, user, eid, { amount: fd.get('amount'), method: fd.get('method'), note: fd.get('note') }); return `Đã lập phiếu thu ${p.no}`; }}>
       <p className="mb-3">Lớp <b>{by(db, 'classes', e.classId).code}</b> · {R.hasExitSettlement(e) ? 'phí các buổi đã học' : 'học phí'} {vnd(R.feeToCollect(e))}
         {!R.hasExitSettlement(e) && e.discount && <> (đã giảm {vnd(e.discount.amount)}: {e.discount.reason})</>} · còn nợ <b>{vnd(due)}</b></p>
-      <Fld label="Số tiền (₫)"><In required type="number" name="amount" defaultValue={due} min="1" max={due} /></Fld>
+      <Fld label="Số tiền (đ)"><In required type="number" name="amount" defaultValue={due} min="1" max={due} /></Fld>
       <Fld label="Hình thức"><Sel required name="method" options={[['Tiền mặt', 'Tiền mặt'], ['Chuyển khoản', 'Chuyển khoản'], ...(st.balance > 0 ? [['Số dư', `Trừ số dư (${vnd(st.balance)})`]] : [])]} /></Fld>
       <Fld label="Ghi chú"><In name="note" /></Fld>
     </Form>
@@ -166,10 +166,14 @@ export function PayForm({ eid }) {
 export function ReserveForm({ eid }) {
   const { db, user } = useStore();
   const e = by(db, 'enrollments', eid), c = by(db, 'classes', e.classId), total = R.sessions(db, c.id).length, done = R.heldFor(db, e);
+  const paid = R.paid(db, e.id), studied = R.studied(db, e);
   return (
     <Form title="Yêu cầu bảo lưu" ok="Gửi yêu cầu" onSubmit={(fd) => { R.createRequest(db, user, 'reserve', { enrollmentId: eid }, fd.get('reason')); return 'Đã gửi yêu cầu bảo lưu – chờ duyệt'; }}>
       <p className="mb-3"><b>{enLabel(db, e)}</b> – đã học {done}/{total} buổi.</p>
-      <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[13.5px] text-amber-900">Chỉ bảo lưu khi đã học không quá {CFG.maxReservePct * 100}% số buổi. Học phí các buổi chưa học được giữ lại, hạn bảo lưu {CFG.reserveMonths} tháng kể từ ngày duyệt.</div>
+      <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[13.5px] text-amber-900">
+        Chỉ bảo lưu khi đã học không quá {CFG.maxReservePct * 100}% số buổi. Học phí các buổi chưa học được giữ lại, hạn bảo lưu {CFG.reserveMonths} tháng kể từ ngày duyệt.
+        {studied > paid && <> Hiện đã đóng <b>{vnd(paid)}</b>, phí buổi đã học <b>{vnd(studied)}</b> → công nợ cần thu sau khi duyệt <b>{vnd(studied - paid)}</b>.</>}
+      </div>
       <Fld label="Lý do bảo lưu"><Area required name="reason" /></Fld>
     </Form>
   );
@@ -231,9 +235,9 @@ export function ProfileView({ id }) {
         {s.placement.note && <p className="whitespace-pre-wrap">{s.placement.note}</p>}
       </div>}
       <H3>Các lần đăng ký</H3>
-      <Table head={['Lớp', 'Trạng thái', 'Học phí', 'Đã đóng', 'Còn phải thu', '']} right={[2, 3, 4]} rows={ens.map((e) => <tr key={e.id}><td>{by(db, 'classes', e.classId).code}</td><td><Badge t={e.status} /></td><td className="text-right">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) && <div className="text-xs text-slate-500">Phí các buổi đã học</div>}</td><td className="text-right">{vnd(R.paid(db, e.id))}</td><td className="text-right">{R.canCollect(e) ? vnd(R.due(db, e)) : '—'}</td><td>{R.can(user, 'enroll') && e.status === 'Hoàn thành' && s.status === 'Hoạt động' && <Btn sm v="ghost" onClick={() => openModal(<RegisterStudentForm studentId={id} renewFrom={e.id} />)}>Đăng ký tiếp</Btn>}</td></tr>)} />
+      <Table head={['Lớp', 'Trạng thái', 'Học phí', 'Đã đóng', 'Còn phải thu', '']} right={[2, 3, 4]} rows={ens.map((e) => <tr key={e.id}><td>{by(db, 'classes', e.classId).code}</td><td><Badge t={e.status} /></td><td className="text-right">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) && <div className="text-[13px] text-[#64748b]">Phí các buổi đã học</div>}</td><td className="text-right">{vnd(R.paid(db, e.id))}</td><td className="text-right">{R.canCollect(e) ? vnd(R.due(db, e)) : '—'}</td><td>{R.can(user, 'enroll') && e.status === 'Hoàn thành' && s.status === 'Hoạt động' && <Btn sm v="ghost" onClick={() => openModal(<RegisterStudentForm studentId={id} renewFrom={e.id} />)}>Đăng ký tiếp</Btn>}</td></tr>)} />
       <H3>Sổ số dư {R.can(user, 'pay') && s.balance > 0 && <Btn sm className="ml-2" onClick={() => openModal(<RefundForm studentId={id} />)}>Hoàn tiền</Btn>}</H3>
-      <Table head={['Ngày', 'Nội dung', 'Ghi chú', 'Biến động', 'Số dư sau']} right={[3, 4]} rows={(db.ledger || []).filter((l) => l.studentId === id).slice().reverse().map((l) => <tr key={l.id}><td>{dmy(l.date)}</td><td>{l.type}</td><td>{l.note}</td><td className={`text-right font-semibold ${l.amount < 0 ? 'text-red-600' : 'text-green-700'}`}>{l.amount > 0 ? '+' : ''}{vnd(l.amount)}</td><td className="text-right">{s.sharedAcrossBranches ? '—' : vnd(l.balanceAfter)}</td></tr>)} />
+      <Table head={['Ngày', 'Nội dung', 'Ghi chú', 'Biến động', 'Số dư sau']} right={[3, 4]} rows={(db.ledger || []).filter((l) => l.studentId === id).slice().reverse().map((l) => <tr key={l.id}><td>{dmy(l.date)}</td><td>{l.type}</td><td>{l.note}</td><td className={`text-right font-semibold ${l.amount < 0 ? 'text-[#b42c43]' : 'text-[#1d635d]'}`}>{l.amount > 0 ? '+' : ''}{vnd(l.amount)}</td><td className="text-right">{s.sharedAcrossBranches ? '—' : vnd(l.balanceAfter)}</td></tr>)} />
       <H3>Bảo lưu</H3>
       <Table head={['Lớp', 'Học phí giữ lại', 'Hạn', 'Trạng thái', '']} rows={rvs.map((v) => {
         const st = R.rvStatus(v);
@@ -331,7 +335,7 @@ export function RefundForm({ studentId }) {
   return (
     <Form title={`Hoàn tiền – ${st.name}`} ok="Ghi nhận hoàn tiền" confirm="Bạn có chắc chắn đã hoàn số tiền này cho học viên?" onSubmit={(fd) => R.refundBalance(db, user, studentId, { amount: fd.get('amount'), method: fd.get('method'), note: fd.get('note') })}>
       <p className="mb-3">Số dư hiện có: <b>{vnd(st.balance)}</b></p>
-      <Fld label="Số tiền hoàn (₫)"><In required type="number" name="amount" defaultValue={st.balance} min="1" max={st.balance} /></Fld>
+      <Fld label="Số tiền hoàn (đ)"><In required type="number" name="amount" defaultValue={st.balance} min="1" max={st.balance} /></Fld>
       <Fld label="Hình thức"><Sel required name="method" options={[['Tiền mặt', 'Tiền mặt'], ['Chuyển khoản', 'Chuyển khoản']]} /></Fld>
       <Fld label="Ghi chú"><In name="note" /></Fld>
     </Form>
@@ -409,8 +413,8 @@ export function DiscountForm({ eid }) {
     <Form title={`Giảm học phí – ${st.name}`} ok="Áp dụng" confirm="Xác nhận thay đổi học phí của đăng ký này?" onSubmit={(fd) => R.setDiscount(db, user, eid, { kind: fd.get('kind'), value: fd.get('value'), reason: fd.get('reason') })}>
       <p className="mb-3">Lớp <b>{by(db, 'classes', e.classId).code}</b> · giá niêm yết <b>{vnd(list)}</b> · đã đóng <b>{vnd(R.paid(db, e.id))}</b>{d && <> · đang giảm <b>{vnd(d.amount)}</b> ({d.reason})</>}</p>
       <Row2>
-        <Fld label="Hình thức giảm"><Sel name="kind" value={kind} onChange={(x) => setKind(x.target.value)} options={[['pct', 'Theo phần trăm (%)'], ['amt', 'Theo số tiền (₫)']]} /></Fld>
-        <Fld label={kind === 'pct' ? 'Phần trăm giảm (0–100)' : 'Số tiền giảm (₫)'}><In required type="number" name="value" min="0" max={kind === 'pct' ? 100 : list} step={1} value={val} onChange={(x) => setVal(x.target.value)} /></Fld>
+        <Fld label="Hình thức giảm"><Sel name="kind" value={kind} onChange={(x) => setKind(x.target.value)} options={[['pct', 'Theo phần trăm (%)'], ['amt', 'Theo số tiền (đ)']]} /></Fld>
+        <Fld label={kind === 'pct' ? 'Phần trăm giảm (0–100)' : 'Số tiền giảm (đ)'}><In required type="number" name="value" min="0" max={kind === 'pct' ? 100 : list} step={1} value={val} onChange={(x) => setVal(x.target.value)} /></Fld>
       </Row2>
       <div className="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[13.5px] text-emerald-900">Giảm <b>{vnd(amt)}</b> → học phí phải đóng <b>{vnd(Math.max(0, list - amt))}</b>. Nhập 0 để bỏ giảm giá.</div>
       <Fld label="Lý do (học bổng, anh em ruột, khuyến mãi…)"><In name="reason" defaultValue={d ? d.reason : ''} /></Fld>

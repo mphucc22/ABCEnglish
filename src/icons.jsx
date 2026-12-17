@@ -7,7 +7,7 @@ import {
   Phone, Clock, Envelope, FacebookLogo, YoutubeLogo, TiktokLogo, Quotes, Images, Trophy, Exam, MapTrifold, ChatCircleDots, SealCheck, Certificate, NavigationArrow, Eye, EyeSlash,
 } from '@phosphor-icons/react';
 
-/* Bộ biểu tượng mềm, bo tròn (Phosphor – kiểu duotone hai tông) thay cho bộ đặc, góc cạnh.
+/* Bộ biểu tượng nét mảnh đồng nhất (Phosphor – kiểu regular rõ nét ở kích thước nhỏ).
  * Tên giữ theo quy ước cũ (vd 'arrow-right', 'fa-bell') nên mã gọi không cần đổi. */
 const MAP = {
   'arrow-left': ArrowLeft, 'arrow-right': ArrowRight, 'arrows-rotate': ArrowsClockwise, 'rotate-left': ArrowCounterClockwise,
@@ -25,7 +25,7 @@ const MAP = {
   trophy: Trophy, exam: Exam, map: MapTrifold, chat: ChatCircleDots, 'seal-check': SealCheck, certificate: Certificate, directions: NavigationArrow, eye: Eye, 'eye-slash': EyeSlash,
 };
 
-export function Icon({ name, className = '', weight = 'duotone', size = '1.2em', ...p }) {
+export function Icon({ name, className = '', weight = 'regular', size = '1.15em', ...p }) {
   const C = MAP[String(name).replace(/^fa-/, '')];
   return C ? <C aria-hidden="true" size={size} weight={weight} className={`inline-block shrink-0 ${className}`} {...p} /> : null;
 }

@@ -68,64 +68,63 @@ function Shell({ page = 'dashboard', arg }) {
         <a href="#/app/dashboard" className="flex items-center gap-2.5 font-extrabold no-underline"><span className="abc-logo !size-9 !text-base">A</span>ABC English</a>
         <button type="button" aria-label="Mở menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)} className="grid size-9 cursor-pointer place-items-center rounded-lg border border-[#dce4f2] bg-[#f5f8ff] text-lg text-[#132347] hover:bg-[#e8f0ff]"><Icon name={navOpen ? 'xmark' : 'bars'} /></button>
       </div>
-      <aside className={`no-print ${navOpen ? 'flex' : 'hidden'} flex-wrap gap-1 border-r border-[#e2eaf6] bg-white p-4 text-[#4e5f80] md:sticky md:top-0 md:!block md:h-screen md:overflow-auto md:px-4 md:py-5`}>
-        <a href="#/app/dashboard" className="flex w-full items-center gap-3 px-2 pb-5 text-[#132347] no-underline">
+      <aside className={`no-print ${navOpen ? 'flex' : 'hidden'} flex-wrap gap-1 border-r border-[#d6dfec] bg-white p-4 text-[#475569] md:sticky md:top-0 md:!block md:h-screen md:overflow-auto md:px-4 md:py-5`}>
+        <a href="#/app/dashboard" className="flex w-full items-center gap-3 px-2 pb-5 text-[#0f172a] no-underline">
           <span className="abc-logo shrink-0">A</span>
           <span className="leading-tight">
-            <b className="font-display block text-[17px] font-extrabold tracking-tight text-[#132347]">ABC English</b>
-            <small className="text-[11px] font-semibold tracking-wide text-[#6b7c9c] uppercase">{branch?.name || 'Quản lý đào tạo'}</small>
+            <b className="font-display block text-[17px] font-extrabold tracking-tight text-[#0f172a]">ABC English</b>
+            <small className="text-xs font-medium tracking-wide text-[#64748b]">{branch?.name || 'Quản lý đào tạo'}</small>
           </span>
         </a>
         <nav className="space-y-1 w-full" aria-label="Menu chính">
-          {[["Tổng quan",["dashboard"]],["Tuyển sinh",["leads","students","enrollments","remind"]],["Đào tạo",["classes","timetable","attendance","scores","timekeeping","requests"]],["Tài chính",["payments","finance","reports"]],["Hệ thống",["staff","master","audit"]]].filter(([,keys])=>keys.some(k=>menu.includes(k))).map(([label,keys])=><div key={label} className="mb-3"><p className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-[#8d9cb8]">{label}</p>{keys.filter(k=>menu.includes(k)).map((k) => (
+          {[["Tổng quan",["dashboard"]],["Tuyển sinh",["leads","students","enrollments","remind"]],["Đào tạo",["classes","timetable","attendance","scores","timekeeping","requests"]],["Tài chính",["payments","finance","reports"]],["Hệ thống",["staff","master","audit"]]].filter(([,keys])=>keys.some(k=>menu.includes(k))).map(([label,keys])=><div key={label} className="mb-3.5"><p className="px-3 pt-2 pb-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[#64748b]">{label}</p>{keys.filter(k=>menu.includes(k)).map((k) => (
             <a
               key={k}
               href={`#/app/${k}`}
               aria-current={k === key ? 'page' : undefined}
-              className={`nav-item flex items-center gap-3 rounded-lg px-3.5 py-2 text-sm ${
+              className={`nav-item flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${
                 k === key
-                  ? 'fintora-nav-active font-bold'
-                  : 'border border-transparent font-medium text-[#4e5f80] hover:bg-[#f2f6ff] hover:text-[#132347]'
+                  ? 'fintora-nav-active font-semibold'
+                  : 'border border-transparent font-medium text-[#334155] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
               }`}
             >
-              <Icon name={MENU[k][0]} size="1.2em" weight={k === key ? "fill" : "duotone"} className={k === key ? 'text-[#2b4cb0]' : 'text-[#8494b2]'} />
+              <Icon name={MENU[k][0]} size={18} weight={k === key ? "bold" : "regular"} className={k === key ? 'text-[#2557d6]' : 'text-[#64748b]'} />
               <span className="flex-1">{k === 'timetable' && user.role === 'teacher' ? 'Lịch dạy' : MENU[k][1]}</span>
-              {k === key && <span className="size-1.5 rounded-full bg-[#3458c4]" />}
             </a>
           ))}</div>)}
         </nav>
-        <div className="mt-5 w-full border-t border-[#e8eef9] pt-4 text-[13px]">
-          <div className="flex items-center gap-3 rounded-xl border border-[#e2eaf6] bg-[#f6f9ff] p-2.5">
-            <i className="grid size-9 place-items-center rounded-lg bg-[#dce8ff] font-extrabold text-[#132347] not-italic">
+        <div className="mt-5 w-full border-t border-[#e2e8f0] pt-4 text-[13px]">
+          <div className="flex items-center gap-3 rounded-xl border border-[#dce3ee] bg-[#f8fafc] p-2.5">
+            <i className="grid size-9 place-items-center rounded-lg bg-[#e2e8f0] font-bold text-[#0f172a] not-italic">
               {user.name.split(' ').slice(-1)[0][0]}
             </i>
             <div className="min-w-0 flex-1">
-              <b className="block truncate text-sm text-[#132347]">{user.name}</b>
-              <span className="inline-block text-[11px] font-semibold text-[#6b7c9c]">{branchId ? 'Quản lý cơ sở' : ROLE[user.role]}</span>
+              <b className="block truncate text-sm text-[#0f172a]">{user.name}</b>
+              <span className="inline-block text-xs font-medium text-[#64748b]">{branchId ? 'Quản lý cơ sở' : ROLE[user.role]}</span>
             </div>
           </div>
           <div className="mt-3 space-y-1">
-            <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); openModal(<ChangePasswordForm />); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#4e5f80] hover:bg-[#f2f6ff] hover:text-[#132347]">
-              <Icon name="key" className="w-4 text-center text-[#7c8ba8]" /> Đổi mật khẩu
+            <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); openModal(<ChangePasswordForm />); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#334155] hover:bg-[#f1f5f9] hover:text-[#0f172a]">
+              <Icon name="key" size={16} className="text-[#64748b]" /> Đổi mật khẩu
             </a>
-            <a href="#/login" onClick={() => setUser(null)} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50">
-              <Icon name="arrow-right-from-bracket" className="w-4 text-center" /> Đăng xuất
+            <a href="#/login" onClick={() => setUser(null)} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#334155] hover:bg-[#fff1f2] hover:text-[#be123c]">
+              <Icon name="arrow-right-from-bracket" size={16} className="text-[#64748b]" /> Đăng xuất
             </a>
             {isSystemManager(user) && (
               <>
-                <div className="my-2 border-t border-[#e8eef9]" />
-                <a href="#/app/dashboard" data-testid="open-backup" onClick={(e) => { e.preventDefault(); openModal(<BackupCenter />); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#6b7c9c] hover:bg-[#f2f6ff] hover:text-[#132347]">
-                  <Icon name="shield-halved" className="w-4 text-center" /> Sao lưu tự động
+                <div className="my-2 border-t border-[#e2e8f0]" />
+                <a href="#/app/dashboard" data-testid="open-backup" onClick={(e) => { e.preventDefault(); openModal(<BackupCenter />); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#475569] hover:bg-[#f1f5f9] hover:text-[#0f172a]">
+                  <Icon name="shield-halved" size={16} className="text-[#64748b]" /> Sao lưu tự động
                 </a>
-                <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); exportData(); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#6b7c9c] hover:bg-[#f2f6ff] hover:text-[#132347]">
-                  <Icon name="download" className="w-4 text-center" /> Sao lưu dữ liệu (JSON)
+                <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); exportData(); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#475569] hover:bg-[#f1f5f9] hover:text-[#0f172a]">
+                  <Icon name="download" size={16} className="text-[#64748b]" /> Sao lưu dữ liệu (JSON)
                 </a>
-                <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); fileRef.current?.click(); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#6b7c9c] hover:bg-[#f2f6ff] hover:text-[#132347]">
-                  <Icon name="upload" className="w-4 text-center" /> Nạp bản sao lưu
+                <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); fileRef.current?.click(); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#475569] hover:bg-[#f1f5f9] hover:text-[#0f172a]">
+                  <Icon name="upload" size={16} className="text-[#64748b]" /> Nạp bản sao lưu
                 </a>
                 <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files[0]; e.target.value = ''; if (f) ask({ title: 'Nạp bản sao lưu?', message: 'Toàn bộ dữ liệu hiện tại sẽ được thay bằng nội dung tệp sao lưu.', ok: 'Nạp', danger: true, onConfirm: () => importData(f) }); }} />
-                <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); ask({ title: 'Khôi phục dữ liệu demo?', message: 'Toàn bộ thay đổi bạn đã thực hiện sẽ bị xóa và dữ liệu demo ban đầu được nạp lại.', ok: 'Khôi phục', danger: true, onConfirm: reset }); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-50">
-                  <Icon name="rotate-left" className="w-4 text-center" /> Khôi phục dữ liệu demo
+                <a href="#/app/dashboard" onClick={(e) => { e.preventDefault(); ask({ title: 'Khôi phục dữ liệu demo?', message: 'Toàn bộ thay đổi bạn đã thực hiện sẽ bị xóa và dữ liệu demo ban đầu được nạp lại.', ok: 'Khôi phục', danger: true, onConfirm: reset }); }} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-[#475569] hover:bg-[#fffbeb] hover:text-[#b45309]">
+                  <Icon name="rotate-left" size={16} className="text-[#64748b]" /> Khôi phục dữ liệu demo
                 </a>
               </>
             )}

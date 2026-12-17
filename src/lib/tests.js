@@ -580,7 +580,7 @@ const Tests = (() => {
     ['INST', 'Chia đợt: tổng phải đúng bằng học phí, hạn tăng dần, tối đa 12 đợt; chỉ Kế toán/Quản lý', () => {
       const db = fresh(), c = mkClass(db); fill(db, c, 1, false); const e = db.enrollments[0], d = (n) => U.addDays(U.today(), n), fee = e.fee;
       throws(() => R.setPlan(db, ENR, e.id, [{ due: d(5), amount: fee }]), /quyền/); throws(() => R.setPlan(db, TCH, e.id, [{ due: d(5), amount: fee }]), /quyền/);
-      throws(() => R.setPlan(db, ACC, e.id, [{ due: d(5), amount: fee - 1 }]), /thiếu 1 ₫/); throws(() => R.setPlan(db, ACC, e.id, [{ due: d(5), amount: fee + 100 }]), /thừa/);
+      throws(() => R.setPlan(db, ACC, e.id, [{ due: d(5), amount: fee - 1 }]), /thiếu 1 đ/); throws(() => R.setPlan(db, ACC, e.id, [{ due: d(5), amount: fee + 100 }]), /thừa/);
       throws(() => R.setPlan(db, ACC, e.id, [{ due: '2026-02-30', amount: fee }]), /ngày hạn/); throws(() => R.setPlan(db, ACC, e.id, [{ due: d(5), amount: 0 }, { due: d(9), amount: fee }]), /lớn hơn 0/);
       throws(() => R.setPlan(db, ACC, e.id, [{ due: d(9), amount: fee / 2 }, { due: d(5), amount: fee / 2 }]), /sau hoặc cùng ngày/);
       throws(() => R.setPlan(db, ACC, e.id, Array.from({ length: 13 }, (_, i) => ({ due: d(i), amount: 1 }))), /Tối đa 12/); throws(() => R.setPlan(db, ACC, e.id, []), /chưa có kế hoạch/);
@@ -1804,6 +1804,49 @@ const Tests = (() => {
         eq(R.due(db, oldTransfer), 900000);
         eq(validateBackup(structuredClone(db)).enrollments.length, 3);
       }, '21:00');
+    })],
+    ['EDGE-AUDIT', 'Bảo lưu khi đã đóng ít hơn phí buổi đã học vẫn giữ công nợ và R.seatsNeeded bỏ qua học bù quá hạn trước khi syncAuto', () => withDate('2026-12-01', () => {
+      const db = fresh(); R.by(db, 'courses', 'co2').sessions = 4;
+      const c = mkClass(db, { term: db.terms[0], maxStudents: 2, s: { startDate: U.today(), weekdays: [2] } });
+      const e = R.enroll(db, ENR, 'hv1', c.id);
+      const p1 = R.addPayment(db, ACC, e.id, { amount: e.fee / 2, method: 'Tiền mặt' });
+      const e2 = R.enroll(db, ENR, 'hv2', c.id);
+      R.addPayment(db, ACC, e2.id, { amount: e2.fee, method: 'Tiền mặt' });
+      R.confirmOpen(db, S, c.id);
+      withDate('2026-12-10', () => {
+        R.sessions(db, c.id).slice(0, 2).forEach((s) => R.markAttendance(db, S, s.id, [{ enrollmentId: e.id, status: 'Có mặt' }, { enrollmentId: e2.id, status: 'Có mặt' }]));
+        R.voidPayment(db, S, p1.id, 'Chuyển khoản không thành công');
+        const studied = R.studied(db, e);
+        const rvReq = R.createRequest(db, ENR, 'reserve', { enrollmentId: e.id }, 'Tạm nghỉ');
+        R.approve(db, S, rvReq.id, 'Duyệt');
+        eq(e.status, 'Bảo lưu'); eq(e.settledFee, studied); eq(R.canCollect(e), true); eq(R.due(db, e), studied);
+        eq(db.reservations[0].credit, 0);
+        const pAfter = R.addPayment(db, ACC, e.id, { amount: studied, method: 'Tiền mặt' });
+        eq(pAfter.afterExit, true); eq(R.due(db, e), 0);
+        R.voidPayment(db, ACC, pAfter.id, 'Thu nhầm');
+        eq(R.due(db, e), studied);
+        validateBackup(structuredClone(db));
+      });
+      // Expired makeup on past unheld session does NOT block R.seatsNeeded / R.enrollCheck before syncAuto
+      const b = mkClass(db, { term: db.terms[0], branch: 'br2', maxStudents: 2, s: { startDate: U.today(), weekdays: [3], roomId: 'br2r1', teacherId: 'gv3' } });
+      R.by(db, 'rooms', 'br2r1').capacity = 2;
+      const eb = R.enroll(db, ENR, 'hv3', b.id);
+      R.addPayment(db, ACC, eb.id, { amount: eb.fee, method: 'Tiền mặt' });
+      b.status = 'Đang học';
+      const missed = R.sessions(db, c.id)[2];
+      missed.date = '2026-12-10';
+      withDate('2026-12-10', () => {
+        R.markAttendance(db, S, missed.id, [{ enrollmentId: e2.id, status: 'Vắng' }]);
+        const target = R.sessions(db, b.id).find((s) => s.date >= '2026-12-10');
+        const mk = R.createRequest(db, ENR, 'makeup', { enrollmentId: e2.id, missedSessionId: missed.id, targetSessionId: target.id }, 'Bù');
+        R.approve(db, S, mk.id, 'OK');
+        withDate(U.addDays(target.date, 1), () => {
+          eq(R.seatsNeeded(db, target, 1), 1, 'Không tính chỗ học bù đã quá ngày');
+          const stNew = R.saveMaster(db, ENR, 'students', null, { code: '', name: 'HV Mới Vào B', dob: '2005-01-01', phone: '0911777888', email: '', level: 'A1', status: 'Hoạt động' });
+          const joined = R.enroll(db, ENR, db.students.at(-1).id, b.id);
+          eq(joined.classId, b.id, 'Ghi danh không bị chặn oan bởi đơn học bù quá hạn');
+        });
+      });
     })],
   ];
 

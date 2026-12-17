@@ -136,8 +136,8 @@ function LeadDetails({ id }) {
       </>}
       <H3>Lịch hẹn</H3>
       <Table head={['Thời gian', 'Nội dung', 'Phụ trách', 'Kết quả', '']} rows={appointments.map((a) => <tr key={a.id}>
-        <td>{appointmentTime(a)}</td><td>{a.type}{a.note && <p className="text-xs text-slate-500">{a.note}</p>}</td><td>{ownerName(db, a.ownerId) || '—'}</td>
-        <td><Badge t={a.status} />{a.result && <p className="text-xs text-slate-500">{a.result}</p>}</td>
+        <td>{appointmentTime(a)}</td><td>{a.type}{a.note && <p className="text-[13px] text-[#64748b]">{a.note}</p>}</td><td>{ownerName(db, a.ownerId) || '—'}</td>
+        <td><Badge t={a.status} />{a.result && <p className="text-[13px] text-[#64748b]">{a.result}</p>}</td>
         <td>{canEdit && a.status === 'Đã hẹn' && <div className="flex gap-1">
           <Btn sm v="ghost" onClick={() => openModal(<AppointmentForm lead={lead} appointment={a} onDone={back} />)}>Đổi lịch</Btn>
           <Btn sm v="ghost" onClick={() => openModal(<AppointmentResult lead={lead} appointment={a} onDone={back} />)}>Ghi kết quả</Btn>
@@ -189,7 +189,7 @@ export function Leads({ id }) {
         <Filter aria-label="Người phụ trách tư vấn" value={ownerId} onChange={(e) => setOwnerId(e.target.value)} ph="Mọi người phụ trách" options={staffOptions(db)} />
       </div>
       <Table head={['Khách', 'Nhu cầu', 'Khóa / Chi nhánh', 'Nguồn', 'Phụ trách', 'Trạng thái', '']} rows={rows.map((l) => <tr key={l.id}>
-        <td><b>{l.name}</b><br /><a href={`tel:${l.phone}`} className="text-blue-600">{l.phone}</a> <a href={`https://zalo.me/${l.phone}`} target="_blank" rel="noopener" className="text-xs font-bold text-blue-600">Zalo</a></td>
+        <td><b>{l.name}</b><br /><a href={`tel:${l.phone}`} className="text-[#3458c4] font-medium">{l.phone}</a> <a href={`https://zalo.me/${l.phone}`} target="_blank" rel="noopener" className="text-[13px] font-semibold text-[#5c6f91] hover:text-[#3458c4]">Zalo</a></td>
         <td>{l.need || '—'}</td><td>{[l.course, l.branch].filter(Boolean).join(' · ') || '—'}</td><td>{l.source || '—'}</td>
         <td>{ownerName(db, l.ownerId) || '—'}</td><td><Badge t={statusOf(l)} /></td><td><Btn v="ghost" sm onClick={() => details(l.id)}>Mở hồ sơ</Btn></td>
       </tr>)} />

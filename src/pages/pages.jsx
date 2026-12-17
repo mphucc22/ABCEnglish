@@ -10,48 +10,57 @@ import { Icon } from '../icons.jsx';
 import { GroupedBarChart, HorizontalBarChart, FunnelChart, RingGauge } from '../charts.jsx';
 
 export const Head = ({ title, children }) => (
-  <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#e2eaf6] pb-4">
-    <h1 className="text-2xl md:text-[1.75rem] font-bold tracking-tight text-[#132347] flex items-center gap-2.5">
+  <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#d6dfec] pb-4">
+    <h1 className="text-2xl md:text-[1.75rem] font-bold tracking-tight text-[#0f172a] flex items-center gap-2.5">
       {title}
     </h1>
     <div className="flex flex-wrap items-center gap-2">{children}</div>
   </div>
 );
-const Stu = ({ id }) => { const { db } = useStore(); const s = by(db, 'students', id); return <span className="font-semibold text-slate-800">{s.name} <small className="text-slate-400 font-normal">({s.code})</small></span>; };
-const Muted = ({ children }) => <small className="text-slate-400">{children}</small>;
+const Stu = ({ id }) => { const { db } = useStore(); const s = by(db, 'students', id); return <span className="font-semibold text-[#0f172a]">{s.name} <span className="text-[13px] font-normal text-[#64748b]">({s.code})</span></span>; };
+const Muted = ({ children }) => <span className="text-[13px] text-[#64748b]">{children}</span>;
 const statuses = (a) => a.map((s) => [s, s]);
 
 /* ---------------- Tổng quan ---------------- */
 /* ---------------- Việc cần làm hôm nay ---------------- */
 const TONE = {
-  rose: ['bg-white border-[#e2eaf6] hover:border-rose-300', 'bg-rose-50 text-rose-600 border border-rose-200/80', 'text-[#132347]', 'bg-rose-100 text-rose-700'],
-  amber: ['bg-white border-[#e2eaf6] hover:border-amber-300', 'bg-amber-50 text-amber-700 border border-amber-200/80', 'text-[#132347]', 'bg-amber-100 text-amber-800'],
-  sky: ['bg-white border-[#e2eaf6] hover:border-[#9ebbf5]', 'bg-[#e8f0ff] text-[#2b4cb0] border border-[#c6d8f8]', 'text-[#132347]', 'bg-[#dce8ff] text-[#2242a3]'],
-  slate: ['bg-white border-[#e2eaf6]', 'bg-slate-100 text-slate-600 border border-slate-200', 'text-[#132347]', 'bg-slate-100 text-slate-700'],
+  rose: ['border-l-[#e11d48]', 'text-[#be123c]', 'bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]'],
+  amber: ['border-l-[#d97706]', 'text-[#b45309]', 'bg-[#fffbeb] text-[#b45309] border border-[#fde68a]'],
+  sky: ['border-l-[#2557d6]', 'text-[#1d4ed8]', 'bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]'],
+  slate: ['border-l-[#64748b]', 'text-[#475569]', 'bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1]'],
 };
 function TodoCard({ db, user }) {
   const items = R.todo(db, user), [open, setOpen] = useState(null);
   return (
-    <section data-testid="todo-card" className="mb-6 rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <H3><Icon name="list-check" className="text-[#3458c4]" /> Việc cần làm {items.length > 0 && <span className="rounded-md bg-[#dce8ff] px-2 py-0.5 text-xs font-bold text-[#2242a3]">{items.length}</span>}</H3>
-        <span className="text-xs font-semibold text-[#7c8ba8]">{dmy(U.today())}</span>
+    <section data-testid="todo-card" className="mb-6 rounded-2xl border border-[#d6dfec] bg-white p-5 shadow-soft">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <H3>
+          <Icon name="list-check" size={20} className="text-[#2557d6]" />
+          <span>Việc cần làm</span>
+          {items.length > 0 && <span className="rounded-full bg-[#eff6ff] px-2.5 py-0.5 text-xs font-bold text-[#1d4ed8] border border-[#bfdbfe]">{items.length}</span>}
+        </H3>
+        <span className="text-[13px] font-medium text-[#64748b]">{dmy(U.today())}</span>
       </div>
-      {!items.length ? <div className="rounded-xl border border-emerald-200/70 bg-emerald-50/70 p-4 text-sm font-semibold text-emerald-700"><Icon name="circle-check" className="mr-1.5" /> Không còn việc tồn đọng.</div> :
-        <div className="grid gap-3 md:grid-cols-2">{items.map((it) => { const [box, dot, txt, pill] = TONE[it.tone] || TONE.slate, isOpen = open === it.key; return (
-          <div key={it.key} data-testid={`todo-${it.key}`} className={`rounded-xl border p-3.5 ${box}`}>
-            <div className="flex items-start gap-3">
-              <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${dot}`}><Icon name={it.icon} /></span>
-              <div className="min-w-0 flex-1">
-                <div className={`font-bold ${txt}`}>{it.title} <span className={`ml-1 rounded-md px-1.5 py-0.5 text-xs font-bold ${pill}`}>{it.count}</span></div>
-                <div className="mt-0.5 text-xs text-[#6b7c9c]">{it.sub}</div>
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                  <a href={it.href} className="rounded-lg border border-[#c6d8f8] bg-[#eef4ff] px-3 py-1 text-xs font-semibold text-[#2242a3] hover:border-[#9ebbf5] hover:bg-[#dce8ff]">Xử lý →</a>
-                  {it.items.length > 0 && <button type="button" onClick={() => setOpen(isOpen ? null : it.key)} className="cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold text-[#6b7c9c] hover:bg-[#f2f6ff] hover:text-[#132347]">{isOpen ? 'Thu gọn' : 'Chi tiết'}</button>}
+      {!items.length ? <div className="rounded-xl border border-[#a7f3d0] bg-[#ecfdf5] px-4 py-3.5 text-sm font-semibold text-[#047857] flex items-center gap-2"><Icon name="circle-check" size={18} /> Không còn việc tồn đọng.</div> :
+        <div className="grid gap-3 md:grid-cols-2">{items.map((it) => { const [bar, iconClr, pill] = TONE[it.tone] || TONE.slate, isOpen = open === it.key; return (
+          <div key={it.key} data-testid={`todo-${it.key}`} className={`rounded-xl border border-[#e2e8f0] border-l-[3.5px] bg-[#f8fafc] px-4 py-3.5 transition-colors hover:bg-white hover:border-[#cbd5e1] ${bar}`}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 flex-1 items-start gap-3">
+                <Icon name={it.icon} size={20} className={`mt-0.5 ${iconClr}`} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-[14.5px] font-bold text-[#0f172a]">
+                    <span>{it.title}</span>
+                    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold leading-none ${pill}`}>{it.count}</span>
+                  </div>
+                  <div className="mt-0.5 text-[13px] text-[#475569]">{it.sub}</div>
                 </div>
-                {isOpen && <ul className="mt-2 space-y-1 text-sm">{it.items.map((x, i) => <li key={i}><a href={x.href} className="text-[#364769] hover:text-[#3458c4] hover:underline">• {x.text}</a></li>)}{it.count > it.items.length && <li className="text-xs text-[#7c8ba8]">…và {it.count - it.items.length} mục khác</li>}</ul>}
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {it.items.length > 0 && <button type="button" onClick={() => setOpen(isOpen ? null : it.key)} className="cursor-pointer rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#475569] hover:bg-[#e2e8f0]/60 hover:text-[#0f172a]">{isOpen ? 'Thu gọn' : 'Chi tiết'}</button>}
+                <a href={it.href} className="rounded-lg border border-[#cbd5e1] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#0f172a] hover:border-[#2557d6] hover:text-[#2557d6]">Xử lý →</a>
               </div>
             </div>
+            {isOpen && <ul className="mt-3 space-y-1.5 border-t border-[#e2e8f0] pt-2.5 pl-8 text-sm">{it.items.map((x, i) => <li key={i}><a href={x.href} className="text-[#334155] hover:text-[#2557d6] hover:underline">• {x.text}</a></li>)}{it.count > it.items.length && <li className="text-[13px] text-[#64748b]">…và {it.count - it.items.length} mục khác</li>}</ul>}
           </div>); })}</div>}
     </section>
   );
@@ -70,11 +79,11 @@ export function Dashboard() {
         <div className="fintora-banner rounded-2xl p-6 md:p-7 text-[#132347] shadow-soft mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#3458c4] mb-1">Giáo viên · {dmy(today)}</p>
+              <p className="text-[13px] font-semibold text-[#5c6f91] mb-1">Giáo viên · {dmy(today)}</p>
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#132347]">
                 Xin chào, {user.name}
               </h1>
-              <p className="mt-1.5 text-[#4e5f80] text-sm">
+              <p className="mt-1.5 text-[#4e5f80] text-[15px]">
                 Hôm nay: <b className="text-[#132347] font-bold">{todaySessions.length} buổi dạy</b>
               </p>
             </div>
@@ -87,15 +96,15 @@ export function Dashboard() {
 
         <TodoCard db={db} user={user} />
         <div className="mb-4 flex items-center justify-between">
-          <H3><Icon name="chalkboard-user" className="text-[#3e63c9]" /> Các buổi dạy sắp tới</H3>
+          <H3><Icon name="chalkboard-user" className="text-[#5c6f91]" /> Các buổi dạy sắp tới</H3>
           <LinkBtn v="ghost" sm href="#/app/timetable">Xem toàn bộ lịch dạy →</LinkBtn>
         </div>
         <Table head={['Ngày', 'Giờ', 'Lớp', 'Phòng', 'Buổi', 'Thao tác']} rows={mine.map((s) => (
           <tr key={s.id}>
             <td>{dmy(s.date)} {s.date === today && <Badge t="Hôm nay" />}</td>
-            <td><span className="font-semibold text-blue-700">{s.start}-{s.end}</span></td>
-            <td><b className="text-slate-900">{by(db, 'classes', s.classId).code}</b></td>
-            <td><span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">{by(db, 'rooms', s.roomId).name}</span></td>
+            <td><span className="font-semibold text-[#132347]">{s.start}-{s.end}</span></td>
+            <td><b className="text-[#132347]">{by(db, 'classes', s.classId).code}</b></td>
+            <td><span className="rounded-md bg-[#f4f7fc] px-2.5 py-0.5 text-[13px] font-medium text-[#475569]">{by(db, 'rooms', s.roomId).name}</span></td>
             <td>Buổi {s.no}</td>
             <td>
               {s.date <= today && by(db,'classes',s.classId).status === 'Đang học' ? <LinkBtn v="ghost" sm href={`#/app/attendance/${s.id}`}><Icon name="clipboard-check" className="mr-1" /> Điểm danh</LinkBtn> : <Muted>Chưa đến buổi học</Muted>}
@@ -113,12 +122,12 @@ export function Dashboard() {
   const pendingRequests = db.requests.filter((r) => r.status === 'Chờ duyệt').length;
 
   const stat = [
-    { label: 'Lớp đang học', val: runningClassIds.size, icon: 'fa-chalkboard-user', accent: 'border-t-2 border-t-[#3e63c9]', iconBg: 'bg-[#edf3ff] text-[#3e63c9]', href: '#/app/classes' },
-    { label: 'Lớp mở tuyển sinh', val: db.classes.filter((c) => c.status === 'Mở đăng ký').length, icon: 'fa-bullhorn', accent: 'border-t-2 border-t-amber-500', iconBg: 'bg-amber-50 text-amber-700', href: '#/app/classes' },
-    { label: 'Học viên đang học', val: activeStudents, icon: 'fa-user-graduate', accent: 'border-t-2 border-t-[#132347]', iconBg: 'bg-[#eef3fc] text-[#132347]', href: '#/app/students' },
-    { label: 'Thu trong tháng', val: rev, isVnd: true, icon: 'fa-sack-dollar', accent: 'border-t-2 border-t-emerald-600', iconBg: 'bg-emerald-50 text-emerald-700', href: '#/app/payments' },
-    { label: 'Còn phải thu', val: debt, isVnd: true, icon: 'fa-hourglass-half', accent: 'border-t-2 border-t-rose-500', iconBg: 'bg-rose-50 text-rose-600', href: '#/app/enrollments' },
-    { label: 'Yêu cầu chờ duyệt', val: pendingRequests, icon: 'fa-envelope-open-text', accent: 'border-t-2 border-t-teal-600', iconBg: 'bg-teal-50 text-teal-700', badge: pendingRequests > 0, href: '#/app/requests' },
+    { label: 'Lớp đang học', val: runningClassIds.size, icon: 'fa-chalkboard-user', href: '#/app/classes' },
+    { label: 'Lớp mở tuyển sinh', val: db.classes.filter((c) => c.status === 'Mở đăng ký').length, icon: 'fa-bullhorn', href: '#/app/classes' },
+    { label: 'Học viên đang học', val: activeStudents, icon: 'fa-user-graduate', href: '#/app/students' },
+    { label: 'Thu trong tháng', val: rev, isVnd: true, icon: 'fa-sack-dollar', href: '#/app/payments' },
+    { label: 'Còn phải thu', val: debt, isVnd: true, icon: 'fa-hourglass-half', href: '#/app/enrollments' },
+    { label: 'Yêu cầu chờ duyệt', val: pendingRequests, icon: 'fa-envelope-open-text', badge: pendingRequests > 0, href: '#/app/requests' },
   ];
 
   const risk = db.classes.filter((c) => c.status === 'Mở đăng ký'), ts = db.sessions.filter((s) => s.date === today && R.isActiveSession(db, s)).sort((a, b) => a.start.localeCompare(b.start));
@@ -126,111 +135,109 @@ export function Dashboard() {
   const summaryBits = [
     showTimetable && <span key="ts"><b className="text-[#132347] font-bold">{ts.length} buổi học</b></span>,
     showClasses && <span key="rk"><b className="text-[#132347] font-bold">{risk.length} lớp tuyển sinh</b></span>,
-    showRequests && <span key="rq"><b className="text-[#3458c4] font-bold">{pendingRequests} đơn chờ duyệt</b></span>,
+    showRequests && <span key="rq"><b className="text-[#132347] font-bold">{pendingRequests} đơn chờ duyệt</b></span>,
   ].filter(Boolean);
 
   return (
     <>
       {/* Banner Quản trị viên & Nhân viên – tinh gọn */}
-      <div className="fintora-banner rounded-2xl p-6 md:p-7 text-[#132347] shadow-soft mb-6">
+      <div className="fintora-banner rounded-2xl p-6 md:px-7 md:py-6 text-[#0f172a] shadow-soft mb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#3458c4] mb-1">{ROLE[user.role]} · {dmy(today)}</p>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#132347]">
+            <p className="text-[13px] font-semibold text-[#64748b] mb-1">{ROLE[user.role]} · {dmy(today)}</p>
+            <h1 className="text-2xl md:text-[1.75rem] font-bold tracking-tight text-[#0f172a]">
               Xin chào, {user.name}
             </h1>
-            <p className="mt-1.5 text-[#4e5f80] text-sm">
+            <p className="mt-1 text-[#475569] text-[14.5px]">
               {summaryBits.length
                 ? <>Hôm nay: {summaryBits.map((el, i) => <span key={i}>{i > 0 && ' · '}{el}</span>)}</>
-                : <>Thu tháng này: <b className="text-[#132347] font-bold">{vnd(rev)}</b> · Còn phải thu: <b className="text-[#3458c4] font-bold">{vnd(debt)}</b></>}
+                : <>Thu tháng này: <b className="text-[#0f172a] font-bold">{vnd(rev)}</b> · Còn phải thu: <b className="text-[#0f172a] font-bold">{vnd(debt)}</b></>}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {R.can(user, 'klass') && (
               <Btn v="pri" onClick={() => openModal(<NewClassForm />)}>
-                <Icon name="plus" /> Tạo lớp mới
+                <Icon name="plus" size={16} weight="bold" /> Tạo lớp mới
               </Btn>
             )}
             {showClasses && <LinkBtn v="line" href="#/app/classes">
-              <Icon name="chalkboard-user" /> Lớp học
+              <Icon name="chalkboard-user" size={17} /> Lớp học
             </LinkBtn>}
             {showRequests && <LinkBtn v="line" href="#/app/requests">
-              <Icon name="bell" className="text-[#3458c4]" /> Chờ duyệt {pendingRequests > 0 && <span className="rounded-md bg-[#dce8ff] px-1.5 py-0.5 text-[11px] font-bold text-[#2242a3]">{pendingRequests}</span>}
+              <Icon name="bell" size={17} className="text-[#475569]" /> Chờ duyệt {pendingRequests > 0 && <span className="rounded-full bg-[#eff6ff] px-2 py-0.5 text-xs font-bold text-[#1d4ed8] border border-[#bfdbfe]">{pendingRequests}</span>}
             </LinkBtn>}
             {!showClasses && canPage(user, 'payments') && <LinkBtn v="pri" href="#/app/payments">
-              <Icon name="sack-dollar" /> Học phí
+              <Icon name="sack-dollar" size={17} /> Học phí
             </LinkBtn>}
             {!showClasses && canPage(user, 'finance') && <LinkBtn v="line" href="#/app/finance">
-              <Icon name="chart-line" /> Thu chi & lãi lỗ
+              <Icon name="chart-line" size={17} /> Thu chi & lãi lỗ
             </LinkBtn>}
           </div>
         </div>
       </div>
 
-      <TodoCard db={db} user={user} />
-
-      {/* 6 KPI Cards */}
-      <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
+      {/* 6 KPI Cards – đặt trên cùng để nhìn số liệu ngay không cần cuộn, bỏ khung bọc icon */}
+      <div className="mb-6 grid grid-cols-2 gap-3.5 lg:grid-cols-3 xl:grid-cols-6">
         {stat.filter(item=>canPage(user,item.href.split('/').at(-1))).map((item) => (
           <a
             key={item.label}
             href={item.href}
-            className={`rounded-2xl bg-white p-5 border border-[#e2eaf6] shadow-soft block hover:border-[#b9cef9] ${item.accent}`}
+            className="group rounded-2xl bg-white px-5 py-4 border border-[#d6dfec] shadow-soft block transition-colors hover:border-[#2557d6]"
           >
-            <div className="flex items-center justify-between mb-3">
-              <span className={`grid size-9 place-items-center rounded-xl text-base ${item.iconBg}`}>
-                <Icon name={item.icon} weight="fill" />
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] font-semibold text-[#475569] truncate">
+                {item.label}
               </span>
-              {item.badge && item.val > 0 ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
-                  <span className="size-1.5 rounded-full bg-rose-600" /> Cần duyệt
+              <Icon name={item.icon} size={19} className="text-[#64748b] transition-colors group-hover:text-[#2557d6]" />
+            </div>
+            <div className="mt-2.5 flex items-baseline justify-between gap-2">
+              <b className={`font-display text-2xl font-extrabold tracking-tight whitespace-nowrap xl:text-[1.4rem] 2xl:text-2xl ${item.label === 'Còn phải thu' && item.val > 0 ? 'text-[#be123c]' : 'text-[#0f172a]'}`}>
+                <CountUp to={item.val} format={item.isVnd ? vnd : undefined} />
+              </b>
+              {item.badge && item.val > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#fde68a] bg-[#fffbeb] px-2 py-0.5 text-[11.5px] font-bold text-[#b45309]">
+                  Cần duyệt
                 </span>
-              ) : (
-                <Icon name="arrow-right" className="text-xs text-[#95a5c4]" />
               )}
             </div>
-            <span className="text-xs font-semibold text-[#6b7c9c] block truncate">
-              {item.label}
-            </span>
-            <b className="font-display block text-2xl font-bold text-[#132347] mt-1 tracking-tight whitespace-nowrap xl:text-[1.35rem] 2xl:text-2xl">
-              <CountUp to={item.val} format={item.isVnd ? vnd : undefined} />
-            </b>
           </a>
         ))}
       </div>
 
+      <TodoCard db={db} user={user} />
+
       {/* Main Operational Panels */}
       {(showClasses || showTimetable) && <div className="grid grid-cols-[minmax(0,1fr)] gap-6 mb-8">
-        {showClasses && <div className="flat-tables rounded-2xl border border-[#e2eaf6] bg-white p-6 shadow-soft">
+        {showClasses && <div className="flat-tables rounded-2xl border border-[#d6dfec] bg-white p-6 shadow-soft">
           <div className="mb-4 flex items-center justify-between">
-            <H3><Icon name="bullhorn" className="text-amber-500" /> Lớp đang mở đăng ký ({risk.length})</H3>
+            <H3><Icon name="bullhorn" size={19} className="text-[#475569]" /> Lớp đang mở đăng ký ({risk.length})</H3>
             <LinkBtn v="ghost" sm href="#/app/classes">Tất cả lớp →</LinkBtn>
           </div>
           <Table head={['Lớp', 'Chi nhánh', 'Khai giảng', 'Đã xác nhận', 'Trạng thái']} rows={risk.map((c) => {
             const n = R.confirmed(db, c.id).length, minNeed = R.classMin(c);
             return (
               <tr key={c.id}>
-                <td>{canViewClass(user) ? <a className="font-bold text-[#3e63c9] hover:text-[#3152b0]" href={`#/app/class/${c.id}`}>{c.code}</a> : <b>{c.code}</b>}</td>
+                <td>{canViewClass(user) ? <a className="font-bold text-[#2557d6] hover:text-[#1d46b3] hover:underline" href={`#/app/class/${c.id}`}>{c.code}</a> : <b>{c.code}</b>}</td>
                 <td>{by(db, 'branches', c.branchId).name}</td>
                 <td>{dmy(c.startDate)}</td>
-                <td><div className="w-40">{n}/{minNeed}<Meter v={n} min={minNeed} /></div></td>
+                <td><div className="w-40"><span className="mb-1 inline-block text-[13.5px] font-semibold text-[#334155]">{n}/{minNeed}</span><Meter v={n} min={minNeed} /></div></td>
                 <td>{n >= minNeed ? <Badge t="Đủ điều kiện mở" /> : <Badge t={`Thiếu ${minNeed - n}`} c="amber" />}</td>
               </tr>
             );
           })} />
         </div>}
 
-        {showTimetable && <div className="flat-tables rounded-2xl border border-[#e2eaf6] bg-white p-6 shadow-soft">
+        {showTimetable && <div className="flat-tables rounded-2xl border border-[#d6dfec] bg-white p-6 shadow-soft">
           <div className="mb-4 flex items-center justify-between">
-            <H3><Icon name="calendar-check" className="text-[#3458c4]" /> Buổi học hôm nay ({ts.length})</H3>
+            <H3><Icon name="calendar-check" size={19} className="text-[#475569]" /> Buổi học hôm nay ({ts.length})</H3>
             <LinkBtn v="ghost" sm href="#/app/timetable">Thời khóa biểu →</LinkBtn>
           </div>
           <Table head={['Giờ', 'Lớp', 'Chi nhánh', 'Phòng', 'Giáo viên']} rows={ts.map((s) => (
             <tr key={s.id}>
-              <td><span className="font-semibold text-[#3458c4]">{s.start}-{s.end}</span></td>
-              <td className="font-bold text-[#132347]">{by(db, 'classes', s.classId).code}</td>
+              <td><span className="font-semibold text-[#0f172a]">{s.start}-{s.end}</span></td>
+              <td className="font-bold text-[#0f172a]">{canViewClass(user) ? <a className="text-[#2557d6] hover:underline" href={`#/app/class/${s.classId}`}>{by(db, 'classes', s.classId).code}</a> : by(db, 'classes', s.classId).code}</td>
               <td>{by(db, 'branches', by(db, 'classes', s.classId).branchId).name}</td>
-              <td><span className="rounded-md bg-[#eef3fc] px-2 py-0.5 text-xs font-semibold text-[#364769]">{by(db, 'rooms', s.roomId).name}</span></td>
+              <td><span className="rounded-md bg-[#f1f5f9] px-2.5 py-0.5 text-[13px] font-medium text-[#334155]">{by(db, 'rooms', s.roomId).name}</span></td>
               <td>{by(db, 'teachers', s.teacherId).name}</td>
             </tr>
           ))} />
@@ -241,6 +248,24 @@ export function Dashboard() {
 }
 
 /* ---------------- Lớp học ---------------- */
+const CLASS_STATUS = {
+  'Nháp': { icon: 'pen-to-square', color: 'text-[#64748b]' },
+  'Mở đăng ký': { icon: 'calendar-check', color: 'text-[#1d4ed8]' },
+  'Đang học': { icon: 'book-open', color: 'text-[#047857]' },
+  'Kết thúc': { icon: 'graduation-cap', color: 'text-[#475569]' },
+  'Đã hủy': { icon: 'xmark', color: 'text-[#be123c]' },
+};
+
+function ClassStatus({ status }) {
+  const style = CLASS_STATUS[status];
+  return (
+    <span className={`inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold ${style?.color ?? 'text-slate-600'}`}>
+      {style && <Icon name={style.icon} weight="bold" size="1em" />}
+      {status}
+    </span>
+  );
+}
+
 export function Classes() {
   const { db, user, act, openModal } = useStore(), ask = useAsk();
   const [cb, setCb] = useState(''), [ct, setCt] = useState(''), [cs, setCs] = useState('');
@@ -261,10 +286,10 @@ export function Classes() {
             <td className="font-bold text-slate-900">{c.code}</td>
             <td>{by(db, 'courses', c.courseId).name}</td>
             <td>{by(db, 'branches', c.branchId).name}</td>
-            <td><span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">{by(db, 'terms', c.termId).name}</span></td>
+            <td className="whitespace-nowrap font-medium text-slate-700">{by(db, 'terms', c.termId).name || '—'}</td>
             <td>{R.scheduleText(c)}<br /><Muted>{c.roomId ? `${by(db, 'rooms', c.roomId).name} · ${by(db, 'teachers', c.teacherId).name}` : ''}</Muted></td>
             <td className="min-w-40">{live}/{max} <Muted>(xác nhận {conf}, tối thiểu {minNeed})</Muted><Meter v={conf} min={minNeed} /></td>
-            <td><Badge t={c.status} /></td>
+            <td><ClassStatus status={c.status} /></td>
             <td><div className="flex gap-1.5"><LinkBtn v="ghost" sm href={`#/app/class/${c.id}`}>Chi tiết</LinkBtn>
               {R.can(user, 'klass') && c.status === 'Nháp' && <Btn v="ghost" sm onClick={() => openModal(<ClassEditForm id={c.id} />)}>Sửa</Btn>}
               {R.can(user, 'klass') && ['Nháp', 'Đã hủy'].includes(c.status) && <Btn v="ghost" sm onClick={() => ask({ title: 'Bạn có chắc chắn muốn xóa lớp?', message: `Lớp ${c.code} sẽ bị xóa vĩnh viễn. Chỉ xóa được lớp chưa có dữ liệu đăng ký.`, ok: 'Xóa lớp', danger: true, onConfirm: () => act(() => R.deleteClass(db, user, c.id)) })}>Xóa</Btn>}
@@ -285,7 +310,7 @@ export function ClassDetail({ id }) {
   const KV = ({ l, children }) => <><dt className="text-slate-400 font-medium">{l}</dt><dd className="font-semibold text-slate-800">{children}</dd></>;
   return (
     <>
-      <Head title={<>Lớp {c.code} <Badge t={c.status} /></>}>
+      <Head title={<><span>Lớp {c.code}</span><ClassStatus status={c.status} /></>}>
         <LinkBtn v="ghost" href="#/app/classes">← Danh sách</LinkBtn>
         {en && open && <Btn onClick={() => openModal(<EnrollForm cid={id} />)}>+ Đăng ký học viên</Btn>}
         {k && pre && <Btn v="ghost" onClick={() => openModal(<ScheduleForm id={id} />)}>{ss.length ? 'Sửa lịch' : 'Xếp lịch'}</Btn>}
@@ -306,29 +331,29 @@ export function ClassDetail({ id }) {
         <Card className="flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-slate-500">Sĩ số học viên</span>
+              <span className="text-sm font-semibold text-[#52627e]">Sĩ số học viên</span>
               <div className="flex items-center gap-1.5">
-                <span className="rounded-full bg-blue-50 text-blue-700 px-2.5 py-0.5 text-xs font-semibold border border-blue-100">Tối đa {R.classMax(c)}</span>
+                <span className="rounded-full bg-[#f1f5f9] text-[#475569] px-2.5 py-0.5 text-[13px] font-semibold border border-[#e2e8f0]">Tối đa {R.classMax(c)}</span>
                 {k && ['Nháp', 'Mở đăng ký', 'Đang học'].includes(c.status) && <Btn v="ghost" sm onClick={() => openModal(<ClassCapacityForm id={id} />)}>Sửa sĩ số</Btn>}
               </div>
             </div>
             <div className="my-2 flex items-baseline gap-2">
-              <span className="text-4xl font-black text-slate-900 tracking-tight">{R.live(db, id).length}</span>
-              <span className="text-slate-400 font-semibold text-sm">/ {R.classMax(c)} học viên</span>
+              <span className="text-4xl font-extrabold text-[#132347] tracking-tight">{R.live(db, id).length}</span>
+              <span className="text-[#64748b] font-semibold text-sm">/ {R.classMax(c)} học viên</span>
             </div>
-            <p className="my-1.5 text-sm text-slate-600">Đã xác nhận: <b className="text-emerald-600">{conf}</b> / tối thiểu {R.classMin(c)}</p>
+            <p className="my-1.5 text-sm text-[#475569]">Đã xác nhận: <b className="text-[#132347]">{conf}</b> / tối thiểu {R.classMin(c)}</p>
             <Meter v={conf} min={R.classMin(c)} />
           </div>
-          <p className="mt-3 text-xs text-slate-400">Đã hoàn thành {R.held(db, id)}/{ss.length} buổi học</p>
+          <p className="mt-3 text-[13.5px] text-[#64748b]">Đã hoàn thành {R.held(db, id)}/{ss.length} buổi học</p>
         </Card>
       </div>
       <H3>Học viên trong lớp ({ens.length})</H3>
       <Table head={['Học viên', 'Trạng thái', 'Học phí', 'Đã đóng', 'Còn nợ', '']} right={[2, 3, 4]} rows={ens.map((e) => {
-        const live = R.COLLECTIBLE.includes(e.status), collectible = R.canCollect(e);
-        return <tr key={e.id}><td><Stu id={e.studentId} /></td><td><Badge t={e.status} /></td><td className="text-right font-medium">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) ? <div className="text-xs text-slate-500">Phí các buổi đã học</div> : e.discount && <div className="text-xs font-semibold text-emerald-600" title={e.discount.reason}>giảm {vnd(e.discount.amount)}</div>}</td><td className="text-right text-emerald-600 font-medium">{vnd(R.paid(db, e.id))}</td><td className="text-right font-bold text-rose-600">{vnd(collectible ? R.due(db, e) : 0)}</td><td><div className="flex flex-wrap justify-end gap-1.5">{R.can(user, 'pay') && collectible && R.due(db, e) > 0 && <Btn sm onClick={() => openModal(<PayForm eid={e.id} />)}>Thu phí</Btn>}{R.can(user, 'discount') && live && (R.due(db, e) > 0 || e.discount) && <Btn sm v="ghost" onClick={() => openModal(<DiscountForm eid={e.id} />)}>Giảm giá</Btn>}</div></td></tr>;
+        const live = R.COLLECTIBLE.includes(e.status), collectible = R.canCollect(e), debtAmt = collectible ? R.due(db, e) : 0;
+        return <tr key={e.id}><td><Stu id={e.studentId} /></td><td><Badge t={e.status} /></td><td className="text-right font-medium text-[#132347]">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) ? <div className="text-[13px] text-[#64748b]">Phí các buổi đã học</div> : e.discount && <div className="text-[13px] text-[#5c6f91]" title={e.discount.reason}>giảm {vnd(e.discount.amount)}</div>}</td><td className="text-right font-medium text-[#132347]">{vnd(R.paid(db, e.id))}</td><td className={`text-right font-semibold ${debtAmt > 0 ? 'text-[#b42c43]' : 'text-[#64748b]'}`}>{vnd(debtAmt)}</td><td><div className="flex flex-wrap justify-end gap-1.5">{R.can(user, 'pay') && collectible && debtAmt > 0 && <Btn sm onClick={() => openModal(<PayForm eid={e.id} />)}>Thu phí</Btn>}{R.can(user, 'discount') && live && (debtAmt > 0 || e.discount) && <Btn sm v="ghost" onClick={() => openModal(<DiscountForm eid={e.id} />)}>Giảm giá</Btn>}</div></td></tr>;
       })} />
       <H3>Các buổi học ({ss.length})</H3>
-      <Table head={['Buổi', 'Ngày', 'Thứ', 'Giờ', 'Phòng', 'Giáo viên', 'Trợ giảng', 'Trạng thái', '']} rows={ss.map((s) => <tr key={s.id}><td className="font-semibold text-slate-500">{s.no}</td><td>{dmy(s.date)}</td><td>{U.DOW[U.dow(s.date)]}</td><td><span className="font-medium text-blue-600">{s.start}-{s.end}</span></td><td>{by(db, 'rooms', s.roomId).name}</td><td>{by(db, 'teachers', s.teacherId).name}</td><td>{R.by(db, 'assistants', s.assistantId)?.name || '—'}</td><td><div className="flex flex-wrap gap-1">{s.held ? <Badge t="Đã học" /> : c.status === 'Kết thúc' ? <Badge t="Không tổ chức" c="gray" /> : s.date < U.today() ? <Badge t="Chưa điểm danh" c="red" /> : <Badge t="Sắp tới" />}{s.history && s.history.length > 0 && <span title={`Đổi lần cuối: ${s.history[s.history.length - 1].reason}`}><Badge t="Đã đổi" c="amber" /></span>}</div></td><td>{k && !s.held && ['Mở đăng ký', 'Đang học'].includes(c.status) && <Btn v="ghost" sm onClick={() => openModal(<RescheduleForm sid={s.id} />)}>Đổi buổi</Btn>}</td></tr>)} />
+      <Table head={['Buổi', 'Ngày', 'Thứ', 'Giờ', 'Phòng', 'Giáo viên', 'Trợ giảng', 'Trạng thái', '']} rows={ss.map((s) => <tr key={s.id}><td className="font-semibold text-[#52627e]">{s.no}</td><td>{dmy(s.date)}</td><td>{U.DOW[U.dow(s.date)]}</td><td><span className="font-medium text-[#132347]">{s.start}-{s.end}</span></td><td>{by(db, 'rooms', s.roomId).name}</td><td>{by(db, 'teachers', s.teacherId).name}</td><td>{R.by(db, 'assistants', s.assistantId)?.name || '—'}</td><td><div className="flex flex-wrap gap-1">{s.held ? <Badge t="Đã học" /> : c.status === 'Kết thúc' ? <Badge t="Không tổ chức" c="gray" /> : s.date < U.today() ? <Badge t="Chưa điểm danh" c="red" /> : <Badge t="Sắp tới" />}{s.history && s.history.length > 0 && <span title={`Đổi lần cuối: ${s.history[s.history.length - 1].reason}`}><Badge t="Đã đổi" c="amber" /></span>}</div></td><td>{k && !s.held && ['Mở đăng ký', 'Đang học'].includes(c.status) && <Btn v="ghost" sm onClick={() => openModal(<RescheduleForm sid={s.id} />)}>Đổi buổi</Btn>}</td></tr>)} />
     </>
   );
 }
@@ -345,9 +370,9 @@ export function Enrollments() {
       <Note>Đăng ký mới được tạo tại <b>Lớp học → chi tiết lớp → Đăng ký học viên</b>. Bảo lưu, chuyển lớp, học bù tạo yêu cầu chờ Quản lý đào tạo duyệt.</Note>
       <div className="mb-4 flex flex-wrap gap-2.5"><In className="max-w-xs" placeholder="Tìm học viên / lớp…" value={q} onChange={(e) => setQ(e.target.value)} /><Filter value={es} onChange={(e) => setEs(e.target.value)} ph="Mọi trạng thái" options={statuses(['Chờ đóng phí', 'Đã xác nhận', 'Bảo lưu', 'Đã chuyển lớp', 'Hoàn thành', 'Đã hủy'])} /></div>
       <Table head={['Học viên', 'Lớp', 'Học phí', 'Đã đóng', 'Còn nợ', 'Trạng thái', '']} right={[2, 3, 4]} rows={rows.map((e) => {
-        const live = ['Chờ đóng phí', 'Đã xác nhận'].includes(e.status), coll = R.canCollect(e), running = by(db, 'classes', e.classId).status === 'Đang học';
+        const live = ['Chờ đóng phí', 'Đã xác nhận'].includes(e.status), coll = R.canCollect(e), running = by(db, 'classes', e.classId).status === 'Đang học', debtAmt = coll ? R.due(db, e) : 0;
         return (
-          <tr key={e.id}><td><Stu id={e.studentId} /></td><td>{canViewClass(user) ? <a className="text-blue-600 font-semibold hover:text-blue-800" href={`#/app/class/${e.classId}`}>{by(db, 'classes', e.classId).code}</a> : by(db, 'classes', e.classId).code}</td><td className="text-right font-medium">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) && <div className="text-xs text-slate-500">Phí các buổi đã học</div>}</td><td className="text-right text-emerald-600 font-medium">{vnd(R.paid(db, e.id))}</td><td className="text-right font-bold text-rose-600">{coll ? vnd(R.due(db, e)) : '—'}</td><td><Badge t={e.status} /></td>
+          <tr key={e.id}><td><Stu id={e.studentId} /></td><td>{canViewClass(user) ? <a className="text-[#3458c4] font-semibold hover:text-[#2a49aa]" href={`#/app/class/${e.classId}`}>{by(db, 'classes', e.classId).code}</a> : by(db, 'classes', e.classId).code}</td><td className="text-right font-medium text-[#132347]">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) && <div className="text-[13px] text-[#64748b]">Phí các buổi đã học</div>}</td><td className="text-right font-medium text-[#132347]">{vnd(R.paid(db, e.id))}</td><td className={`text-right font-semibold ${debtAmt > 0 ? 'text-[#b42c43]' : 'text-[#64748b]'}`}>{coll ? vnd(debtAmt) : '—'}</td><td><Badge t={e.status} /></td>
             <td><div className="flex flex-wrap gap-1.5">
               {canPay && coll && R.due(db, e) > 0 && <Btn sm onClick={() => openModal(<PayForm eid={e.id} />)}>Thu phí</Btn>}
               {R.can(user, 'discount') && R.COLLECTIBLE.includes(e.status) && e.discount && R.due(db, e) === 0 && <Btn v="ghost" sm onClick={() => openModal(<DiscountForm eid={e.id} />)}>Giảm giá</Btn>}
@@ -376,13 +401,13 @@ export function Payments() {
       <Head title="Quản lý học phí & phiếu thu"><Btn v="ghost" className="no-print" onClick={() => downloadXlsx(`phieu-thu-${U.today()}`, [{ name: 'Phiếu thu', header: 0, rows: [['Số phiếu', 'Ngày', 'Mã học viên', 'Học viên', 'Lớp', 'Hình thức', 'Số tiền', 'Người thu', 'Ghi chú', 'Trạng thái'], ...filtered.map((p) => [p.no, p.date, by(db, 'students', p.studentId).code, by(db, 'students', p.studentId).name, by(db, 'classes', by(db, 'enrollments', p.enrollmentId).classId).code, p.method, p.amount, p.by, p.note, p.voided ? `Đã hủy: ${p.voidReason}` : 'Hiệu lực'])] }])}><Icon name="file-xls" className="mr-1.5" /> Xuất Excel</Btn></Head>
       <H3>Công nợ cần thu ({debts.length})</H3>
       <Table head={['Học viên', 'Lớp', 'Học phí', 'Đã đóng', 'Còn nợ', 'Đợt tiếp theo', 'Trạng thái', '']} right={[2, 3, 4]} rows={debts.map((e) => { const ps = R.planStatus(db, e), nx = ps.find((x) => x.state !== 'Đã đóng'); return <tr key={e.id} data-testid={`debt-${e.id}`}><td><Stu id={e.studentId} /></td><td>{by(db, 'classes', e.classId).code}</td>
-        <td className="text-right font-medium">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) ? <div className="text-xs text-slate-500">Phí các buổi đã học</div> : e.discount && <div className="text-xs font-semibold text-emerald-600" title={e.discount.reason}><s className="text-slate-400">{vnd(e.listFee)}</s> · giảm {vnd(e.discount.amount)}</div>}</td>
-        <td className="text-right text-emerald-600 font-medium">{vnd(R.paid(db, e.id))}</td><td className="text-right font-bold text-rose-600">{vnd(R.due(db, e))}</td>
-        <td className="text-sm">{nx ? <span className={nx.state === 'Quá hạn' ? 'font-bold text-rose-600' : nx.state === 'Sắp đến hạn' ? 'font-bold text-amber-600' : 'text-slate-600'}>Đợt {nx.no}/{ps.length}: {dmy(nx.due)}<br /><small>còn {vnd(nx.short)}{nx.state === 'Quá hạn' ? ' · quá hạn' : ''}</small></span> : <span className="text-slate-400">—</span>}</td>
+        <td className="text-right font-medium text-[#132347]">{vnd(R.feeToCollect(e))}{R.hasExitSettlement(e) ? <div className="text-[13px] text-[#64748b]">Phí các buổi đã học</div> : e.discount && <div className="text-[13px] text-[#5c6f91]" title={e.discount.reason}><s className="text-[#94a3b8]">{vnd(e.listFee)}</s> · giảm {vnd(e.discount.amount)}</div>}</td>
+        <td className="text-right font-medium text-[#132347]">{vnd(R.paid(db, e.id))}</td><td className="text-right font-semibold text-[#b42c43]">{vnd(R.due(db, e))}</td>
+        <td className="text-sm">{nx ? <span className={nx.state === 'Quá hạn' ? 'font-semibold text-[#b42c43]' : nx.state === 'Sắp đến hạn' ? 'font-semibold text-[#92580e]' : 'text-[#475569]'}>Đợt {nx.no}/{ps.length}: {dmy(nx.due)}<br /><span className="text-[13px]">còn {vnd(nx.short)}{nx.state === 'Quá hạn' ? ' · quá hạn' : ''}</span></span> : <span className="text-[#94a3b8]">—</span>}</td>
         <td><Badge t={e.status} /></td><td><div className="flex flex-wrap justify-end gap-1.5">{can && <Btn sm onClick={() => openModal(<PayForm eid={e.id} />)}>Thu phí</Btn>}{can && !R.hasExitSettlement(e) && <Btn sm v="ghost" onClick={() => openModal(<PlanForm eid={e.id} />)}>Chia đợt</Btn>}{R.can(user, 'discount') && !R.hasExitSettlement(e) && <Btn sm v="ghost" onClick={() => openModal(<DiscountForm eid={e.id} />)}>Giảm giá</Btn>}</div></td></tr>; })} />
       {withBalance.length > 0 && <>
         <H3>Học viên có số dư cần hoàn ({withBalance.length})</H3>
-        <Table head={['Học viên', 'Số dư', '']} right={[1]} rows={withBalance.map((s) => <tr key={s.id}><td><Stu id={s.id} /></td><td className="text-right font-bold text-emerald-600">{vnd(s.balance)}</td><td>{can && <Btn v="ghost" sm onClick={() => openModal(<RefundForm studentId={s.id} />)}>Hoàn tiền</Btn>}</td></tr>)} />
+        <Table head={['Học viên', 'Số dư', '']} right={[1]} rows={withBalance.map((s) => <tr key={s.id}><td><Stu id={s.id} /></td><td className="text-right font-bold text-[#132347]">{vnd(s.balance)}</td><td>{can && <Btn v="ghost" sm onClick={() => openModal(<RefundForm studentId={s.id} />)}>Hoàn tiền</Btn>}</td></tr>)} />
       </>}
       <H3>Danh sách phiếu thu</H3>
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
@@ -414,11 +439,11 @@ export function Requests() {
       <div className="mb-4 flex flex-wrap gap-2.5"><Filter value={rt} onChange={(e) => setRt(e.target.value)} ph="Mọi loại" options={Object.entries(TYPE)} /><Filter value={rs} onChange={(e) => setRs(e.target.value)} ph="Mọi trạng thái" options={statuses(['Chờ duyệt', 'Đã duyệt', 'Từ chối', 'Đã hủy'])} /></div>
       <Table head={['Loại', 'Học viên', 'Nội dung', 'Lý do', 'Người tạo', 'Trạng thái / kết quả', '']} rows={rows.map((r) => (
         <tr key={r.id}><td><b>{TYPE[r.type]}</b><br /><Muted>{dmy(r.createdAt)}</Muted></td><td><Stu id={r.studentId} /></td><td>{reqDesc(db, r)}</td><td>{r.reason}</td><td>{r.createdBy}</td>
-          <td><Badge t={r.status} />{r.status === 'Đã duyệt' && (r.type === 'makeup' || r.result) && <><br /><small className="text-emerald-700 font-medium">{r.type === 'makeup' ? R.makeupResult(db, r) : r.result}</small></>}{['Từ chối', 'Đã hủy'].includes(r.status) && r.note && <><br /><small className="text-rose-600">{r.note}</small></>}</td>
+          <td><Badge t={r.status} />{r.status === 'Đã duyệt' && (r.type === 'makeup' || r.result) && <><br /><span className="text-[13px] text-[#1d635d] font-medium">{r.type === 'makeup' ? R.makeupResult(db, r) : r.result}</span></>}{['Từ chối', 'Đã hủy'].includes(r.status) && r.note && <><br /><span className="text-[13px] text-[#b42c43]">{r.note}</span></>}</td>
           <td>{can && r.status === 'Chờ duyệt' && <div className="flex gap-1.5"><Btn v="ok" sm onClick={() => ask({ title: 'Duyệt yêu cầu này?', message: `${TYPE[r.type]}: ${reqDesc(db, r)}. Hệ thống sẽ áp dụng thay đổi ngay sau khi duyệt.`, ok: 'Duyệt', onConfirm: () => act(() => R.approve(db, user, r.id).result, 'Đã duyệt', true) })}>Duyệt</Btn><Btn v="bad" sm onClick={() => openModal(<RejectForm id={r.id} />)}>Từ chối</Btn></div>}</td></tr>
       ))} />
       <H3>Phiếu bảo lưu hiện có</H3>
-      <Table head={['Học viên', 'Lớp đã bảo lưu', 'Học phí giữ lại', 'Hạn bảo lưu', 'Trạng thái']} rows={db.reservations.map((v) => <tr key={v.id}><td><Stu id={v.studentId} /></td><td>{by(db, 'classes', by(db, 'enrollments', v.enrollmentId).classId).code}</td><td className="font-semibold text-emerald-600">{vnd(v.credit)}</td><td>{dmy(v.expires)}</td><td><Badge t={R.rvStatus(v)} /></td></tr>)} />
+      <Table head={['Học viên', 'Lớp đã bảo lưu', 'Học phí giữ lại', 'Hạn bảo lưu', 'Trạng thái']} rows={db.reservations.map((v) => <tr key={v.id}><td><Stu id={v.studentId} /></td><td>{by(db, 'classes', by(db, 'enrollments', v.enrollmentId).classId).code}</td><td className="font-semibold text-[#132347]">{vnd(v.credit)}</td><td>{dmy(v.expires)}</td><td><Badge t={R.rvStatus(v)} /></td></tr>)} />
     </>
   );
 }
@@ -482,24 +507,24 @@ function TeacherStats({ db, user, stats }) {
     ...stats.taughtList.map((s) => [dmy(s.date), U.DOW[U.dow(s.date)], `${s.start}-${s.end}`, by(db, 'classes', s.classId).code, by(db, 'rooms', s.roomId).name, s.no, db.attendance.filter((a) => a.sessionId === s.id && R.isPresent(a.status)).length, s.confirm ? s.confirm.status : 'Chờ xác nhận', s.confirm ? s.confirm.note : '']),
     [], ['Theo tháng', 'Đã dạy', 'Đã xác nhận', 'Theo lịch'], ...stats.byMonth.map((m) => [mLabel(m.month), m.taught, m.confirmed, m.scheduled]),
   ] }]);
-  const card = (t, v, sub, cls = '') => <div className={`lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft ${cls}`}><div className="text-xs font-bold uppercase tracking-wider text-slate-500">{t}</div><div className="mt-1 text-3xl font-extrabold text-slate-900">{v}</div><div className="text-sm text-slate-500">{sub}</div></div>;
+  const card = (t, v, sub, cls = '') => <div className={`lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft ${cls}`}><div className="text-[13px] font-semibold text-[#52627e]">{t}</div><div className="mt-1.5 text-3xl font-extrabold text-[#132347]">{v}</div><div className="mt-1 text-[13.5px] text-[#64748b]">{sub}</div></div>;
   return (
     <>
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {card('Tổng ca đã dạy', stats.taught, `trên ${stats.total} ca theo lịch · tháng này ${stats.thisMonth} ca`)}
         {card('Đã được quản lý xác nhận', stats.confirmed, 'ca được công nhận')}
-        {card('Chờ quản lý xác nhận', stats.awaiting, stats.awaiting ? 'đã điểm danh, đang chờ duyệt' : 'không có ca nào đang chờ', stats.awaiting ? 'ring-2 ring-amber-300' : '')}
+        {card('Chờ quản lý xác nhận', stats.awaiting, stats.awaiting ? 'đã điểm danh, đang chờ duyệt' : 'không có ca nào đang chờ', stats.awaiting ? 'border-[#ebd3a5]' : '')}
         {card('Ca còn lại', stats.remaining, 'chưa đến hoặc lớp chưa khai giảng')}
-        {card('Chưa điểm danh', stats.pending, stats.pending ? 'buổi đã qua nhưng chưa nhập' : 'không có buổi nào bị sót', stats.pending ? 'ring-2 ring-amber-300' : '')}
-        {card('Bị từ chối', stats.rejected, stats.rejected ? 'xem lý do ở bảng bên dưới' : 'không có ca nào bị từ chối', stats.rejected ? 'ring-2 ring-rose-300' : '')}
+        {card('Chưa điểm danh', stats.pending, stats.pending ? 'buổi đã qua nhưng chưa nhập' : 'không có buổi nào bị sót', stats.pending ? 'border-[#ebd3a5]' : '')}
+        {card('Bị từ chối', stats.rejected, stats.rejected ? 'xem lý do ở bảng bên dưới' : 'không có ca nào bị từ chối', stats.rejected ? 'border-[#f0c7cf]' : '')}
       </div>
       {stats.rejected > 0 && <Note>Quản lý đã từ chối {stats.rejected} ca. Nếu có nhầm lẫn, hãy liên hệ quản lý hoặc sửa lại điểm danh để ca được duyệt lại.</Note>}
-      {stats.pending > 0 && <Note>Bạn có {stats.pending} buổi đã đến ngày nhưng chưa điểm danh nên <b>chưa được tính là ca đã dạy</b>. {stats.pendingList.slice(0, 4).map((s) => <a key={s.id} href={`#/app/attendance/${s.id}`} className="ml-2 font-bold text-blue-700 underline">{dmy(s.date)} · {by(db, 'classes', s.classId).code} · buổi {s.no}</a>)}</Note>}
+      {stats.pending > 0 && <Note>Bạn có {stats.pending} buổi đã đến ngày nhưng chưa điểm danh nên <b>chưa được tính là ca đã dạy</b>. {stats.pendingList.slice(0, 4).map((s) => <a key={s.id} href={`#/app/attendance/${s.id}`} className="ml-2 font-bold text-[#3458c4] underline">{dmy(s.date)} · {by(db, 'classes', s.classId).code} · buổi {s.no}</a>)}</Note>}
       <div className="no-print mb-4 flex flex-wrap gap-2"><Btn v="ghost" onClick={exportXlsx}><Icon name="file-xls" className="mr-1.5" /> Xuất bảng ca dạy (Excel)</Btn><Btn v="ghost" onClick={() => window.print()}><Icon name="print" className="mr-1.5" /> In</Btn></div>
       <H3>Theo lớp</H3>
-      <Table head={['Lớp', 'Khóa học', 'Đã dạy', 'Tổng ca', 'Tiến độ', 'Chưa điểm danh']} right={[2, 3]} rows={stats.byClass.map((r) => <tr key={r.cls.id}><td className="font-bold">{r.cls.code}</td><td>{by(db, 'courses', r.cls.courseId).name}</td><td className="text-right font-bold text-emerald-600">{r.taught}</td><td className="text-right">{r.total}</td><td className="w-48"><Meter v={r.taught} min={r.total} /></td><td>{r.pending ? <Badge t={`${r.pending} buổi`} c="amber" /> : <Muted>—</Muted>}</td></tr>)} />
+      <Table head={['Lớp', 'Khóa học', 'Đã dạy', 'Tổng ca', 'Tiến độ', 'Chưa điểm danh']} right={[2, 3]} rows={stats.byClass.map((r) => <tr key={r.cls.id}><td className="font-bold">{r.cls.code}</td><td>{by(db, 'courses', r.cls.courseId).name}</td><td className="text-right font-bold text-[#132347]">{r.taught}</td><td className="text-right">{r.total}</td><td className="w-48"><Meter v={r.taught} min={r.total} /></td><td>{r.pending ? <Badge t={`${r.pending} buổi`} c="amber" /> : <Muted>—</Muted>}</td></tr>)} />
       <H3>Theo tháng</H3>
-      <Table head={['Tháng', 'Đã dạy', 'Đã xác nhận', 'Theo lịch']} right={[1, 2, 3]} rows={stats.byMonth.map((m) => <tr key={m.month}><td className="font-bold">{mLabel(m.month)}</td><td className="text-right font-bold text-emerald-600">{m.taught}</td><td className="text-right font-semibold">{m.confirmed}</td><td className="text-right">{m.scheduled}</td></tr>)} />
+      <Table head={['Tháng', 'Đã dạy', 'Đã xác nhận', 'Theo lịch']} right={[1, 2, 3]} rows={stats.byMonth.map((m) => <tr key={m.month}><td className="font-bold">{mLabel(m.month)}</td><td className="text-right font-bold text-[#132347]">{m.taught}</td><td className="text-right font-semibold">{m.confirmed}</td><td className="text-right">{m.scheduled}</td></tr>)} />
       <H3>Các ca đã dạy gần đây</H3>
       <Table head={['Ngày', 'Giờ', 'Lớp', 'Buổi', 'Xác nhận', 'Ghi chú']} rows={stats.taughtList.slice().reverse().slice(0, 15).map((s) => <tr key={s.id}><td>{dmy(s.date)}</td><td>{s.start}-{s.end}</td><td className="font-bold">{by(db, 'classes', s.classId).code}</td><td>Buổi {s.no}</td><td>{s.confirm ? <Badge t={s.confirm.status} /> : <Badge t="Chờ xác nhận" />}</td><td>{s.confirm ? <Muted>{s.confirm.by}, {dmy(s.confirm.at)}{s.confirm.note ? ` — ${s.confirm.note}` : ''}</Muted> : <Muted>—</Muted>}</td></tr>)} />
     </>
@@ -519,13 +544,13 @@ function RemarkTable({ db, user, sh }) {
       <div className="no-print mb-3 flex flex-wrap items-center gap-2"><Btn v="ghost" onClick={() => slip(sh.rows)}><Icon name="print" className="mr-1.5" /> In phiếu kết quả cả lớp ({sh.rows.length})</Btn><span className="text-sm text-slate-500">Đã nhận xét {done}/{sh.rows.length} học viên{isMgr && sh.cls.status === 'Kết thúc' ? ' · Giấy chứng nhận cấp cho học viên Hoàn thành có chuyên cần ≥ ' + CFG.certMinAttendance + '%' : ''}</span></div>
       <div className="table-card overflow-auto rounded-2xl border border-[#e2eaf6] bg-white shadow-soft">
         <table className="w-full min-w-[820px] text-sm">
-          <thead><tr className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500"><th className="px-4 py-3 text-left">Học viên</th><th className="px-3 py-3 text-center">Chuyên cần</th><th className="px-3 py-3 text-center">BTVN TB</th><th className="w-[38%] px-3 py-3 text-left">Nhận xét của giáo viên</th><th className="px-3 py-3 text-right">Thao tác</th></tr></thead>
+          <thead><tr className="bg-[#f7f9fc] text-[12.5px] font-semibold uppercase tracking-wide text-[#52627e]"><th className="px-4 py-3.5 text-left">Học viên</th><th className="px-3 py-3.5 text-center">Chuyên cần</th><th className="px-3 py-3.5 text-center">BTVN TB</th><th className="w-[38%] px-3 py-3.5 text-left">Nhận xét của giáo viên</th><th className="px-3 py-3.5 text-right">Thao tác</th></tr></thead>
           <tbody>{sh.rows.map((r) => { const ck = R.certCheck(db, r.e, r), dirty = txt[r.e.id] !== undefined && txt[r.e.id].trim() !== (r.e.remark ? r.e.remark.text : ''); return (
-            <tr key={r.e.id} data-testid={`rm-${r.st.code}`} className="border-t border-slate-100 align-top">
-              <td className="whitespace-nowrap px-4 py-2 font-semibold text-slate-800">{r.st.name}<br /><small className="font-normal text-slate-400">{r.st.code}</small></td>
-              <td className="px-3 py-2 text-center font-bold">{r.rate === null ? '—' : `${r.rate}%`}</td>
-              <td className="px-3 py-2 text-center font-bold">{r.avg === null ? '—' : String(r.avg).replace('.', ',')}</td>
-              <td className="px-3 py-2"><textarea rows={2} maxLength={R.REMARK_MAX} value={val(r)} onChange={(e) => setTxt((t) => ({ ...t, [r.e.id]: e.target.value }))} placeholder="Nhận xét về thái độ học, tiến bộ, điểm cần cải thiện…" className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:border-blue-400 focus:outline-none" />{r.e.remark && !dirty && <div className="text-xs text-slate-400">{r.e.remark.by} · {dmy(r.e.remark.at)}</div>}</td>
+            <tr key={r.e.id} data-testid={`rm-${r.st.code}`} className="border-t border-[#edf2fa] align-top">
+              <td className="whitespace-nowrap px-4 py-3 font-semibold text-[#132347]">{r.st.name}<br /><span className="text-[13px] font-normal text-[#64748b]">{r.st.code}</span></td>
+              <td className="px-3 py-3 text-center font-bold">{r.rate === null ? '—' : `${r.rate}%`}</td>
+              <td className="px-3 py-3 text-center font-bold">{r.avg === null ? '—' : String(r.avg).replace('.', ',')}</td>
+              <td className="px-3 py-3"><textarea rows={2} maxLength={R.REMARK_MAX} value={val(r)} onChange={(e) => setTxt((t) => ({ ...t, [r.e.id]: e.target.value }))} placeholder="Nhận xét về thái độ học, tiến bộ, điểm cần cải thiện…" className="w-full resize-y rounded-xl border border-[#d4dff2] bg-white px-3 py-2 text-sm focus:border-[#3458c4] focus:outline-none" />{r.e.remark && !dirty && <div className="mt-1 text-[13px] text-[#64748b]">{r.e.remark.by} · {dmy(r.e.remark.at)}</div>}</td>
               <td className="px-3 py-2 text-right"><div className="flex flex-wrap justify-end gap-1.5">
                 <Btn sm disabled={!dirty} onClick={() => save(r)}>Lưu</Btn>
                 <Btn sm v="ghost" onClick={() => slip([r])}><Icon name="print" className="mr-1" /> Phiếu</Btn>
@@ -550,9 +575,9 @@ export function Scores() {
     ...sh.rows.map((r) => [r.st.code, r.st.name, ...r.cells.map((c) => c.hw), r.graded, r.avg]), [], ['', 'Trung bình lớp', ...sh.sessions.map(() => ''), '', sh.classAvg]];
   const attRows = [['Lớp', code, '', ''], ['Giáo viên xuất', user.name, 'Ngày xuất', dmy(U.today())], [], ['Mã HV', 'Họ tên', ...sh.sessions.map((x) => `Buổi ${x.no} (${sDate(x)})`), 'Có mặt', 'Vắng', 'Chuyên cần (%)'],
     ...sh.rows.map((r) => [r.st.code, r.st.name, ...r.cells.map((c) => [c.status, c.reason, c.madeUp ? 'Đã học bù' : ''].filter(Boolean).join(' · ')), r.present, r.absent, r.rate === null ? '' : r.rate])];
-  const cell = (c, kind) => { const base = 'whitespace-nowrap px-2 py-2 text-center text-sm';
-    if (kind === 'hw') return <td key={c.s.id} className={`${base} ${c.hw === null ? 'text-slate-300' : c.hw >= 8 ? 'font-bold text-emerald-600' : c.hw >= 5 ? 'font-semibold text-slate-800' : 'font-bold text-rose-600'}`}>{c.hw === null ? '·' : fmt(c.hw)}</td>;
-    return <td key={c.s.id} title={[c.status, c.reason, c.madeUp ? 'Đã học bù' : ''].filter(Boolean).join(' · ') || undefined} className={`${base} ${R.isPresent(c.status) || c.madeUp ? 'text-emerald-600 font-bold' : R.isAbsent(c.status) ? 'font-bold text-rose-600' : 'text-slate-300'}`}>{R.attendanceMark(c.status, c.madeUp)}</td>; };
+  const cell = (c, kind) => { const base = 'whitespace-nowrap px-2 py-2.5 text-center text-sm';
+    if (kind === 'hw') return <td key={c.s.id} className={`${base} ${c.hw === null ? 'text-[#cbd5e1]' : c.hw >= 8 ? 'font-semibold text-[#1d635d]' : c.hw >= 5 ? 'font-medium text-[#132347]' : 'font-semibold text-[#b42c43]'}`}>{c.hw === null ? '·' : fmt(c.hw)}</td>;
+    return <td key={c.s.id} title={[c.status, c.reason, c.madeUp ? 'Đã học bù' : ''].filter(Boolean).join(' · ') || undefined} className={`${base} ${R.isPresent(c.status) || c.madeUp ? 'text-[#1d635d] font-semibold' : R.isAbsent(c.status) ? 'font-semibold text-[#b42c43]' : 'text-[#cbd5e1]'}`}>{R.attendanceMark(c.status, c.madeUp)}</td>; };
   return (
     <>
       <Head title="Bảng điểm & điểm danh">
@@ -561,23 +586,23 @@ export function Scores() {
       </Head>
       <div className="no-print mb-4 flex flex-wrap items-center gap-3">
         <Sel className="max-w-md" value={id} onChange={(e) => setCid(e.target.value)} options={classes.map((c) => [c.id, `${c.code} · ${by(db, 'courses', c.courseId).name}`])} />
-        <div className="inline-flex rounded-lg border border-[#d6e3f8] bg-[#eef4ff] p-1 text-sm">{[['hw', 'Điểm BTVN'], ['att', 'Điểm danh'], ['exam', 'Điểm thi'], ['rm', 'Nhận xét & phiếu']].map(([k, l]) => <button key={k} type="button" onClick={() => setTab(k)} className={`cursor-pointer rounded-md px-3.5 py-1.5 ${tab === k ? 'bg-[#3458c4] text-white font-bold' : 'font-semibold text-[#4e5f80] hover:text-[#132347]'}`}>{l}</button>)}</div>
+        <div className="inline-flex rounded-lg border border-[#cbd5e1] bg-white p-1 text-sm shadow-[0_1px_2px_rgba(15,23,42,0.04)]">{[['hw', 'Điểm BTVN'], ['att', 'Điểm danh'], ['exam', 'Điểm thi'], ['rm', 'Nhận xét & phiếu']].map(([k, l]) => <button key={k} type="button" onClick={() => setTab(k)} className={`cursor-pointer rounded-md px-3.5 py-1.5 ${tab === k ? 'bg-[#2557d6] text-white font-semibold' : 'font-medium text-[#475569] hover:text-[#0f172a]'}`}>{l}</button>)}</div>
       </div>
       <div className="mb-5 grid gap-3 sm:grid-cols-3">
-        <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-xs font-bold uppercase tracking-wider text-slate-500">Buổi đã dạy</div><div className="mt-1 text-3xl font-extrabold text-slate-900">{sh.heldCount}<span className="text-base font-bold text-slate-400"> / {sh.sessions.length}</span></div></div>
-        <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-xs font-bold uppercase tracking-wider text-slate-500">Điểm BTVN trung bình lớp</div><div className="mt-1 text-3xl font-extrabold text-slate-900">{sh.classAvg === null ? '—' : fmt(sh.classAvg)}</div></div>
-        <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-xs font-bold uppercase tracking-wider text-slate-500">Chuyên cần trung bình</div><div className="mt-1 text-3xl font-extrabold text-slate-900">{sh.classRate === null ? '—' : `${sh.classRate}%`}</div></div>
+        <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-[13px] font-semibold text-[#52627e]">Buổi đã dạy</div><div className="mt-1.5 text-3xl font-extrabold text-[#132347]">{sh.heldCount}<span className="text-base font-semibold text-[#64748b]"> / {sh.sessions.length}</span></div></div>
+        <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-[13px] font-semibold text-[#52627e]">Điểm BTVN trung bình lớp</div><div className="mt-1.5 text-3xl font-extrabold text-[#132347]">{sh.classAvg === null ? '—' : fmt(sh.classAvg)}</div></div>
+        <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-[13px] font-semibold text-[#52627e]">Chuyên cần trung bình</div><div className="mt-1.5 text-3xl font-extrabold text-[#132347]">{sh.classRate === null ? '—' : `${sh.classRate}%`}</div></div>
       </div>
       {!sh.rows.length ? <Note>Lớp chưa có học viên.</Note> : tab === 'rm' ? <RemarkTable db={db} user={user} sh={sh} /> : tab === 'exam' ? <ExamTable key={sh.cls.id} sh={sh} /> : (
         <div className="table-card mb-5 overflow-auto rounded-2xl border border-[#e2eaf6] bg-white shadow-soft">
           <table className="w-full min-w-max text-sm">
-            <thead><tr className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500"><th className="sticky left-0 z-10 bg-slate-50 px-4 py-3 text-left">Học viên</th>{sh.sessions.map((x) => <th key={x.id} className="px-2 py-3 text-center font-bold" title={dmy(x.date)}>B{x.no}<br /><span className="font-medium normal-case text-slate-400">{sDate(x)}</span></th>)}{tab === 'hw' ? <><th className="px-3 py-3 text-center">Số bài</th><th className="px-3 py-3 text-center">Điểm TB</th></> : <><th className="px-3 py-3 text-center">Có mặt</th><th className="px-3 py-3 text-center">Vắng</th><th className="px-3 py-3 text-center">Chuyên cần</th></>}</tr></thead>
-            <tbody>{sh.rows.map((r) => <tr key={r.e.id} className="border-t border-slate-100 hover:bg-blue-50/40"><td className="sticky left-0 z-10 whitespace-nowrap bg-white px-4 py-2 font-semibold text-slate-800">{r.st.name}<br /><small className="font-normal text-slate-400">{r.st.code}</small></td>{r.cells.map((c) => cell(c, tab))}
-              {tab === 'hw' ? <><td className="px-3 py-2 text-center">{r.graded}</td><td className="px-3 py-2 text-center text-base font-extrabold text-slate-900">{r.avg === null ? '—' : fmt(r.avg)}</td></> : <><td className="px-3 py-2 text-center font-bold text-emerald-600">{r.present}</td><td className="px-3 py-2 text-center font-bold text-rose-600">{r.absent}</td><td className="px-3 py-2 text-center font-extrabold">{r.rate === null ? '—' : `${r.rate}%`}</td></>}</tr>)}</tbody>
+            <thead><tr className="bg-[#f7f9fc] text-[12.5px] font-semibold uppercase tracking-wide text-[#52627e]"><th className="sticky left-0 z-10 bg-[#f7f9fc] px-4 py-3.5 text-left">Học viên</th>{sh.sessions.map((x) => <th key={x.id} className="px-2 py-3 text-center font-semibold" title={dmy(x.date)}>B{x.no}<br /><span className="text-[12px] font-normal normal-case text-[#64748b]">{sDate(x)}</span></th>)}{tab === 'hw' ? <><th className="px-3 py-3.5 text-center">Số bài</th><th className="px-3 py-3.5 text-center">Điểm TB</th></> : <><th className="px-3 py-3.5 text-center">Có mặt</th><th className="px-3 py-3.5 text-center">Vắng</th><th className="px-3 py-3.5 text-center">Chuyên cần</th></>}</tr></thead>
+            <tbody>{sh.rows.map((r) => <tr key={r.e.id} className="border-t border-[#edf2fa] hover:bg-[#f8faff]"><td className="sticky left-0 z-10 whitespace-nowrap bg-white px-4 py-2.5 font-semibold text-[#132347]">{r.st.name}<br /><span className="text-[13px] font-normal text-[#64748b]">{r.st.code}</span></td>{r.cells.map((c) => cell(c, tab))}
+              {tab === 'hw' ? <><td className="px-3 py-2.5 text-center">{r.graded}</td><td className="px-3 py-2.5 text-center text-base font-extrabold text-[#132347]">{r.avg === null ? '—' : fmt(r.avg)}</td></> : <><td className="px-3 py-2.5 text-center font-semibold text-[#132347]">{r.present}</td><td className={`px-3 py-2.5 text-center font-semibold ${r.absent > 0 ? 'text-[#b42c43]' : 'text-[#64748b]'}`}>{r.absent}</td><td className="px-3 py-2.5 text-center font-extrabold text-[#132347]">{r.rate === null ? '—' : `${r.rate}%`}</td></>}</tr>)}</tbody>
           </table>
         </div>
       )}
-      <p className="text-sm text-slate-500">✓ Có mặt · M Đi muộn · P Nghỉ có phép · V Vắng · B Đã học bù. Đi muộn và buổi đã học bù được tính vào chuyên cần. Nhập điểm bài tập ở trang <a href="#/app/attendance" className="font-bold text-blue-700 underline">Điểm danh</a>.</p>
+      <p className="text-sm text-[#5c6f91]">✓ Có mặt · M Đi muộn · P Nghỉ có phép · <span className="font-semibold text-[#b42c43]">{R.attendanceMark('Vắng')}</span> Vắng · B Đã học bù. Đi muộn và buổi đã học bù được tính vào chuyên cần. Nhập điểm bài tập ở trang <a href="#/app/attendance" className="font-semibold text-[#3458c4] underline">Điểm danh</a>.</p>
     </>
   );
 }
@@ -659,8 +684,8 @@ export function Timekeeping() {
       </div>
       {!tk.rows.length ? <Note>Tháng này chưa có ca dạy nào của lớp đang học.</Note> : <>
         <Table head={['Giáo viên', 'Ca theo lịch', 'Đã dạy', 'Đã xác nhận', 'Chờ xác nhận', 'Từ chối', 'Chưa điểm danh', '']} right={[1, 2, 3, 4, 5, 6]} rows={tk.rows.map((r) => (
-          <tr key={r.teacher.id} className={r.teacher.id === pick ? 'bg-blue-50/60' : ''}><td className="font-bold">{r.teacher.name}</td><td className="text-right">{r.scheduled}</td><td className="text-right font-bold">{r.taught}</td><td className="text-right font-bold text-emerald-600">{r.confirmed}</td>
-            <td className="text-right font-bold text-amber-600">{r.awaiting}</td><td className="text-right font-bold text-rose-600">{r.rejected}</td><td className="text-right">{r.missing || <Muted>—</Muted>}</td>
+          <tr key={r.teacher.id} className={r.teacher.id === pick ? 'bg-[#f4f7ff]' : ''}><td className="font-bold">{r.teacher.name}</td><td className="text-right">{r.scheduled}</td><td className="text-right font-semibold">{r.taught}</td><td className="text-right font-semibold text-[#132347]">{r.confirmed}</td>
+            <td className={`text-right font-semibold ${r.awaiting > 0 ? 'text-[#92580e]' : 'text-[#64748b]'}`}>{r.awaiting}</td><td className={`text-right font-semibold ${r.rejected > 0 ? 'text-[#b42c43]' : 'text-[#64748b]'}`}>{r.rejected}</td><td className="text-right">{r.missing || <Muted>—</Muted>}</td>
             <td className="text-right"><Btn v={r.teacher.id === pick ? 'pri' : 'ghost'} sm onClick={() => { setTid(r.teacher.id); setSel({}); }}>Xem ca</Btn></td></tr>))} />
         {cur && <>
           <H3>Ca dạy của {cur.teacher.name}</H3>
@@ -690,6 +715,11 @@ export function Timekeeping() {
 }
 
 /* ---------------- Thời khóa biểu ---------------- */
+const TT_SLOTS = [
+  { key: 'am', label: 'Sáng', sub: 'Trước 12:00', match: (t) => t < '12:00' },
+  { key: 'pm', label: 'Chiều', sub: '12:00 – 17:30', match: (t) => t >= '12:00' && t < '17:30' },
+  { key: 'ev', label: 'Tối', sub: 'Từ 17:30', match: (t) => t >= '17:30' },
+];
 export function Timetable() {
   const { db, user, openModal } = useStore();
   const isT = user.role === 'teacher', [mode, setMode] = useState('week'), stats = isT ? R.teacherStats(db, user.teacherId) : null;
@@ -697,64 +727,174 @@ export function Timetable() {
   const today = U.today(), days = [...Array(7)].map((_, i) => U.addDays(mon, i));
   const mine = (s) => R.isActiveSession(db, s) && (!isT || s.teacherId === user.teacherId) && (!tb || by(db, 'classes', s.classId).branchId === tb) && (!tt || s.teacherId === tt) && (!tr || s.roomId === tr);
   const all = db.sessions.filter(mine).slice().sort((x, y) => (x.date + x.start).localeCompare(y.date + y.start));
-  const weekCount = all.filter((s) => s.date >= days[0] && s.date <= days[6]).length;
+  const weekSessions = all.filter((s) => s.date >= days[0] && s.date <= days[6]);
+  const weekCount = weekSessions.length;
   const nextS = all.find((s) => s.date >= today && !s.held) || all.find((s) => s.date >= today);
   const myClasses = new Set(all.filter((s) => s.date >= today).map((s) => s.classId)).size;
   const upcoming = all.filter((s) => s.date >= today);
+  const listRows = isT ? upcoming : weekSessions;
   const gotoNext = () => nextS && setMon(U.monday(nextS.date));
   const canMark = (s) => s.date <= today && by(db, 'classes', s.classId).status === 'Đang học';
-  const card = (s) => {
+  const sessionState = (s) => {
     const c = by(db, 'classes', s.classId);
+    if (s.held) return { key: 'held', label: 'Đã dạy', bar: 'border-l-[#059669]', bg: 'bg-white', time: 'text-[#047857]', badge: 'green' };
+    if (s.date < today && c.status === 'Đang học') return { key: 'overdue', label: 'Chưa điểm danh', bar: 'border-l-[#e11d48]', bg: 'bg-[#fff5f6]', time: 'text-[#be123c]', badge: 'red' };
+    if (c.status === 'Mở đăng ký') return { key: 'opening', label: 'Dự kiến mở', bar: 'border-l-[#d97706]', bg: 'bg-[#fffdf7]', time: 'text-[#b45309]', badge: 'amber' };
+    return { key: 'active', label: 'Đang học', bar: 'border-l-[#2557d6]', bg: 'bg-white', time: 'text-[#1d4ed8]', badge: 'blue' };
+  };
+  const card = (s) => {
+    const c = by(db, 'classes', s.classId), co = by(db, 'courses', c.courseId), rm = by(db, 'rooms', s.roomId), br = by(db, 'branches', c.branchId), tc = by(db, 'teachers', s.teacherId), asst = R.by(db, 'assistants', s.assistantId);
+    const st = sessionState(s), tcShort = tc.name ? tc.name.split(' ').slice(-1)[0] : '';
+    const tip = `${c.code} · ${co.name} · Buổi ${s.no}\n${s.start}–${s.end} · ${rm.name} (${br.name})\nGiáo viên: ${tc.name}${asst ? ` · Trợ giảng: ${asst.name}` : ''}\nTrạng thái: ${st.label}`;
     return (
-      <div key={s.id} className={`mb-2 rounded-xl border-l-[3px] px-2.5 py-2 text-xs ${s.held ? 'border-emerald-500 bg-emerald-50/70 text-emerald-950' : 'border-[#3e63c9] bg-[#eef4ff] text-[#132347]'}`}>
-        <b className="block text-[13px]">{s.start} - {s.end}</b>
-        <div className="font-semibold text-slate-800">{c.code} · Buổi {s.no}</div>
-        <div className="mt-0.5 text-[11px] text-slate-500">{by(db, 'rooms', s.roomId).name}{isT ? '' : ` · ${by(db, 'teachers', s.teacherId).name.split(' ').slice(-1)[0]}`}</div>
-        {s.assistantId && <div className="text-[11px] text-slate-500">Trợ giảng: {R.by(db, 'assistants', s.assistantId)?.name}</div>}
-        {isT && canMark(s) && <a href={`#/app/attendance/${s.id}`} className="no-print mt-1.5 inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-blue-700 no-underline shadow-2xs hover:bg-blue-50"><Icon name="clipboard-check" /> Điểm danh</a>}
+      <div key={s.id} title={tip} className={`mb-2 last:mb-0 rounded-xl border border-[#d6dfec] border-l-[3.5px] px-2.5 py-2 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-colors hover:border-[#94a3b8] ${st.bar} ${st.bg}`}>
+        <div className="flex items-center justify-between gap-1">
+          <b className={`text-[13px] tracking-tight whitespace-nowrap ${st.time}`}>{s.start}–{s.end}</b>
+          {st.key === 'held' && <Icon name="circle-check" size={14} weight="bold" className="text-[#059669]" />}
+          {st.key === 'overdue' && <span className="rounded bg-[#ffe4e6] px-1.5 py-0.5 text-[10.5px] font-bold leading-none text-[#be123c]">Chưa ĐD</span>}
+          {st.key === 'opening' && <span className="rounded bg-[#fef3c7] px-1.5 py-0.5 text-[10.5px] font-bold leading-none text-[#b45309]">Dự kiến</span>}
+        </div>
+        <div className="mt-1 truncate text-[13px] font-bold text-[#0f172a]">
+          {canViewClass(user) ? <a href={`#/app/class/${c.id}`} className="text-[#0f172a] hover:text-[#2557d6] hover:underline">{c.code}</a> : c.code}
+        </div>
+        <div className="mt-0.5 text-[12px] leading-snug text-[#475569]">
+          Buổi {s.no} · {rm.name}{isT ? '' : ` · ${tcShort}`}
+        </div>
+        {asst && <div className="mt-0.5 truncate text-[12px] text-[#64748b]">TG: {asst.name}</div>}
+        {isT && canMark(s) && <a href={`#/app/attendance/${s.id}`} className="no-print mt-1.5 inline-flex items-center gap-1 rounded-md border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[12px] font-semibold text-[#1d4ed8] no-underline hover:bg-[#dbeafe]"><Icon name="clipboard-check" size={13} /> Điểm danh</a>}
       </div>
     );
   };
+  const tabs = isT ? [['week', 'Lịch tuần'], ['list', 'Danh sách'], ['stats', 'Ca dạy']] : [['week', 'Lịch tuần'], ['list', 'Danh sách tuần']];
   return (
     <>
       <Head title={isT ? 'Lịch dạy của tôi' : 'Thời khóa biểu đào tạo'}>
-        {isT && <Btn v="ghost" className="no-print" onClick={() => window.print()}><Icon name="print" className="mr-1.5" /> In lịch</Btn>}
-        {R.can(user, 'klass') && <Btn v="ghost" className="no-print" data-testid="open-shift" onClick={() => openModal(<BulkShiftForm />)}><Icon name="calendar-days" className="mr-1.5" /> Dời lịch nghỉ lễ</Btn>}
-        {mode === 'week' && <><Btn v="ghost" onClick={() => setMon(U.addDays(mon, -7))}>‹ Tuần trước</Btn>
-        <Btn v="ghost" onClick={() => setMon(U.monday(today))}>Tuần này</Btn>
-        <Btn v="ghost" onClick={() => setMon(U.addDays(mon, 7))}>Tuần sau ›</Btn></>}
+        {isT && <Btn v="ghost" className="no-print" onClick={() => window.print()}><Icon name="print" className="mr-1" /> In lịch</Btn>}
+        {R.can(user, 'klass') && <Btn v="ghost" className="no-print" data-testid="open-shift" onClick={() => openModal(<BulkShiftForm />)}><Icon name="calendar-days" className="mr-1" /> Dời lịch nghỉ lễ</Btn>}
+        {(mode === 'week' || (!isT && mode === 'list')) && (
+          <div className="inline-flex overflow-hidden rounded-lg border border-[#cbd5e1] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <button type="button" onClick={() => setMon(U.addDays(mon, -7))} className="cursor-pointer border-r border-[#e2e8f0] px-3 py-2 text-sm font-semibold text-[#334155] hover:bg-[#f1f5f9]">‹ Tuần trước</button>
+            <button type="button" onClick={() => setMon(U.monday(today))} className="cursor-pointer border-r border-[#e2e8f0] px-3.5 py-2 text-sm font-semibold text-[#0f172a] hover:bg-[#f1f5f9]">Tuần này</button>
+            <button type="button" onClick={() => setMon(U.addDays(mon, 7))} className="cursor-pointer px-3 py-2 text-sm font-semibold text-[#334155] hover:bg-[#f1f5f9]">Tuần sau ›</button>
+          </div>
+        )}
       </Head>
       {isT && (
-        <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-xs font-bold uppercase tracking-wider text-slate-500">Buổi dạy tuần này</div><div className="mt-1 text-3xl font-extrabold text-slate-900">{weekCount}</div></div>
-          <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-xs font-bold uppercase tracking-wider text-slate-500">Buổi dạy tiếp theo</div>{nextS ? <><div className="mt-1 text-lg font-extrabold text-slate-900">{nextS.date === today ? 'Hôm nay' : `${U.DOW[U.dow(nextS.date)]}, ${dmy(nextS.date)}`} · {nextS.start}</div><div className="text-sm text-slate-500">{by(db, 'classes', nextS.classId).code} · {by(db, 'rooms', nextS.roomId).name}</div></> : <div className="mt-1 text-sm text-slate-500">Chưa có buổi dạy nào sắp tới.</div>}</div>
-          <button type="button" onClick={() => setMode('stats')} className="lift flex cursor-pointer flex-col items-start justify-start rounded-2xl border border-[#e2eaf6] bg-white p-5 text-left shadow-soft"><div className="text-xs font-bold uppercase tracking-wider text-slate-500">Ca đã dạy</div><div className="mt-1 text-3xl font-extrabold text-slate-900">{stats.taught}<span className="text-base font-bold text-slate-400"> / {stats.total}</span></div><div className="text-sm text-slate-500">Tháng này: <b className="text-slate-800">{stats.thisMonth}</b> ca</div></button>
-          <div className="lift rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft"><div className="text-xs font-bold uppercase tracking-wider text-slate-500">Lớp đang phụ trách</div><div className="mt-1 text-3xl font-extrabold text-slate-900">{myClasses}</div></div>
+        <div className="mb-5 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="lift rounded-2xl border border-[#d6dfec] bg-white p-5 shadow-soft"><div className="text-[13px] font-semibold text-[#475569]">Buổi dạy tuần này</div><div className="mt-1.5 text-3xl font-extrabold text-[#0f172a]">{weekCount}</div></div>
+          <div className="lift rounded-2xl border border-[#d6dfec] bg-white p-5 shadow-soft"><div className="text-[13px] font-semibold text-[#475569]">Buổi dạy tiếp theo</div>{nextS ? <><div className="mt-1.5 text-lg font-extrabold text-[#0f172a]">{nextS.date === today ? 'Hôm nay' : `${U.DOW[U.dow(nextS.date)]}, ${dmy(nextS.date)}`} · {nextS.start}</div><div className="text-sm text-[#475569]">{by(db, 'classes', nextS.classId).code} · {by(db, 'rooms', nextS.roomId).name}</div></> : <div className="mt-1.5 text-sm text-[#64748b]">Chưa có buổi dạy nào sắp tới.</div>}</div>
+          <button type="button" onClick={() => setMode('stats')} className="lift flex cursor-pointer flex-col items-start justify-start rounded-2xl border border-[#d6dfec] bg-white p-5 text-left shadow-soft"><div className="text-[13px] font-semibold text-[#475569]">Ca đã dạy</div><div className="mt-1.5 text-3xl font-extrabold text-[#0f172a]">{stats.taught}<span className="text-base font-semibold text-[#64748b]"> / {stats.total}</span></div><div className="text-sm text-[#475569]">Tháng này: <b className="text-[#0f172a]">{stats.thisMonth}</b> ca</div></button>
+          <div className="lift rounded-2xl border border-[#d6dfec] bg-white p-5 shadow-soft"><div className="text-[13px] font-semibold text-[#475569]">Lớp đang phụ trách</div><div className="mt-1.5 text-3xl font-extrabold text-[#0f172a]">{myClasses}</div></div>
         </div>
       )}
-      <div className="no-print mb-4 flex flex-wrap items-center gap-3">
-        <span className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 font-bold text-slate-800 shadow-2xs">
-          <Icon name="calendar-week" className="text-blue-600" /> {mode === 'week' ? `${dmy(days[0])} – ${dmy(days[6])}` : mode === 'stats' ? 'Ca dạy của tôi' : 'Các buổi sắp tới'}
-        </span>
-        {isT && <div className="inline-flex rounded-lg border border-[#d6e3f8] bg-[#eef4ff] p-1 text-sm">{[['week', 'Theo tuần'], ['list', 'Danh sách'], ['stats', 'Ca dạy']].map(([k, l]) => <button key={k} type="button" onClick={() => setMode(k)} className={`cursor-pointer rounded-md px-3.5 py-1.5 ${mode === k ? 'bg-[#3458c4] text-white font-bold' : 'font-semibold text-[#4e5f80] hover:text-[#132347]'}`}>{l}</button>)}</div>}
-        {!isT && <Filter value={tb} onChange={(e) => { setTb(e.target.value); setTr(''); }} ph="Tất cả chi nhánh" options={db.branches.map((b) => [b.id, b.name])} />}
-        {!isT && <Filter data-testid="tt-teacher" value={tt} onChange={(e) => setTt(e.target.value)} ph="Tất cả giáo viên" options={db.teachers.map((t) => [t.id, t.name])} />}
-        {!isT && <Filter data-testid="tt-room" value={tr} onChange={(e) => setTr(e.target.value)} ph="Tất cả phòng" options={db.rooms.filter((r) => !tb || r.branchId === tb).map((r) => [r.id, r.name])} />}
-        {!isT && (tb || tt || tr) && <Btn v="ghost" sm onClick={() => { setTb(''); setTt(''); setTr(''); }}>Xóa bộ lọc</Btn>}
-        {mode === 'week' && weekCount === 0 && nextS && <Btn v="ghost" sm onClick={gotoNext}>Đến tuần có buổi dạy gần nhất →</Btn>}
+      <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex rounded-lg border border-[#cbd5e1] bg-white p-1 text-sm shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            {tabs.map(([k, l]) => <button key={k} type="button" onClick={() => setMode(k)} className={`cursor-pointer rounded-md px-3.5 py-1.5 whitespace-nowrap ${mode === k ? 'bg-[#2557d6] text-white font-semibold' : 'font-medium text-[#475569] hover:text-[#0f172a]'}`}>{l}</button>)}
+          </div>
+          {(mode === 'week' || (!isT && mode === 'list')) && (
+            <span className="inline-flex items-center gap-2 rounded-lg border border-[#d6dfec] bg-white px-3.5 py-2 text-sm font-bold text-[#0f172a]">
+              <Icon name="calendar-week" size={17} className="text-[#2557d6]" />
+              {dmy(days[0]).slice(0, 5)} – {dmy(days[6])}
+              <span className="rounded-full bg-[#f1f5f9] px-2 py-0.5 text-xs font-semibold text-[#334155]">{weekCount} buổi</span>
+            </span>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {!isT && <Filter value={tb} onChange={(e) => { setTb(e.target.value); setTr(''); }} ph="Tất cả chi nhánh" options={db.branches.map((b) => [b.id, b.name])} />}
+          {!isT && <Filter data-testid="tt-teacher" value={tt} onChange={(e) => setTt(e.target.value)} ph="Tất cả giáo viên" options={db.teachers.map((t) => [t.id, t.name])} />}
+          {!isT && <Filter data-testid="tt-room" value={tr} onChange={(e) => setTr(e.target.value)} ph="Tất cả phòng" options={db.rooms.filter((r) => !tb || r.branchId === tb).map((r) => [r.id, r.name])} />}
+          {!isT && (tb || tt || tr) && <Btn v="ghost" sm onClick={() => { setTb(''); setTt(''); setTr(''); }}>Xóa bộ lọc</Btn>}
+        </div>
       </div>
       {mode === 'stats' && isT ? <TeacherStats db={db} user={user} stats={stats} /> : mode === 'list' ? (
-        upcoming.length ? <Table head={['Ngày', 'Thứ', 'Giờ', 'Lớp', 'Phòng', 'Buổi', '']} rows={upcoming.map((s) => <tr key={s.id}><td>{dmy(s.date)}{s.date === today && <span className="ml-2 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">Hôm nay</span>}</td><td>{U.DOW[U.dow(s.date)]}</td><td className="font-bold">{s.start} - {s.end}</td><td className="font-bold">{by(db, 'classes', s.classId).code}</td><td>{by(db, 'rooms', s.roomId).name}</td><td>Buổi {s.no}</td><td>{canMark(s) ? <LinkBtn v="ghost" sm href={`#/app/attendance/${s.id}`}><Icon name="clipboard-check" className="mr-1" /> Điểm danh</LinkBtn> : <Muted>{s.held ? 'Đã dạy' : 'Chưa đến buổi học'}</Muted>}</td></tr>)} /> : <Note>Chưa có buổi dạy nào sắp tới.</Note>
+        listRows.length ? <Table head={isT ? ['Ngày', 'Thứ', 'Giờ', 'Lớp', 'Phòng', 'Buổi', ''] : ['Ngày', 'Giờ', 'Lớp', 'Chi nhánh', 'Phòng', 'Giáo viên', 'Trạng thái']} rows={listRows.map((s) => {
+          const c = by(db, 'classes', s.classId), st = sessionState(s);
+          return isT
+            ? <tr key={s.id}><td>{dmy(s.date)}{s.date === today && <span className="ml-2"><Badge t="Hôm nay" /></span>}</td><td>{U.DOW[U.dow(s.date)]}</td><td className="font-semibold text-[#0f172a]">{s.start} – {s.end}</td><td className="font-bold">{c.code}</td><td>{by(db, 'rooms', s.roomId).name}</td><td>Buổi {s.no}</td><td>{canMark(s) ? <LinkBtn v="ghost" sm href={`#/app/attendance/${s.id}`}><Icon name="clipboard-check" className="mr-1" /> Điểm danh</LinkBtn> : <Muted>{s.held ? 'Đã dạy' : 'Chưa đến buổi học'}</Muted>}</td></tr>
+            : <tr key={s.id}><td><span className="font-semibold text-[#0f172a]">{U.DOW[U.dow(s.date)]}, {dmy(s.date)}</span>{s.date === today && <span className="ml-2"><Badge t="Hôm nay" /></span>}</td><td className="font-semibold text-[#0f172a]">{s.start} – {s.end}</td><td>{canViewClass(user) ? <a href={`#/app/class/${c.id}`} className="font-bold text-[#2557d6] hover:underline">{c.code}</a> : <b>{c.code}</b>}<div className="text-[12.5px] text-[#64748b]">Buổi {s.no} · {by(db, 'courses', c.courseId).name}</div></td><td>{by(db, 'branches', c.branchId).name}</td><td>{by(db, 'rooms', s.roomId).name}</td><td>{by(db, 'teachers', s.teacherId).name}</td><td><Badge t={st.label} c={st.badge} /></td></tr>;
+        })} /> : (
+          <div className="rounded-2xl border border-[#d6dfec] bg-white p-8 text-center shadow-soft">
+            <p className="text-sm font-medium text-[#475569]">{isT ? 'Chưa có buổi dạy nào sắp tới.' : 'Tuần này không có buổi học nào theo bộ lọc hiện tại.'}</p>
+            {!isT && nextS && <div className="mt-3"><Btn v="ghost" sm onClick={gotoNext}>Đến tuần có buổi học gần nhất ({dmy(nextS.date)}) →</Btn></div>}
+          </div>
+        )
       ) : (
-        <div className="grid grid-cols-[repeat(7,minmax(130px,1fr))] gap-3 overflow-auto pb-4">
-          {days.map((d) => (
-            <div key={d} className={`min-h-36 rounded-2xl border p-3 ${d === today ? 'border-[#3458c4] bg-[#eef4ff]/70 ring-2 ring-[#c6d8f8]' : 'border-[#e2eaf6] bg-white shadow-2xs hover:border-[#b9cef9]'}`}>
-              <h4 className={`mb-2.5 text-xs font-bold uppercase tracking-wider ${d === today ? 'text-blue-600' : 'text-slate-500'}`}>
-                {U.DOW[U.dow(d)]} · {dmy(d).slice(0, 5)} {d === today && <span className="ml-1 rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] text-white">Hôm nay</span>}
-              </h4>
-              {db.sessions.filter((s) => s.date === d && mine(s)).sort((x, y) => x.start.localeCompare(y.start)).map(card)}
+        <div className="overflow-hidden rounded-2xl border border-[#d6dfec] bg-white shadow-soft">
+          {/* Thanh chú thích trạng thái gọn gàng trên đỉnh bảng lịch */}
+          <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] bg-[#f8fafc] px-4 py-2.5 text-[13px] font-medium text-[#475569]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <span className="inline-flex items-center gap-2"><i className="h-3.5 w-1 rounded-full bg-[#2557d6]" /> Đang học</span>
+              <span className="inline-flex items-center gap-2"><i className="h-3.5 w-1 rounded-full bg-[#059669]" /> Đã dạy</span>
+              <span className="inline-flex items-center gap-2"><i className="h-3.5 w-1 rounded-full bg-[#d97706]" /> Dự kiến mở</span>
+              <span className="inline-flex items-center gap-2"><i className="h-3.5 w-1 rounded-full bg-[#e11d48]" /> Chưa điểm danh</span>
             </div>
-          ))}
+            {weekCount === 0 && nextS && (
+              <button type="button" onClick={gotoNext} className="cursor-pointer font-semibold text-[#2557d6] hover:underline">
+                Đến tuần gần nhất ({dmy(nextS.date)}) →
+              </button>
+            )}
+          </div>
+          {/* Ma trận 3 khung giờ (Sáng / Chiều / Tối) × 7 ngày */}
+          <div className="overflow-x-auto">
+            <div className="min-w-[960px]">
+              {/* Header 7 ngày */}
+              <div className="grid grid-cols-[88px_repeat(7,minmax(0,1fr))] divide-x divide-[#e2e8f0] border-b border-[#d6dfec]">
+                <div className="flex items-center justify-center bg-[#f8fafc] px-2 py-3 text-[11.5px] font-bold uppercase tracking-wider text-[#64748b]">
+                  Ca học
+                </div>
+                {days.map((d) => {
+                  const isToday = d === today;
+                  const cnt = weekSessions.filter((s) => s.date === d).length;
+                  const dayNum = d.slice(8, 10), monthNum = d.slice(5, 7);
+                  return (
+                    <div key={d} className={`px-2.5 py-2.5 text-center ${isToday ? 'bg-[#edf3ff]' : cnt === 0 ? 'bg-[#f8fafc]' : 'bg-white'}`}>
+                      <div className={`text-[12px] font-bold uppercase tracking-wide ${isToday ? 'text-[#2557d6]' : cnt === 0 ? 'text-[#64748b]' : 'text-[#334155]'}`}>
+                        {U.DOW[U.dow(d)]}
+                      </div>
+                      <div className="mt-1 flex items-center justify-center gap-1.5">
+                        <span className={`inline-grid size-8 place-items-center rounded-full text-[15px] font-extrabold ${isToday ? 'bg-[#2557d6] text-white' : cnt === 0 ? 'text-[#64748b]' : 'text-[#0f172a]'}`}>
+                          {dayNum}
+                        </span>
+                        <span className={`text-xs font-medium ${isToday ? 'text-[#1d4ed8]' : 'text-[#64748b]'}`}>/{monthNum}</span>
+                      </div>
+                      <div className={`mt-1 text-[11.5px] font-semibold ${isToday ? 'text-[#2557d6]' : cnt > 0 ? 'text-[#475569]' : 'text-[#94a3b8]'}`}>
+                        {isToday ? (cnt > 0 ? `Hôm nay · ${cnt} buổi` : 'Hôm nay') : cnt > 0 ? `${cnt} buổi` : 'Trống'}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {/* 3 hàng khung giờ: Sáng / Chiều / Tối */}
+              <div className="divide-y divide-[#e2e8f0]">
+                {TT_SLOTS.map((slot) => {
+                  const slotHasAny = weekSessions.some((s) => slot.match(s.start));
+                  return (
+                    <div key={slot.key} className="grid grid-cols-[88px_repeat(7,minmax(0,1fr))] divide-x divide-[#e2e8f0]">
+                      <div className={`flex flex-col justify-center px-2.5 py-3 text-center ${slotHasAny ? 'bg-[#f8fafc]' : 'bg-[#fafbfd]'}`}>
+                        <b className={`text-[13.5px] font-bold ${slotHasAny ? 'text-[#0f172a]' : 'text-[#64748b]'}`}>{slot.label}</b>
+                        <span className="mt-0.5 text-[11.5px] font-medium text-[#64748b]">{slot.sub}</span>
+                      </div>
+                      {days.map((d) => {
+                        const isToday = d === today;
+                        const cellItems = weekSessions.filter((s) => s.date === d && slot.match(s.start));
+                        const cellBg = isToday
+                          ? 'bg-[#f4f8ff]/80'
+                          : cellItems.length > 0
+                            ? 'bg-white'
+                            : 'bg-[#fafbfd]';
+                        return (
+                          <div key={d} className={`${slotHasAny ? 'min-h-[112px] p-2' : 'min-h-[48px] p-1.5'} ${cellBg}`}>
+                            {cellItems.map(card)}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </>
@@ -777,7 +917,7 @@ export function Reports() {
   const courseChart = r.byCourse.slice().sort((a, b) => b.activeStudents - a.activeStudents).map((x) => ({ id: x.co.id, label: x.co.name, value: x.activeStudents, display: `${x.activeStudents} HV` }));
   const fillChart = cls.map((c) => {
     const n = R.live(db, c.id).length, conf = R.confirmed(db, c.id).length, cap = R.classMax(c), minNeed = R.classMin(c);
-    return { id: c.id, label: c.code, value: n, max: cap, threshold: minNeed, display: `${n}/${cap} · ${conf} xác nhận`, color: conf >= minNeed ? '#238380' : '#d98a1c' };
+    return { id: c.id, label: c.code, value: n, max: cap, threshold: minNeed, display: `${n}/${cap} · ${conf} xác nhận`, color: conf >= minNeed ? '#26736c' : '#c98a2e' };
   });
   const totalLeads = admission.sources.reduce((s, x) => s + x.leads, 0);
   const totalEnrolled = admission.sources.reduce((s, x) => s + x.enrolled, 0);
@@ -794,9 +934,9 @@ export function Reports() {
   ]);
   const StatCard = ({ label, value, sub, tone = 'text-[#132347]' }) => (
     <Card className="flex flex-col justify-center">
-      <span className="text-xs font-bold uppercase tracking-wider text-[#6b7c9c]">{label}</span>
+      <span className="text-[13.5px] font-semibold text-[#52627e]">{label}</span>
       <b className={`mt-1.5 text-2xl font-extrabold ${tone}`}>{value}</b>
-      {sub && <span className="mt-1 text-xs text-[#7c8ba8]">{sub}</span>}
+      {sub && <span className="mt-1.5 text-[13px] text-[#64748b]">{sub}</span>}
     </Card>
   );
   return (
@@ -808,17 +948,17 @@ export function Reports() {
 
       {/* Thanh tab + bộ lọc trên cùng */}
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border border-[#d6e3f8] bg-[#eef4ff] p-1 text-sm">
+        <div className="inline-flex rounded-lg border border-[#cbd5e1] bg-white p-1 text-sm shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           {[['revenue', 'Doanh thu'], ['training', 'Đào tạo'], ['admission', 'Tuyển sinh']].map(([k, l]) => (
-            <button key={k} type="button" onClick={() => setTab(k)} className={`cursor-pointer rounded-md px-4 py-1.5 whitespace-nowrap ${tab === k ? 'bg-[#3458c4] text-white font-bold' : 'font-semibold text-[#4e5f80] hover:text-[#132347]'}`}>
+            <button key={k} type="button" onClick={() => setTab(k)} className={`cursor-pointer rounded-md px-4 py-1.5 whitespace-nowrap ${tab === k ? 'bg-[#2557d6] text-white font-semibold' : 'font-medium text-[#475569] hover:text-[#0f172a]'}`}>
               {l}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Filter value={termId} onChange={(e) => setTermId(e.target.value)} ph="Tất cả các đợt" options={db.terms.map((t) => [t.id, t.name])} />
-          <label className="flex items-center gap-1.5 text-sm whitespace-nowrap text-[#4e5f80]">Từ ngày <In type="date" className="!w-auto" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} /></label>
-          <label className="flex items-center gap-1.5 text-sm whitespace-nowrap text-[#4e5f80]">đến <In type="date" className="!w-auto" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} /></label>
+          <label className="flex items-center gap-1.5 text-sm whitespace-nowrap text-[#475569]">Từ ngày <In type="date" className="!w-auto" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} /></label>
+          <label className="flex items-center gap-1.5 text-sm whitespace-nowrap text-[#475569]">đến <In type="date" className="!w-auto" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} /></label>
           {(termId || from || to) && <Btn v="ghost" sm onClick={() => { setTermId(''); setFrom(''); setTo(''); }}>Xóa lọc</Btn>}
         </div>
       </div>
@@ -826,9 +966,9 @@ export function Reports() {
       {/* Tab 1: Doanh thu & Chi nhánh */}
       {tab === 'revenue' && <>
         <div className="mb-6 grid gap-4 md:grid-cols-3">
-          <StatCard label="Tổng đã thu" value={vnd(totalRevenue)} tone="text-emerald-600" sub={`${r.byBranch.filter((x) => x.revenue > 0).length}/${r.byBranch.length} chi nhánh phát sinh thu`} />
-          <StatCard label="Còn phải thu" value={vnd(totalReceivable)} tone="text-rose-600" sub="Công nợ học phí đang theo dõi" />
-          <StatCard label="Đã hoàn tiền" value={vnd(r.refunded)} tone="text-amber-600" sub={termId && r.unallocatedRefunds > 0
+          <StatCard label="Tổng đã thu" value={vnd(totalRevenue)} sub={`${r.byBranch.filter((x) => x.revenue > 0).length}/${r.byBranch.length} chi nhánh phát sinh thu`} />
+          <StatCard label="Còn phải thu" value={vnd(totalReceivable)} tone={totalReceivable > 0 ? 'text-[#b42c43]' : 'text-[#132347]'} sub="Công nợ học phí đang theo dõi" />
+          <StatCard label="Đã hoàn tiền" value={vnd(r.refunded)} sub={termId && r.unallocatedRefunds > 0
             ? `Có ${vnd(r.unallocatedRefunds)} chưa gắn đợt, xem khi chọn tất cả các đợt`
             : 'Hoàn số dư theo ngày giao dịch và đợt của khoản học phí'} />
         </div>
@@ -837,11 +977,11 @@ export function Reports() {
             title="Doanh thu & công nợ theo chi nhánh"
             sub="So sánh tiền thực thu và khoản còn phải thu"
             items={branchChart}
-            series={[{ key: 'revenue', label: 'Đã thu', color: '#3458c4' }, { key: 'receivable', label: 'Còn phải thu', color: '#e2687e' }]}
+            series={[{ key: 'revenue', label: 'Đã thu', color: '#3458c4' }, { key: 'receivable', label: 'Còn phải thu', color: '#c8707f' }]}
           />
         </div>
         <H3>Chi tiết theo chi nhánh</H3>
-        <Table head={['Chi nhánh', 'Số lớp', 'Đang học', 'Số đăng ký', 'Học viên', 'Đã thu', '', 'Còn phải thu']} right={[5, 7]} rows={r.byBranch.map((x) => <tr key={x.b.id}><td><b>{x.b.name}</b></td><td>{x.classes}</td><td>{x.running}</td><td>{x.students}</td><td>{x.uniqueStudents}</td><td className="text-right font-semibold text-emerald-600">{vnd(x.revenue)}</td><td className="w-36"><Bar v={x.revenue} max={maxRev} /></td><td className="text-right font-semibold text-rose-600">{vnd(x.receivable)}</td></tr>)} />
+        <Table head={['Chi nhánh', 'Số lớp', 'Đang học', 'Số đăng ký', 'Học viên', 'Đã thu', '', 'Còn phải thu']} right={[5, 7]} rows={r.byBranch.map((x) => <tr key={x.b.id}><td><b>{x.b.name}</b></td><td>{x.classes}</td><td>{x.running}</td><td>{x.students}</td><td>{x.uniqueStudents}</td><td className="text-right font-semibold text-[#132347]">{vnd(x.revenue)}</td><td className="w-36"><Bar v={x.revenue} max={maxRev} /></td><td className={`text-right font-semibold ${x.receivable > 0 ? 'text-[#b42c43]' : 'text-[#64748b]'}`}>{vnd(x.receivable)}</td></tr>)} />
       </>}
 
       {/* Tab 2: Đào tạo, Khóa học & Lớp mở */}
@@ -860,7 +1000,7 @@ export function Reports() {
           />
           <HorizontalBarChart
             title="Mức độ lấp đầy lớp đang mở"
-            sub="Xanh ngọc: đủ sĩ số mở · Vàng: đang tuyển thêm"
+            sub="Xanh: đủ sĩ số mở · Vàng: đang tuyển thêm"
             items={fillChart}
             thresholdNote="Vạch dọc trên từng thanh: mốc sĩ số tối thiểu để mở lớp đó."
           />
@@ -872,9 +1012,9 @@ export function Reports() {
       {/* Tab 3: Tuyển sinh & Tái đăng ký */}
       {tab === 'admission' && <>
         <div className="mb-6 grid gap-4 md:grid-cols-3">
-          <RingGauge label="Tỷ lệ tái đăng ký" value={renewRate} sub={`${admission.renewed}/${admission.completed} học viên hoàn thành khóa tiếp tục học`} color="#238380" />
+          <RingGauge label="Tỷ lệ tái đăng ký" value={renewRate} sub={`${admission.renewed}/${admission.completed} học viên hoàn thành khóa tiếp tục học`} color="#26736c" />
           <StatCard label="Khách tuyển sinh" value={totalLeads} sub={termId ? 'Khách tiếp nhận trong đợt hoặc có đăng ký thuộc đợt' : 'Theo nguồn tư vấn trong kỳ lọc'} />
-          <StatCard label="Tỷ lệ ghi danh" value={totalLeads ? `${percent(totalEnrolled, totalLeads)}%` : '—'} tone="text-[#3458c4]" sub={`${totalEnrolled}/${totalLeads} khách đã xác nhận chỗ`} />
+          <StatCard label="Tỷ lệ ghi danh" value={totalLeads ? `${percent(totalEnrolled, totalLeads)}%` : '—'} sub={`${totalEnrolled}/${totalLeads} khách đã xác nhận chỗ`} />
         </div>
         <div className="mb-6">
           <FunnelChart
@@ -906,10 +1046,10 @@ export function AuditPage() {
       <Note>Mỗi lần lưu dữ liệu, hệ thống tự động ghi lại <b>ai</b> đã làm gì, <b>lúc nào</b> và giá trị <b>trước → sau</b>. Giữ tối đa 500 mục gần nhất.</Note>
       <div className="mb-4"><In className="max-w-sm" placeholder="Tìm theo người thực hiện, thao tác…" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} /></div>
       <Table head={['Thời gian', 'Người thực hiện', 'Thao tác', 'Thay đổi']} rows={rows.map((a) => (
-        <tr key={a.id}><td className="whitespace-nowrap font-medium text-slate-500 text-xs">{new Date(a.at).toLocaleString('vi-VN')}</td><td><span className="font-semibold text-slate-800">{a.by}</span><br /><Muted>{ROLE[a.role] || 'Khách'}</Muted></td><td className="font-semibold text-slate-900">{a.action}</td>
-          <td><div className="flex flex-wrap gap-1">{a.summary.map((s) => <Badge key={s} t={s} c="blue" />)}</div>
-            {a.details.length > 0 && <details className="mt-1.5 text-xs"><summary className="cursor-pointer text-indigo-600 hover:text-indigo-800">Chi tiết ({a.details.length})</summary>
-              <ul className="mt-1 space-y-0.5">{a.details.map((d, i) => <li key={i}><b>{COL[d.col] || d.col}</b> {d.op} <b>{d.label}</b>{d.fields && Object.entries(d.fields).map(([k, [o, n]]) => <span key={k} className="ml-2 text-slate-500">{k}: <s>{o || '∅'}</s> → {n || '∅'}</span>)}</li>)}</ul></details>}</td></tr>
+        <tr key={a.id}><td className="whitespace-nowrap font-medium text-[#52627e] text-[13px]">{new Date(a.at).toLocaleString('vi-VN')}</td><td><span className="font-semibold text-[#132347]">{a.by}</span><br /><Muted>{ROLE[a.role] || 'Khách'}</Muted></td><td className="font-semibold text-[#132347]">{a.action}</td>
+          <td><div className="flex flex-wrap gap-1">{a.summary.map((s) => <Badge key={s} t={s} c="gray" />)}</div>
+            {a.details.length > 0 && <details className="mt-1.5 text-[13px]"><summary className="cursor-pointer font-medium text-[#3458c4] hover:text-[#2a49aa]">Chi tiết ({a.details.length})</summary>
+              <ul className="mt-1 space-y-0.5">{a.details.map((d, i) => <li key={i}><b>{COL[d.col] || d.col}</b> {d.op} <b>{d.label}</b>{d.fields && Object.entries(d.fields).map(([k, [o, n]]) => <span key={k} className="ml-2 text-[#5c6f91]">{k}: <s>{o || '∅'}</s> → {n || '∅'}</span>)}</li>)}</ul></details>}</td></tr>
       ))} />
       {pager}
     </>

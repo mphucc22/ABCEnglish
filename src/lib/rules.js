@@ -28,7 +28,7 @@ const U = {
   dow(s) { return U.parse(s).getDay(); },
   monday(s) { const d = U.dow(s); return U.addDays(s, d === 0 ? -6 : 1 - d); },
   dmy(s) { if (!s) return ''; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; },
-  vnd(n) { return new Intl.NumberFormat('vi-VN').format(Math.round(n || 0)) + ' ₫'; },
+  vnd(n) { return new Intl.NumberFormat('vi-VN').format(Math.round(n || 0)) + ' đ'; },
   DOW: ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
 };
 
@@ -66,7 +66,7 @@ R.METHODS = ['Tiền mặt', 'Chuyển khoản', 'Số dư'];
 R.ATTENDANCE = ['Có mặt', 'Đi muộn', 'Nghỉ có phép', 'Vắng'];
 R.isPresent = (status) => status === 'Có mặt' || status === 'Đi muộn';
 R.isAbsent = (status) => status === 'Vắng' || status === 'Nghỉ có phép';
-R.attendanceMark = (status, madeUp) => madeUp ? 'B' : ({ 'Có mặt': '✓', 'Đi muộn': 'M', 'Nghỉ có phép': 'P', 'Vắng': 'V' })[status] || '·';
+R.attendanceMark = (status, madeUp) => madeUp ? 'B' : ({ 'Có mặt': '✓', 'Đi muộn': 'M', 'Nghỉ có phép': 'P', 'Vắng': 'X' })[status] || '·';
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const validIso = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && U.iso(U.parse(s)) === s;
 
@@ -141,10 +141,16 @@ R._dropClassRequests = (db, classId, why, { unheldOnly = false } = {}) => {
     }
   }
 };
-R.seatsNeeded = (db, session, regular, excludeRequest, excludeEnrollmentId) => regular + db.requests.filter((r) =>
-  r.type === 'makeup' && r.id !== excludeRequest && (!excludeEnrollmentId || r.data?.enrollmentId !== excludeEnrollmentId)
-  && ['Chờ duyệt', 'Đã duyệt'].includes(r.status) && !r.data?.done && r.data?.targetSessionId === session.id).length;
-R.hasExitSettlement = (e) => ['Đã hủy', 'Đã chuyển lớp'].includes(e?.status) && Number.isSafeInteger(e.settledFee) && e.settledFee >= 0;
+const expiredMakeup = (db, r, today, target = R.by(db, 'sessions', r.data?.targetSessionId)) => r.type === 'makeup'
+  && !!target && target.date < today && !r.data.done && !db.attendance.some((a) => a.makeupReq === r.id);
+R.seatsNeeded = (db, session, regular, excludeRequest, excludeEnrollmentId) => {
+  const today = U.today();
+  return regular + db.requests.filter((r) => r.type === 'makeup' && r.id !== excludeRequest
+    && (!excludeEnrollmentId || r.data?.enrollmentId !== excludeEnrollmentId)
+    && ['Chờ duyệt', 'Đã duyệt'].includes(r.status) && !r.data?.done && r.data?.targetSessionId === session.id
+    && !expiredMakeup(db, r, today, session)).length;
+};
+R.hasExitSettlement = (e) => ['Đã hủy', 'Đã chuyển lớp', 'Bảo lưu'].includes(e?.status) && Number.isSafeInteger(e.settledFee) && e.settledFee >= 0;
 R.canCollect = (e) => R.COLLECTIBLE.includes(e?.status) || R.hasExitSettlement(e);
 R.feeToCollect = (e) => R.hasExitSettlement(e) ? e.settledFee : e.fee;
 R.due = (db, e) => Math.max(0, R.feeToCollect(e) - R.paid(db, e.id));
@@ -684,8 +690,6 @@ R.V = {
   },
 };
 
-const expiredMakeup = (db, r, today, target = R.by(db, 'sessions', r.data?.targetSessionId)) => r.type === 'makeup'
-  && !!target && target.date < today && !r.data.done && !db.attendance.some((a) => a.makeupReq === r.id);
 const makeupActive = (db, r, today) => r.type === 'makeup' && ['Chờ duyệt', 'Đã duyệt'].includes(r.status) && !expiredMakeup(db, r, today);
 const closeExpiredMakeup = (r) => {
   r.status = 'Đã hủy';
@@ -711,10 +715,11 @@ R.makeupMissed = (db, eid) => {
 
 R.X = { // thực thi sau khi duyệt
   reserve(db, ctx, r) {
-    const { e, total, done } = ctx, credit = R.refundable(db, e); // tiền đã đóng trừ giá trị buổi đã học
-    e.status = 'Bảo lưu'; R._dropMakeups(db, e.id, 'Học viên bảo lưu');
+    const { e, total, done } = ctx, studied = R.studied(db, e), credit = R.refundable(db, e); // tiền đã đóng trừ giá trị buổi đã học
+    e.status = 'Bảo lưu'; e.settledFee = studied; R._dropMakeups(db, e.id, 'Học viên bảo lưu');
     const rv = { id: U.id('rv'), studentId: e.studentId, enrollmentId: e.id, credit, createdAt: U.today(), expires: U.addMonths(U.today(), CFG.reserveMonths), status: 'Đang bảo lưu' };
     db.reservations.push(rv); r.result = `Giữ lại ${U.vnd(credit)} (còn ${total - done}/${total} buổi), hạn đến ${U.dmy(rv.expires)}.`;
+    if (R.due(db, e) > 0) r.result += ` Còn phải thu ${U.vnd(R.due(db, e))} cho các buổi đã học.`;
   },
   transfer(db, ctx, r) {
     const { e, from, to, tc, diff, pct, newFee } = ctx, paidAll = R.paid(db, e.id), studied = R.studied(db, e);

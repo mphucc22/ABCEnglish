@@ -147,7 +147,7 @@ const slipHtml = (d) => {
   <tr><td class="l">Ngày</td>${d.sessions.map((s) => `<td>${esc(dmy(s.date).slice(0, 5))}</td>`).join('')}</tr>
   <tr><td class="l">Điểm danh</td>${d.row.cells.map((c) => `<td class="${R.isAbsent(c.status) && !c.madeUp ? 'v' : 'g'}">${R.attendanceMark(c.status, c.madeUp)}</td>`).join('')}</tr>
   <tr><td class="l">BTVN</td>${d.row.cells.map((c) => `<td>${c.hw === null ? '·' : esc(String(c.hw).replace('.', ','))}</td>`).join('')}</tr></table>
-  <div class="sub" style="margin-top:4px">✓ Có mặt · M Đi muộn · P Nghỉ có phép · V Vắng · B Đã học bù</div>
+  <div class="sub" style="margin-top:4px">✓ Có mặt · M Đi muộn · P Nghỉ có phép · <span class="v">${R.attendanceMark('Vắng')}</span> Vắng · B Đã học bù</div>
   ${exam.length ? `<table><tr><th>Kết quả thi (thang ${R.examMax(d.course)})</th><th>Đầu vào</th><th>Cuối kỳ</th><th>Tiến bộ</th></tr>${exam.map(([label, a, b, gain]) => `<tr><td>${label}</td><td>${score(a)}</td><td>${score(b)}</td><td>${score(gain)}</td></tr>`).join('')}</table>` : ''}
   <div class="sum"><div>Chuyên cần<b>${esc(rate)}</b><span class="sub">${d.row.present} tham dự · ${d.row.absent} nghỉ / ${d.row.myHeld ?? d.heldCount} buổi đã học</span></div>
   <div>Điểm BTVN trung bình<b>${esc(avg)}</b><span class="sub">${d.row.graded} bài có điểm · TB lớp ${d.classAvg === null ? '—' : esc(String(d.classAvg).replace('.', ','))}</span></div></div>

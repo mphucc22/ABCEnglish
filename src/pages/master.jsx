@@ -41,7 +41,7 @@ export const MASTER = {
     fields: [{ k: 'branchId', l: 'Chi nhánh', o: (db) => db.branches.map((b) => [b.id, b.name]) }, { k: 'name', l: 'Tên phòng' }, { k: 'capacity', l: 'Sức chứa', t: 'number', min: 1 }] },
   courses: { title: 'Khóa học', perm: 'master', pre: 'co',
     cols: [['code', 'Mã'], ['name', 'Tên khóa'], ['level', 'Cấp độ'], ['fee', 'Học phí', (r) => vnd(r.fee)], ['sessions', 'Số buổi']],
-    fields: [{ k: 'code', l: 'Mã khóa' }, { k: 'name', l: 'Tên khóa học' }, { k: 'level', l: 'Cấp độ (chỉ chuyển lớp giữa các khóa cùng cấp độ)', t: 'number' }, { k: 'fee', l: 'Học phí (₫)', t: 'number' }, { k: 'sessions', l: 'Số buổi', t: 'number' }, { k: 'examMax', l: 'Thang điểm thi', o: () => [[100, '100'], [10, '10'], [9, '9 (IELTS)']] }, { k: 'desc', l: 'Mô tả', req: false }] },
+    fields: [{ k: 'code', l: 'Mã khóa' }, { k: 'name', l: 'Tên khóa học' }, { k: 'level', l: 'Cấp độ (chỉ chuyển lớp giữa các khóa cùng cấp độ)', t: 'number' }, { k: 'fee', l: 'Học phí (đ)', t: 'number' }, { k: 'sessions', l: 'Số buổi', t: 'number' }, { k: 'examMax', l: 'Thang điểm thi', o: () => [[100, '100'], [10, '10'], [9, '9 (IELTS)']] }, { k: 'desc', l: 'Mô tả', req: false }] },
   terms: { title: 'Đợt đào tạo', perm: 'master', pre: 'tm',
     cols: [['code', 'Mã'], ['name', 'Tên đợt'], ['start', 'Bắt đầu', (r) => dmy(r.start)], ['end', 'Kết thúc', (r) => dmy(r.end)]],
     fields: [{ k: 'code', l: 'Mã đợt (vd Q1-27)' }, { k: 'name', l: 'Tên đợt' }, { k: 'start', l: 'Bắt đầu', t: 'date' }, { k: 'end', l: 'Kết thúc', t: 'date' }] },
@@ -74,7 +74,7 @@ export function EditForm({ col, id }) {
       ))}</Row2>
       {col === 'terms' && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#6b7c9c]">Chọn nhanh thời lượng:</span>
+          <span className="text-[13px] font-semibold text-[#52627e]">Chọn nhanh thời lượng:</span>
           {TERM_PRESETS.map((m) => {
             const active = !!termStart && termEnd === U.addDays(U.addMonths(termStart, m), -1);
             return (
@@ -82,10 +82,10 @@ export function EditForm({ col, id }) {
                 key={m}
                 type="button"
                 onClick={() => applyPreset(m)}
-                className={`cursor-pointer rounded-lg border px-3 py-1 text-xs font-semibold ${
+                className={`cursor-pointer rounded-lg border px-3 py-1 text-[13px] font-semibold ${
                   active
-                    ? 'border-[#3458c4] bg-[#eef4ff] text-[#2242a3]'
-                    : 'border-[#d6e1f4] bg-white text-[#4e5f80] hover:border-[#9ebbf5] hover:bg-[#f4f8ff] hover:text-[#132347]'
+                    ? 'border-[#3458c4] bg-[#eef4ff] text-[#2c4eb3]'
+                    : 'border-[#d6dfee] bg-white text-[#475569] hover:border-[#b4c5e4] hover:bg-[#f4f7fc] hover:text-[#132347]'
                 }`}
               >
                 {m} tháng
@@ -123,7 +123,7 @@ function StaffTermsForm({ col, id }) {
       <div className="mt-4">
         <Row2>
           <Fld label="Cách tính"><Sel name="unit" value={unit} onChange={(e) => setUnit(e.target.value)} options={R.STAFF_RATE_UNITS} /></Fld>
-          <Fld label={unit === 'hour' ? 'Mức lương (₫/giờ)' : 'Mức lương (₫/ca)'}><In name="rate" type="number" min="0" step="1" placeholder="Chưa đặt mức lương" defaultValue={person.compensation?.amount ?? ''} /></Fld>
+          <Fld label={unit === 'hour' ? 'Mức lương (đ/giờ)' : 'Mức lương (đ/ca)'}><In name="rate" type="number" min="0" step="1" placeholder="Chưa đặt mức lương" defaultValue={person.compensation?.amount ?? ''} /></Fld>
         </Row2>
       </div>
     </Form>
@@ -212,15 +212,15 @@ export function Master() {
   return (
     <>
       <Head title="Danh mục" />
-      <div className="mb-4 flex flex-wrap items-center gap-1.5 border-b border-slate-200 pb-1">
+      <div className="mb-4 flex flex-wrap items-center gap-1.5 border-b border-[#d6dfec] pb-2">
         {keys.map((k) => (
           <button
             key={k}
             onClick={() => setT(k)}
             className={`cursor-pointer px-4 py-2 text-sm rounded-lg ${
               k === t
-                ? 'bg-[#3458c4] text-white font-bold'
-                : 'border border-transparent font-semibold text-[#4e5f80] hover:bg-[#f2f6ff] hover:text-[#132347]'
+                ? 'bg-[#2557d6] text-white font-semibold'
+                : 'border border-transparent font-medium text-[#475569] hover:bg-white hover:text-[#0f172a]'
             }`}
           >
             {MASTER[k].title}
@@ -329,7 +329,7 @@ export function Staff() {
       })} />
       <H3>Tài khoản nhân viên</H3>
       <Table head={['Họ tên', 'Tên đăng nhập', 'Vai trò', 'Cơ sở phụ trách', 'Giáo viên liên kết', '']} rows={db.users.map((u) => (
-        <tr key={u.id}><td className="font-semibold">{u.name}{u.id === user.id && <span className="ml-2"><Badge t="Bạn" c="blue" /></span>}</td><td>{u.username}</td><td><Badge t={branchOfManager(u) ? 'Quản lý cơ sở' : ROLE[u.role]} c={u.role === 'manager' ? 'purple' : u.role === 'teacher' ? 'teal' : 'blue'} /></td><td>{branchOfManager(u) ? by(db, 'branches', u.branchId).name : isSystemManager(u) ? 'Toàn hệ thống' : '—'}</td><td>{u.teacherId ? by(db, 'teachers', u.teacherId).name : '—'}</td>
+        <tr key={u.id}><td className="font-semibold">{u.name}{u.id === user.id && <span className="ml-2"><Badge t="Bạn" c="blue" /></span>}</td><td>{u.username}</td><td><Badge t={branchOfManager(u) ? 'Quản lý cơ sở' : ROLE[u.role]} c="gray" /></td><td>{branchOfManager(u) ? by(db, 'branches', u.branchId).name : isSystemManager(u) ? 'Toàn hệ thống' : '—'}</td><td>{u.teacherId ? by(db, 'teachers', u.teacherId).name : '—'}</td>
           <td><div className="flex gap-1.5"><Btn v="ghost" sm onClick={() => openModal(<StaffForm id={u.id} />)}>Sửa</Btn>
             <Btn v="ghost" sm onClick={() => ask({ title: 'Bạn có chắc chắn muốn xóa tài khoản?', message: `Tài khoản “${u.username}” (${u.name}) sẽ bị xóa và không thể đăng nhập nữa.`, ok: 'Xóa', danger: true, onConfirm: () => act(() => R.deleteUser(db, user, u.id)) })}>Xóa</Btn></div></td></tr>
       ))} />

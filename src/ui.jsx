@@ -5,73 +5,73 @@ import { confetti } from './fx.jsx';
 import { Icon } from './icons.jsx';
 
 const V = {
-  pri: 'bg-[#3458c4] border border-[#2b4cb0] text-white hover:bg-[#2a49aa]',
+  pri: 'bg-[#2557d6] border border-[#1d46b3] text-white hover:bg-[#1d46b3]',
   navy: 'fintora-btn',
-  ghost: 'bg-white border border-[#d6e1f4] text-[#132347] hover:border-[#9ebbf5] hover:bg-[#f0f5ff]',
-  ok: 'bg-[#238380] border border-[#1d6e6b] text-white hover:bg-[#1c6b68]',
-  bad: 'bg-rose-600 border border-rose-700 text-white hover:bg-rose-700',
-  warn: 'bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100',
-  line: 'bg-white border border-[#c6d8f8] text-[#132347] hover:border-[#9bb9f5] hover:bg-[#f4f8ff]',
+  ghost: 'bg-white border border-[#cbd5e1] text-[#1e293b] hover:border-[#94a3b8] hover:bg-[#f8fafc]',
+  ok: 'bg-[#047857] border border-[#065f46] text-white hover:bg-[#065f46]',
+  bad: 'bg-[#be123c] border border-[#9f1239] text-white hover:bg-[#9f1239]',
+  warn: 'bg-[#fffbeb] border border-[#f59e0b]/60 text-[#92400e] hover:bg-[#fef3c7]',
+  line: 'bg-white border border-[#cbd5e1] text-[#1e293b] hover:border-[#94a3b8] hover:bg-[#f8fafc]',
 };
-const btnCls = (v, sm, extra) => cx('inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50', sm ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm', V[v || 'pri'], extra);
+const btnCls = (v, sm, extra) => cx('inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50', sm ? 'px-3 py-1.5 text-[13px]' : 'px-4 py-2 text-sm', V[v || 'pri'], extra);
 export const Btn = ({ v, sm, className, type = 'button', ...p }) => <button type={type} {...p} className={btnCls(v, sm, className)} />;
 export const LinkBtn = ({ v, sm, className, ...p }) => <a {...p} className={btnCls(v, sm, className)} />;
 
 const BC = {
-  'Mở đăng ký': 'blue', 'Đã hủy': 'red', 'Đang học': 'green', 'Chờ đóng phí': 'amber', 'Đã xác nhận': 'green', 'Bảo lưu': 'purple', 'Hoàn thành': 'teal',
-  'Chờ xác nhận': 'amber', 'Chờ duyệt': 'amber', 'Đã duyệt': 'green', 'Từ chối': 'red', 'Hoạt động': 'green', 'Ngừng': 'red', 'Đang dạy': 'green', 'Đang làm': 'green', 'Nghỉ': 'red', 'Đang bảo lưu': 'purple',
-  'Đã học lại': 'teal', 'Hết hạn': 'red', 'Mới': 'amber', 'Đã liên hệ': 'blue', 'Đã tạo hồ sơ': 'teal', 'Đã ghi danh': 'green',
-  'Đã hẹn': 'blue', 'Không đến': 'red', 'Hồ sơ liên cơ sở': 'purple',
-  'Có mặt': 'green', 'Đi muộn': 'amber', 'Nghỉ có phép': 'blue', 'Vắng': 'red', 'Học bù': 'purple', 'Đã học': 'green', 'Đủ điều kiện mở': 'green', 'Hôm nay': 'blue',
+  'Mở đăng ký': 'blue', 'Đã hủy': 'red', 'Đang học': 'green', 'Chờ đóng phí': 'amber', 'Đã xác nhận': 'green', 'Bảo lưu': 'gray', 'Hoàn thành': 'green',
+  'Chờ xác nhận': 'amber', 'Chờ duyệt': 'amber', 'Đã duyệt': 'green', 'Từ chối': 'red', 'Hoạt động': 'green', 'Ngừng': 'red', 'Đang dạy': 'green', 'Đang làm': 'green', 'Nghỉ': 'red', 'Đang bảo lưu': 'gray',
+  'Đã học lại': 'gray', 'Hết hạn': 'red', 'Mới': 'amber', 'Đã liên hệ': 'gray', 'Đã tạo hồ sơ': 'gray', 'Đã ghi danh': 'green',
+  'Đã hẹn': 'blue', 'Không đến': 'red', 'Hồ sơ liên cơ sở': 'gray',
+  'Có mặt': 'green', 'Đi muộn': 'amber', 'Nghỉ có phép': 'gray', 'Vắng': 'red', 'Học bù': 'blue', 'Đã học': 'green', 'Đủ điều kiện mở': 'green', 'Hôm nay': 'blue',
 };
 const BCL = {
-  gray: 'bg-slate-100 text-slate-700 border border-slate-200/80',
-  blue: 'bg-blue-50 text-blue-700 border border-blue-200/80',
-  green: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80',
-  amber: 'bg-amber-50 text-amber-800 border border-amber-200/80',
-  red: 'bg-rose-50 text-rose-700 border border-rose-200/80',
-  purple: 'bg-violet-50 text-violet-700 border border-violet-200/80',
-  teal: 'bg-teal-50 text-teal-800 border border-teal-200/80',
+  gray: 'bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1]',
+  blue: 'bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]',
+  green: 'bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]',
+  amber: 'bg-[#fffbeb] text-[#b45309] border border-[#fde68a]',
+  red: 'bg-[#fff1f2] text-[#be123c] border border-[#fecdd3]',
+  purple: 'bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1]',
+  teal: 'bg-[#ecfdf5] text-[#047857] border border-[#a7f3d0]',
 };
 const PENDING = ['Chờ duyệt', 'Mới', 'Chờ đóng phí', 'Chờ xác nhận'];
 export const Badge = ({ t, c }) => (
-  <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap', BCL[c || BC[t] || 'gray'])}>
+  <span className={cx('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold whitespace-nowrap', BCL[c || BC[t] || 'gray'])}>
     {PENDING.includes(t) && <i className="size-1.5 rounded-full bg-current" />}
     {t}
   </span>
 );
 
-export const Card = ({ className, ...p }) => <div {...p} className={cx('rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft', className)} />;
+export const Card = ({ className, ...p }) => <div {...p} className={cx('rounded-2xl border border-[#d6dfec] bg-white p-5 shadow-soft', className)} />;
 export const Note = ({ children }) => (
-  <div className="mb-4 rounded-xl border border-[#d5e3fc] bg-[#f0f5ff] p-4 text-[13.5px] text-[#364769] flex items-start gap-2.5">
-    <Icon name="lightbulb" className="text-[#3e63c9] mt-0.5 text-base flex-shrink-0" />
+  <div className="mb-4 rounded-xl border border-[#d6dfec] border-l-[3px] border-l-[#2557d6] bg-white px-4 py-3.5 text-sm text-[#334155] flex items-start gap-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+    <Icon name="circle-info" size={18} className="text-[#2557d6] mt-0.5 flex-shrink-0" />
     <div className="flex-1 leading-relaxed">{children}</div>
   </div>
 );
-export const Empty = ({ children }) => <div className="p-8 text-center text-slate-400 font-medium">{children}</div>;
-export const H3 = ({ children }) => <h3 className="font-display mb-3 text-lg font-bold text-[#132347] flex items-center gap-2">{children}</h3>;
+export const Empty = ({ children }) => <div className="p-8 text-center text-sm text-[#64748b] font-medium">{children}</div>;
+export const H3 = ({ children }) => <h3 className="font-display mb-3 text-[17px] font-bold text-[#0f172a] flex items-center gap-2">{children}</h3>;
 export const Bar = ({ v, max, c }) => (
-  <div className="h-2 min-w-[90px] overflow-hidden rounded-full bg-[#edf3ff] border border-[#dce7fb]">
-    <i className={cx('block h-full rounded-full', c || 'bg-[#3e63c9]')} style={{ width: `${Math.min(100, max ? (v / max) * 100 : 0)}%` }} />
+  <div className="h-2 min-w-[90px] overflow-hidden rounded-full bg-[#e2e8f0]">
+    <i className={cx('block h-full rounded-full', c || 'bg-[#2557d6]')} style={{ width: `${Math.min(100, max ? (v / max) * 100 : 0)}%` }} />
   </div>
 );
-export const Meter = ({ v, min }) => <Bar v={v} max={min} c={v >= min ? 'bg-teal-500' : 'bg-amber-400'} />;
+export const Meter = ({ v, min }) => <Bar v={v} max={min} c={v >= min ? 'bg-[#047857]' : 'bg-[#d97706]'} />;
 
 export function Table({ head, rows, right = [] }) {
   return (
-    <div className="table-card mb-5 overflow-hidden rounded-2xl border border-[#e2eaf6] bg-white shadow-soft">
+    <div className="table-card mb-5 overflow-hidden rounded-2xl border border-[#d6dfec] bg-white shadow-soft">
       <div className="overflow-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-[#f5f8ff] border-b border-[#e4ecf8]">
+            <tr className="bg-[#f8fafc] border-b border-[#dfe6f0]">
               {head.map((h, i) => (
-                <th key={i} className={cx('px-4 py-3 text-xs font-bold tracking-wider whitespace-nowrap text-[#6b7c9c] uppercase', right.includes(i) ? 'text-right' : 'text-left')}>
+                <th key={i} className={cx('px-4 py-3.5 text-[12px] font-bold tracking-wider whitespace-nowrap text-[#475569] uppercase', right.includes(i) ? 'text-right' : 'text-left')}>
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#edf2fa] [&_td]:px-4 [&_td]:py-3 [&_td]:align-middle [&_td:first-child]:whitespace-nowrap [&_tr:hover]:bg-[#f6f9ff]">
+          <tbody className="divide-y divide-[#e8edf5] [&_td]:px-4 [&_td]:py-3.5 [&_td]:align-middle [&_td:first-child]:whitespace-nowrap [&_tr:hover]:bg-[#f8fafd]">
             {rows.length ? rows : <tr><td colSpan={head.length}><Empty>Chưa có dữ liệu.</Empty></td></tr>}
           </tbody>
         </table>
@@ -80,8 +80,8 @@ export function Table({ head, rows, right = [] }) {
   );
 }
 
-export const INP = 'w-full rounded-lg border border-[#d4dff2] bg-white px-3.5 py-2.5 text-sm font-medium text-[#132347] placeholder:text-[#98a6c0] focus:border-[#3458c4] focus:ring-3 focus:ring-[#dce8ff] focus:outline-none';
-export const Fld = ({ label, children }) => <label className="mb-3 flex flex-col gap-1.5 text-[13.5px] font-semibold text-slate-600"><span>{label}</span>{children}</label>;
+export const INP = 'w-full rounded-lg border border-[#cbd5e1] bg-white px-3.5 py-2.5 text-sm font-medium text-[#0f172a] placeholder:text-[#94a3b8] focus:border-[#2557d6] focus:ring-3 focus:ring-[#dbeafe] focus:outline-none';
+export const Fld = ({ label, children }) => <label className="mb-3 flex flex-col gap-1.5 text-sm font-semibold text-[#334155]"><span>{label}</span>{children}</label>;
 export const In = ({ className, ...p }) => <input {...p} className={cx(INP, className)} />;
 export const Area = ({ className, ...p }) => <textarea rows={3} {...p} className={cx(INP, className)} />;
 export const Sel = ({ options, ph, className, ...p }) => (

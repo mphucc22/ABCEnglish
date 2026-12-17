@@ -43,6 +43,7 @@ const Seed = {
       { id: 'u3', username: 'ketoan', password: '123456', name: 'Phan Kim Ngân', role: 'accountant', title: 'Kế toán' },
       { id: 'u4', username: 'gv1', password: '123456', name: teachers[0].name, role: 'teacher', title: 'Giáo viên', teacherId: 'gv1' },
       { id: 'u5', username: 'gv2', password: '123456', name: teachers[1].name, role: 'teacher', title: 'Giáo viên', teacherId: 'gv2' },
+      { id: 'u6', username: 'chutrungtam', password: '123456', name: 'Nguyễn Minh Tuấn', role: 'owner', title: 'Chủ trung tâm' },
     ];
     return { meta: { receiptSeq: 0, version: 1 }, users, branches, rooms, courses, terms: Seed.terms(), teachers, students,
       classes: [], sessions: [], enrollments: [], payments: [], attendance: [], requests: [], reservations: [], leads: [], ledger: [], audit: [] };

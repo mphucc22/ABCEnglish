@@ -1,7 +1,7 @@
 /* charts.jsx – Bộ biểu đồ SVG tĩnh theo phong cách Fintora Ice Blue (không phụ thuộc thư viện ngoài, không hiệu ứng động) */
 import { vnd } from './lib/util.js';
 
-const PALETTE = ['#3458c4', '#238380', '#6d8ef0', '#d98a1c', '#cf3452', '#7c5ce0', '#3d99d6', '#5c7c99', '#94a8c9'];
+const PALETTE = ['#2557d6', '#5c82e5', '#93aff0', '#047857', '#475569', '#94a3b8', '#d97706', '#be123c'];
 
 export const shortMoney = (n) => {
   const a = Math.abs(n || 0), s = n < 0 ? '-' : '';
@@ -13,14 +13,14 @@ export const shortMoney = (n) => {
 
 function ChartBox({ title, sub, legend, children, className = '' }) {
   return (
-    <div className={`rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft ${className}`}>
+    <div className={`rounded-2xl border border-[#d6dfec] bg-white p-5 shadow-soft ${className}`}>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h4 className="text-[15px] font-bold text-[#132347]">{title}</h4>
-          {sub && <p className="mt-0.5 text-xs text-[#6b7c9c]">{sub}</p>}
+          <h4 className="text-[15.5px] font-bold text-[#0f172a]">{title}</h4>
+          {sub && <p className="mt-0.5 text-[13px] text-[#475569]">{sub}</p>}
         </div>
         {legend && (
-          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#4e5f80]">
+          <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-[#475569]">
             {legend.map((l) => (
               <span key={l.label} className="inline-flex items-center gap-1.5">
                 <i className={`inline-block ${l.line ? 'h-0.5 w-3.5 rounded-full' : 'size-2.5 rounded-xs'}`} style={{ backgroundColor: l.color }} />
@@ -65,7 +65,7 @@ export function GroupedBarChart({ title, sub, items, series, format = shortMoney
             return (
               <g key={t}>
                 <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#edf2fa" strokeWidth="1" />
-                <text x={padL - 8} y={y + 3.5} textAnchor="end" fill="#8594b2" fontSize="10" fontWeight="600">
+                <text x={padL - 8} y={y + 4} textAnchor="end" fill="#64748b" fontSize="11" fontWeight="600">
                   {format(niceMax * t)}
                 </text>
               </g>
@@ -90,7 +90,7 @@ export function GroupedBarChart({ title, sub, items, series, format = shortMoney
                           <rect x={x} y={y} width={barW} height={h} rx="4" fill={s.color}>
                             <title>{`${it.label} · ${s.label}: ${fullFormat(val)}`}</title>
                           </rect>
-                          <text x={x + barW / 2} y={Math.max(11, y - 5)} textAnchor="middle" fill="#364769" fontSize="9.5" fontWeight="700">
+                          <text x={x + barW / 2} y={Math.max(12, y - 5)} textAnchor="middle" fill="#364769" fontSize="11" fontWeight="700">
                             {format(val)}
                           </text>
                         </>
@@ -98,7 +98,7 @@ export function GroupedBarChart({ title, sub, items, series, format = shortMoney
                     </g>
                   );
                 })}
-                <text x={cx} y={H - 10} textAnchor="middle" fill="#4e5f80" fontSize="11" fontWeight="600">
+                <text x={cx} y={H - 10} textAnchor="middle" fill="#475569" fontSize="12" fontWeight="600">
                   {label}
                 </text>
               </g>
@@ -113,9 +113,9 @@ export function GroupedBarChart({ title, sub, items, series, format = shortMoney
 /* 2. Biểu đồ kết hợp Thu – Chi (cột) + Lãi/Lỗ (đường) theo tháng */
 export function FinanceTrendChart({ title, sub, months }) {
   const legend = [
-    { label: 'Tiền thu', color: '#238380' },
-    { label: 'Chi & hoàn', color: '#e2687e' },
-    { label: 'Lãi / lỗ', color: '#3458c4', line: true },
+    { label: 'Tiền thu', color: '#3458c4' },
+    { label: 'Chi & hoàn', color: '#c8707f' },
+    { label: 'Lãi / lỗ', color: '#132347', line: true },
   ];
   const vals = months.flatMap((m) => [m.revenue, m.spent + m.refunded, m.profit]);
   const maxVal = Math.max(1, ...vals, 0);
@@ -140,7 +140,7 @@ export function FinanceTrendChart({ title, sub, months }) {
             return (
               <g key={idx}>
                 <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#edf2fa" strokeWidth="1" />
-                <text x={padL - 8} y={y + 3.5} textAnchor="end" fill="#8594b2" fontSize="10" fontWeight="600">
+                <text x={padL - 8} y={y + 4} textAnchor="end" fill="#64748b" fontSize="11" fontWeight="600">
                   {shortMoney(v)}
                 </text>
               </g>
@@ -154,21 +154,21 @@ export function FinanceTrendChart({ title, sub, months }) {
             const hOut = Math.max(out > 0 ? 2 : 0, yZero - yOf(out));
             return (
               <g key={m.month}>
-                <rect x={cx - barW - 2} y={yZero - hIn} width={barW} height={hIn} rx="3.5" fill="#238380" opacity="0.88">
+                <rect x={cx - barW - 2} y={yZero - hIn} width={barW} height={hIn} rx="3.5" fill="#3458c4" opacity="0.88">
                   <title>{`Tháng ${m.month.slice(5)}/${m.month.slice(0, 4)} · Thu: ${vnd(m.revenue)}`}</title>
                 </rect>
-                <rect x={cx + 2} y={yZero - hOut} width={barW} height={hOut} rx="3.5" fill="#e2687e" opacity="0.88">
+                <rect x={cx + 2} y={yZero - hOut} width={barW} height={hOut} rx="3.5" fill="#c8707f" opacity="0.88">
                   <title>{`Tháng ${m.month.slice(5)}/${m.month.slice(0, 4)} · Chi & hoàn: ${vnd(out)}`}</title>
                 </rect>
-                <text x={cx} y={H - 10} textAnchor="middle" fill="#4e5f80" fontSize="10.5" fontWeight="600">
+                <text x={cx} y={H - 10} textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="600">
                   {m.month.slice(5)}/{m.month.slice(2, 4)}
                 </text>
               </g>
             );
           })}
-          {pts.length > 1 && <path d={linePath} fill="none" stroke="#3458c4" strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round" />}
+          {pts.length > 1 && <path d={linePath} fill="none" stroke="#132347" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />}
           {pts.map((p) => (
-            <circle key={p.m.month} cx={p.x} cy={p.y} r="4" fill="#3458c4" stroke="#ffffff" strokeWidth="2">
+            <circle key={p.m.month} cx={p.x} cy={p.y} r="4" fill="#132347" stroke="#ffffff" strokeWidth="2">
               <title>{`Tháng ${p.m.month.slice(5)}/${p.m.month.slice(0, 4)} · Lãi/lỗ: ${vnd(p.m.profit)}`}</title>
             </circle>
           ))}
@@ -194,12 +194,12 @@ export function HorizontalBarChart({ title, sub, items, max, threshold, threshol
             const thPct = thVal != null ? Math.min(100, (thVal / itemMax) * 100) : null;
             const zero = !(it.value > 0);
             return (
-              <div key={it.id || it.label} className="space-y-1">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className={`truncate font-semibold ${zero ? 'text-[#8d9cb8]' : 'text-[#132347]'}`} title={it.label}>{it.label}</span>
-                  <span className={`shrink-0 font-bold ${zero ? 'text-[#95a5c4]' : 'text-[#364769]'}`}>{it.display || formatValue(it.value)}</span>
+              <div key={it.id || it.label} className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-[13.5px]">
+                  <span className={`truncate font-semibold ${zero ? 'text-[#7b8aa6]' : 'text-[#132347]'}`} title={it.label}>{it.label}</span>
+                  <span className={`shrink-0 font-semibold ${zero ? 'text-[#7b8aa6]' : 'text-[#364769]'}`}>{it.display || formatValue(it.value)}</span>
                 </div>
-                <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#edf3ff]">
+                <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#edf2fa]">
                   {widthPct > 0 && <div className="h-full rounded-full" style={{ width: `${widthPct}%`, backgroundColor: fill }} />}
                   {thPct !== null && (
                     <span
@@ -213,7 +213,7 @@ export function HorizontalBarChart({ title, sub, items, max, threshold, threshol
             );
           })}
           {(thresholdNote || threshold != null) && (
-            <p className="pt-1 text-[11px] font-medium text-[#7c8ba8]">
+            <p className="pt-1 text-[13px] font-medium text-[#64748b]">
               {thresholdNote || `Vạch dọc: mốc tối thiểu ${threshold} học viên để mở lớp.`}
             </p>
           )}
@@ -258,21 +258,21 @@ export function DonutChart({ title, sub, items, totalLabel = 'Tổng chi', forma
               })}
             </svg>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-              <span className="text-[10.5px] font-semibold text-[#7c8ba8]">{totalLabel}</span>
+              <span className="text-xs font-medium text-[#64748b]">{totalLabel}</span>
               <b className="text-sm font-extrabold text-[#132347]">{shortMoney(total)}</b>
             </div>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {items.map((it, i) => {
               const p = Math.round((it.value / total) * 1000) / 10;
               return (
-                <div key={it.label} className="flex items-center justify-between gap-2 text-xs">
+                <div key={it.label} className="flex items-center justify-between gap-2 text-[13.5px]">
                   <span className="flex min-w-0 items-center gap-2 text-[#364769]">
                     <i className="size-2.5 shrink-0 rounded-xs" style={{ backgroundColor: PALETTE[i % PALETTE.length] }} />
                     <span className="truncate font-semibold">{it.label}</span>
                   </span>
                   <span className="shrink-0 font-bold text-[#132347]">
-                    {p}% <span className="font-medium text-[#7c8ba8]">({shortMoney(it.value)})</span>
+                    {p}% <span className="font-medium text-[#64748b]">({shortMoney(it.value)})</span>
                   </span>
                 </div>
               );
@@ -288,7 +288,7 @@ export function DonutChart({ title, sub, items, totalLabel = 'Tổng chi', forma
 export function FunnelChart({ title, sub, steps }) {
   const top = Math.max(1, steps[0]?.value || 0);
   const hasData = steps.some((s) => s.value > 0);
-  const colors = ['#7ea3f2', '#5c82e0', '#3458c4', '#238380'];
+  const colors = ['#9ab3eb', '#6e90df', '#3458c4', '#26736c'];
 
   return (
     <ChartBox title={title} sub={sub}>
@@ -299,9 +299,9 @@ export function FunnelChart({ title, sub, steps }) {
             const conv = i === 0 ? 100 : Math.round((st.value / top) * 1000) / 10;
             const zero = !(st.value > 0);
             return (
-              <div key={st.label} className="grid grid-cols-[112px_1fr_92px] items-center gap-3 text-xs">
-                <span className={`font-semibold ${zero ? 'text-[#8d9cb8]' : 'text-[#364769]'}`}>{st.label}</span>
-                <div className="h-6 overflow-hidden rounded-lg bg-[#f2f6ff] p-0.5">
+              <div key={st.label} className="grid grid-cols-[120px_1fr_98px] items-center gap-3 text-[13.5px]">
+                <span className={`font-semibold ${zero ? 'text-[#7b8aa6]' : 'text-[#364769]'}`}>{st.label}</span>
+                <div className="h-6 overflow-hidden rounded-lg bg-[#f2f5fb] p-0.5">
                   {width > 0 && (
                     <div
                       className="h-full rounded-md"
@@ -309,8 +309,8 @@ export function FunnelChart({ title, sub, steps }) {
                     />
                   )}
                 </div>
-                <span className={`text-right font-bold ${zero ? 'text-[#95a5c4]' : 'text-[#132347]'}`}>
-                  {st.value} <span className="font-medium text-[#7c8ba8]">({conv}%)</span>
+                <span className={`text-right font-bold ${zero ? 'text-[#7b8aa6]' : 'text-[#132347]'}`}>
+                  {st.value} <span className="font-medium text-[#64748b]">({conv}%)</span>
                 </span>
               </div>
             );
@@ -322,14 +322,14 @@ export function FunnelChart({ title, sub, steps }) {
 }
 
 /* 6. Vòng tỷ lệ nhỏ gọn (Chuyên cần / Tái đăng ký) */
-export function RingGauge({ label, value, sub, color = '#3458c4' }) {
+export function RingGauge({ label, value, sub, color = '#2557d6' }) {
   const R = 34, C = 2 * Math.PI * R;
   const pct = value == null ? 0 : Math.max(0, Math.min(100, value));
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-[#e2eaf6] bg-white p-5 shadow-soft">
+    <div className="flex items-center gap-4 rounded-2xl border border-[#d6dfec] bg-white p-5 shadow-soft">
       <div className="relative size-[84px] shrink-0">
         <svg viewBox="0 0 84 84" className="size-full -rotate-90" role="img" aria-label={label}>
-          <circle cx="42" cy="42" r={R} fill="none" stroke="#edf3ff" strokeWidth="9" />
+          <circle cx="42" cy="42" r={R} fill="none" stroke="#edf2fa" strokeWidth="9" />
           {value != null && pct > 0 && (
             <circle cx="42" cy="42" r={R} fill="none" stroke={color} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(pct / 100) * C} ${C}`} />
           )}
@@ -339,8 +339,8 @@ export function RingGauge({ label, value, sub, color = '#3458c4' }) {
         </span>
       </div>
       <div className="min-w-0">
-        <span className="block text-xs font-bold uppercase tracking-wider text-[#6b7c9c]">{label}</span>
-        <p className="mt-1 text-xs leading-relaxed text-[#4e5f80]">{sub}</p>
+        <span className="block text-[13.5px] font-semibold text-[#52627e]">{label}</span>
+        <p className="mt-1 text-[13px] leading-relaxed text-[#64748b]">{sub}</p>
       </div>
     </div>
   );

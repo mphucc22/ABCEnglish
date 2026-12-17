@@ -8,16 +8,16 @@
   --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
 
-  --color-brand: #3e63c9;
-  --color-brand-hover: #3152b0;
+  --color-brand: #2557d6;
+  --color-brand-hover: #1d46b3;
   --color-brand-light: #80a0f0;
-  --color-ink: #132347;
-  --color-paper: #f4f7fe;
-  --color-clay: #3e63c9;
-  --color-sun: #d98a1c;
-  --color-navy: #132347;
-  --color-coral: #3e63c9;
-  --color-teal-brand: #258f8c;
+  --color-ink: #0f172a;
+  --color-paper: #eef2f7;
+  --color-clay: #2557d6;
+  --color-sun: #b45309;
+  --color-navy: #0f172a;
+  --color-coral: #2557d6;
+  --color-teal-brand: #047857;
 
   /* Thang màu Fintora Ice Blue / Periwinkle Cobalt */
   --color-blue-50: #f2f6ff; --color-blue-100: #e3ecff; --color-blue-200: #c8dbff; --color-blue-300: #a4c0fb;
@@ -49,7 +49,7 @@
   --color-rose-600: #cf3452; --color-rose-700: #ad2641; --color-red-600: #cf344a; --color-red-700: #ae273a;
 
   --radius-4xl: 1.5rem;
-  --shadow-soft: 0 10px 28px -16px rgba(19, 35, 71, 0.12), 0 2px 6px -2px rgba(19, 35, 71, 0.04);
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
 
   /* Tắt toàn bộ hiệu ứng động theo yêu cầu */
   --animate-fade-in: none;
@@ -132,20 +132,17 @@ h1, h2, h3, .font-display {
   body { background: #fff !important; }
 }
 
-/* ===== Khu vực quản trị Fintora Ice Blue (tĩnh, sạch, dễ đọc) ===== */
-.page-in tbody tr > td:first-child { box-shadow: inset 0 0 0 0 #3e63c9; }
-.page-in tbody tr:hover > td:first-child { box-shadow: inset 3px 0 0 0 #3e63c9; }
-.flat-tables .table-card { border: 1px solid #e7eef9; box-shadow: none; border-radius: 0.875rem; margin-bottom: 0; background: #ffffff; }
+/* ===== Khu vực quản trị (tĩnh, tách lớp rõ, dễ đọc) ===== */
+.page-in tbody tr > td:first-child { box-shadow: inset 0 0 0 0 #2557d6; }
+.page-in tbody tr:hover > td:first-child { box-shadow: inset 3px 0 0 0 #2557d6; }
+.flat-tables .table-card { border: 1px solid #e2e8f0; box-shadow: none; border-radius: 0.875rem; margin-bottom: 0; background: #ffffff; }
 .lift { transition: border-color 0.15s ease, background-color 0.15s ease; }
-.lift:hover { border-color: #c2d4f5; }
+.lift:hover { border-color: #94a3b8; }
 .nav-item { transition: background-color 0.15s ease, color 0.15s ease; }
 
-/* Nền trang quản trị: sương xanh băng Fintora siêu dịu, hoàn toàn tĩnh */
+/* Nền trang quản trị: xám xanh dịu tách rõ với thẻ trắng, hoàn toàn tĩnh */
 .work-bg {
-  background-color: #f4f7fe;
-  background-image:
-    radial-gradient(58% 46% at 0% 0%, rgba(206, 224, 255, 0.55) 0%, transparent 70%),
-    radial-gradient(52% 48% at 100% 100%, rgba(208, 224, 255, 0.5) 0%, transparent 70%);
+  background-color: #eef2f7;
 }
 
 /* Nền trang đăng nhập Fintora Ice Blue + Lưới kiến trúc mờ dần (tĩnh 100%) */
@@ -189,16 +186,14 @@ h1, h2, h3, .font-display {
   border-color: #7ea3f2;
 }
 .fintora-banner {
-  background:
-    radial-gradient(46% 90% at 94% 12%, rgba(255, 255, 255, 0.55) 0%, transparent 68%),
-    linear-gradient(135deg, #e1ecff 0%, #cfe0ff 54%, #e9f1ff 100%);
-  border: 1px solid #c3d7fc;
+  background: linear-gradient(108deg, #ffffff 64%, #eef4ff 100%);
+  border: 1px solid #d6dfec;
 }
 .fintora-nav-active {
-  background: linear-gradient(90deg, #dce8ff 0%, #c6daff 100%);
-  border: 1px solid #9ab9f7;
-  color: #0f1f42;
-  box-shadow: inset 3px 0 0 0 #3458c4;
+  background: #edf3ff;
+  border: 1px solid #c7dafc;
+  color: #1d46b3;
+  box-shadow: inset 3px 0 0 0 #2557d6;
 }
 
 @layer components {
