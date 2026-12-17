@@ -38,7 +38,7 @@ const Seed = {
     const levels = ['A1', 'A2', 'B1', 'B2'];
     const students = first.map((f, i) => ({ id: 'hv' + (i + 1), code: 'HV' + String(i + 1).padStart(4, '0'), name: `${last[i % 10]} ${mid[i % 8]} ${f}`, dob: `${1995 + (i % 10)}-0${(i % 9) + 1}-1${i % 9}`, phone: '0912' + String(300100 + i * 37), email: `hocvien${i + 1}@mail.com`, level: levels[i % 4], balance: 0, status: 'Hoạt động' }));
     const users = [
-      { id: 'u1', username: 'quanly', password: '123456', name: 'Đỗ Hoài Nam', role: 'manager', title: 'Quản lý đào tạo' },
+      { id: 'u1', username: 'quanlydaotao', password: '123456', name: 'Đỗ Hoài Nam', role: 'manager', title: 'Quản lý đào tạo' },
       { id: 'u2', username: 'ghidanh', password: '123456', name: 'Lê Thảo Vy', role: 'enroll', title: 'Nhân viên ghi danh' },
       { id: 'u3', username: 'ketoan', password: '123456', name: 'Phan Kim Ngân', role: 'accountant', title: 'Kế toán' },
       { id: 'u4', username: 'gv1', password: '123456', name: teachers[0].name, role: 'teacher', title: 'Giáo viên', teacherId: 'gv1' },

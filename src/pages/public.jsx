@@ -7,17 +7,18 @@ import { Icon } from '../icons.jsx';
 const SHORT_ROLE = { manager: 'Quản lý', enroll: 'Ghi danh', accountant: 'Kế toán', teacher: 'Giáo viên', owner: 'Chủ TT' };
 const DEMO_PASSWORD = '123456';
 const REMEMBERABLE_LOGIN = 'quanlycoso1';
-const DEMO_LOGINS = new Map([['u1', 'quanly'], ['u2', 'ghidanh'], ['u3', 'ketoan'], ['u4', 'gv1'], ['u5', 'gv2']]);
-const QUICK_LOGINS = [REMEMBERABLE_LOGIN, 'quanlycoso2', 'chutrungtam'];
+const DEMO_LOGINS = new Map([['u1', 'quanlydaotao'], ['u2', 'ghidanh'], ['u3', 'ketoan'], ['u4', 'gv1'], ['u5', 'gv2']]);
+const QUICK_LOGINS = ['quanlydaotao', REMEMBERABLE_LOGIN, 'quanlycoso2', 'chutrungtam'];
 const ACCOUNT_BUTTON = 'min-w-0 cursor-pointer rounded-lg border border-[#dce4f2] bg-white px-3 py-2 text-left text-xs hover:border-[#a4c0fb] hover:bg-[#f2f6ff]';
 
 export function Login({ quickCredential }) {
   const { db, setUser } = useStore();
   const quickUsers = QUICK_LOGINS.map((username) => db.users.find((u) => u.username === username && !u.pendingSetup && u.password)).filter(Boolean);
+  const seen = new Set();
   const loginChoices = [
     ...db.users.filter((u) => !u.branchId && DEMO_LOGINS.get(u.id) === u.username && u.password === DEMO_PASSWORD),
     ...quickUsers,
-  ];
+  ].filter((u) => !seen.has(u.id) && seen.add(u.id));
   const accountLabel = (u) => db.branches.find((b) => b.id === u.branchId)?.name || SHORT_ROLE[u.role] || ROLE[u.role];
   const usernameInput = useRef(null), passwordInput = useRef(null);
   const [err, setErr] = useState(''), [lock, setLock] = useState({ locked: false, secs: 0, user: '' }), [showPw, setShowPw] = useState(false);
